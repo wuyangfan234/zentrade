@@ -322,7 +322,7 @@ def test_attack_and_range_no_short_and_long_caps(tmp_path, monkeypatch, cal):
     assert b["short"] == [] and len(b["long"]) == 3 and b["meta"]["short_gate"] is False
     _setup(tmp_path, monkeypatch, regime_state=R, spy_ok=True)
     b = sd.board_for_day(tmp_path, SIG_DAY, repo=object())
-    assert b["short"] == [] and len(b["long"]) == 3                       # 震荡缺省上限 5
+    assert b["short"] == [] and len(b["long"]) == 3                       # 震荡缺省上限 8 (候选只有 3 张)
 
 
 def test_regime_switch_off_rolls_back_to_tight_v1(tmp_path, monkeypatch, cal):
@@ -441,10 +441,10 @@ def test_regime_off_does_not_evaluate_or_write(tmp_path, cal):
     assert not (tmp_path / "rules" / rg.AUDIT_FILE).exists()
 
 
-# ── review fixes: configurable long limits (default 5 / 5 / 0) ──────────
+# ── review fixes: configurable long limits (default 5 / 8 / 0) ──────────
 
 def test_regime_limits_default_and_config(tmp_path, monkeypatch, cal):
-    assert rg.long_limits(None) == {A: 5, R: 5, D: 0}
+    assert rg.long_limits(None) == {A: 5, R: 8, D: 0}
     _setup(tmp_path, monkeypatch, regime_state=R, spy_ok=True)
     p = tmp_path / "rules" / "swing.json"
     raw = json.loads(p.read_text())
@@ -456,6 +456,64 @@ def test_regime_limits_default_and_config(tmp_path, monkeypatch, cal):
     sd.save_strategies(tmp_path, ["macd_golden"], ["tv_halftrend"])
     assert json.loads(p.read_text())["regime_limits"]["震荡"] == 1          # 齿轮保存不抹掉
 
+
+
+# ── Todo #17 (2026-11-26 用户改口径): 震荡 8 张必须真出, 不被 tight-v1 每边 5 张静默截掉 ──
+
+N_MANY = 14
+
+
+def _setup_many(tmp_path, monkeypatch, *, regime_state, regime_switch=None, limits=None):
+    """同 _setup, 但多头候选 14 张 (≥ 10), 都过 4h 门、能出紧几何卡。"""
+    _setup(tmp_path, monkeypatch, regime_state=regime_state, regime_switch=regime_switch, spy_ok=True)
+    if limits is not None:
+        p = tmp_path / "rules" / "swing.json"
+        raw = json.loads(p.read_text())
+        raw["regime_limits"] = limits
+        p.write_text(json.dumps(raw))
+    p = wv.signals_dir(tmp_path) / f"{SIG_DAY.isoformat()}.json"
+    snap = json.loads(p.read_text())
+    syms = [f"M{i:02d}" for i in range(N_MANY)]
+    snap["watchlist"] = syms
+    snap["signals"] = [_row("macd_golden", s) for s in syms]
+    snap["closes"] = {s: 100.0 for s in syms}
+    snap["atr"] = {s: 2.0 for s in syms}
+    snap["h4_state"] = {s: "long" for s in syms}
+    p.write_text(json.dumps(snap))
+
+
+def test_range_cap_8_really_applies_beyond_tight_v1_five(tmp_path, monkeypatch, cal):
+    _setup_many(tmp_path, monkeypatch, regime_state=R)
+    b = sd.board_for_day(tmp_path, SIG_DAY, repo=object())
+    assert b["meta"]["regime"]["caps"] == {"long": 8, "short": 0}
+    assert len(b["long"]) == 8 and b["short"] == []                         # 旧实现 min(8, 5) → 5
+
+
+def test_attack_cap_stays_5_with_many_candidates(tmp_path, monkeypatch, cal):
+    _setup_many(tmp_path, monkeypatch, regime_state=A)
+    b = sd.board_for_day(tmp_path, SIG_DAY, repo=object())
+    assert b["meta"]["regime"]["caps"]["long"] == 5 and len(b["long"]) == 5
+
+
+def test_regime_off_rollback_stays_5_per_side_even_with_limits_configured(tmp_path, monkeypatch, cal):
+    _setup_many(tmp_path, monkeypatch, regime_state=R, regime_switch=False, limits={"震荡": 8})
+    b = sd.board_for_day(tmp_path, SIG_DAY, repo=object())
+    assert "regime" not in b["meta"] and len(b["long"]) == sd.MAX_PER_SIDE == 5
+
+
+def test_regime_limits_above_hard_ceiling_are_clamped(tmp_path, monkeypatch, cal):
+    assert rg.LIMIT_HARD == sd.MAX_PER_SIDE_HARD == 12
+    _setup_many(tmp_path, monkeypatch, regime_state=R, limits={"震荡": 20})
+    assert rg.long_limits(tmp_path)[R] == 12
+    b = sd.board_for_day(tmp_path, SIG_DAY, repo=object())
+    assert b["meta"]["regime"]["caps"]["long"] == 12 and len(b["long"]) == 12 < N_MANY
+    # compose_boards 自身也兜底: 调用方直接传超大上限同样不越过硬天花板; 不传 = tight-v1 每边 5
+    rows = [_row("macd_golden", f"X{i:02d}") for i in range(20)]
+    syms = [r["symbol"] for r in rows]
+    kw = dict(signals=rows, closes={s: 100.0 for s in syms}, as_of=SIG_DAY, long_rules=("macd_golden",),
+              short_rules=(), atr={s: 2.0 for s in syms}, h4_state={s: "long" for s in syms})
+    assert len(sd.compose_boards(**kw, max_long=99)["long"]) == sd.MAX_PER_SIDE_HARD
+    assert len(sd.compose_boards(**kw)["long"]) == sd.MAX_PER_SIDE
 
 # ── review fixes: minimum dwell (3 trading days), downgrade exempt ─────
 

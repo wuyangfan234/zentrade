@@ -42,7 +42,8 @@ DEFAULT_SHORT: tuple[str, ...] = (
 # P1-B1 (2026-11-26): 卡分 = 策略账本收缩超额 Σ excess × n / (n + k) (app.opportunity.strategy_ledger),
 # 是每侧排序主键; 旧「命中条数 + 固定 EXCESS_WEIGHT」公式已删除。
 HOLD_DAYS = 5
-MAX_PER_SIDE = 5
+MAX_PER_SIDE = 5               # tight-v1 每边张数 (regime 关 / 未知态的回滚口径; 不传 max_long/max_short 时用它)
+MAX_PER_SIDE_HARD = 12         # regime 路径 (传了 max_long/max_short) 每侧硬天花板; 与 regime.LIMIT_HARD 同值
 CONTRACT = "swing-desk-tight-v1"
 GATE_VERSION = "tight-v1"     # 4h 门 + 紧几何属于 tight-v1 合同; 写进卡上 gate_id
 # 出卡时机 (P1-B2; T2 已被产品砍掉): T0 = 盘后快照出卡; T1 = 盘中整点 regime 切换后, 新开方向用上一收盘的信号 +
@@ -437,7 +438,8 @@ def compose_boards(
     (与验收合同 rank-lab-v2 同一选法); 只勾排序因子时, 板 = 这 5 只。
     short_ok: SPY 收盘 < 50 日线 (True) / 不满足 (False) / 数据缺 (None, fail-closed 不出空)。
         P1-A regime 生效时由 board_for_day 改为「regime == 防守」。
-    max_long / max_short: 每侧卡数上限 (P1-A regime 决定); 缺省 = max_per_side。
+    max_long / max_short: 每侧卡数上限 (P1-A regime 决定, 如震荡 8); 缺省 (None) = max_per_side (tight-v1 每边 5)。
+        传了就按它出, 不再被 max_per_side 截, 只受 MAX_PER_SIDE_HARD (12) 兜底。
     observe: 方向门只放行到「观察级」的票 (多尺度门慢中冲突); short_observe: 空头卡一律观察级。
         观察级卡带 "grade": "observe" (只追加新键), 纸面下单簿 (watchlist_book) 不收。
     ledger: 策略账本切片 (P1-B1)。排序主键 = 收缩超额卡分 (见 _card); 冷冻档规则不算命中;
@@ -513,8 +515,8 @@ def compose_boards(
         skipped += [{"symbol": s, "reason": "direction_conflict"} for s in sorted(both)]
     long_ok = [c for c in long_all if c["symbol"] not in both]
     short_ok_cards = [c for c in short_all if c["symbol"] not in both]
-    n_long = max_per_side if max_long is None else max(0, min(int(max_long), max_per_side))
-    n_short = max_per_side if max_short is None else max(0, min(int(max_short), max_per_side))
+    n_long = max_per_side if max_long is None else max(0, min(int(max_long), MAX_PER_SIDE_HARD))
+    n_short = max_per_side if max_short is None else max(0, min(int(max_short), MAX_PER_SIDE_HARD))
     observe = observe or set()
     for c in long_ok + short_ok_cards:
         if (c["symbol"] in observe or (short_observe and c["side"] == "short")

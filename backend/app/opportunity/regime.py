@@ -17,7 +17,9 @@
 作用面 (swing_desk.board_for_day): 盘后快照里的 ``regime_state``, 再与同一交易日盘中整点写入的状态文件取较低者
 (盘中只许降、不许升, 前一交易日的状态文件不影响当日板) → 每侧是否开放 + 每侧卡数上限; 空头只在「防守」开,
 且空头卡一律观察级 (不进纸面下单簿)。多头上限可由 ``rules/swing.json`` 的 ``regime_limits`` 配置
-(缺省 进攻 5 / 震荡 5 / 防守 0)。``"regime": false`` = 回到 tight-v1 (空头只看 SPY < MA50, 每边 5 张),
+(缺省 进攻 5 / 震荡 8 / 防守 0; 配置值超过硬天花板 ``LIMIT_HARD`` = 12 张时按 12 截)。regime 生效时每侧上限
+直接取这里的值, 不再被 tight-v1 的每边 5 张 (swing_desk.MAX_PER_SIDE) 封顶, 只受同值的 swing_desk.MAX_PER_SIDE_HARD
+兜底。``"regime": false`` = 回到 tight-v1 (空头只看 SPY < MA50, 每边 5 张),
 且 regime 不再评估、不写状态与审计; 无需改代码。
 
 纯函数 (slow_target / fast_target / step) 不读文件、不出网, 便于单测与历史回放。
@@ -56,8 +58,10 @@ VOL_RATIO_CALM = 1.2
 UP_CONFIRM_SLOTS = 2                        # 快层升级要连续 2 个整点确认
 MIN_DWELL_DAYS = 3                          # 切换后至少驻留 3 个交易日才允许再升级 (降级不受限)
 
-# 每侧卡数上限 (多头, 缺省; 可由 swing.json 的 regime_limits 覆盖); 空头只在防守开, 上限沿用每边 5 张
-LONG_CAP = {ATTACK: 5, RANGE: 5, DEFENSE: 0}
+# 每侧卡数上限 (多头, 缺省; 可由 swing.json 的 regime_limits 覆盖); 空头只在防守开, 上限沿用每边 5 张。
+# 震荡 8 (2026-11-26 用户改口径: 震荡放宽保持卡量)。LIMIT_HARD = regime 路径每侧硬天花板, 与 swing_desk.MAX_PER_SIDE_HARD 同值。
+LIMIT_HARD = 12
+LONG_CAP = {ATTACK: 5, RANGE: 8, DEFENSE: 0}
 SHORT_CAP = {ATTACK: 0, RANGE: 0, DEFENSE: 5}
 LIMIT_ALIASES = {"attack": ATTACK, "range": RANGE, "defense": DEFENSE}
 
@@ -82,14 +86,14 @@ def _swing_cfg(data_dir: Path | None) -> dict | None:
 
 def long_limits(data_dir: Path | None) -> dict[str, int]:
     """多头每态上限: swing.json 的 ``regime_limits`` ({"进攻": n, "震荡": n, "防守": n}, 也认 attack/range/defense);
-    缺省 / 坏值按 LONG_CAP。上限再被机会板的每边 5 张封顶。"""
+    缺省 / 坏值按 LONG_CAP; 超过 LIMIT_HARD (12) 的按 12 截。regime 生效时机会板直接按此出卡 (不再被每边 5 张封顶)。"""
     out = dict(LONG_CAP)
     raw = (_swing_cfg(data_dir) or {}).get("regime_limits")
     if isinstance(raw, dict):
         for k, v in raw.items():
             st = LIMIT_ALIASES.get(k, k)
             if st in RANK and isinstance(v, int) and not isinstance(v, bool) and v >= 0:
-                out[st] = v
+                out[st] = min(v, LIMIT_HARD)
     return out
 
 
