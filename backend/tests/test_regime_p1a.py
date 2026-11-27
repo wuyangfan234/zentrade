@@ -658,10 +658,19 @@ def test_booked_long_shown_as_orderable_after_intraday_downgrade(tmp_path, monke
     monkeypatch.setattr(sd, "_live_prices", lambda repo, s, today, now=None: {x: (101.0, "live") for x in s})
     monkeypatch.setattr(sd, "_earnings_blocked", lambda *a: set())
     monkeypatch.setattr(us_clock, "now", lambda: datetime.combine(LIVE_DAY, time(11, 30), tzinfo=us_clock.tz))
+    # 前提 (防空转): 盘中降到防守后, 重算板确实把这 3 张排成参考级; 而簿里它们是可下单卡
+    rb = sd.board_for_day(tmp_path, SIG_DAY, repo=object())
+    assert rb["meta"]["regime"]["state"] == D and {c["symbol"] for c in rb["long"]} == {"L1", "L2", "L3"}
+    assert all(_is_ref(c) for c in rb["long"])
+    booked = {c["symbol"] for c in (wb.load_day(tmp_path, SIG_DAY) or {}).get("cards") or [] if c.get("side", "long") == "long"}
+    assert booked == {"L1", "L2", "L3"}
     out = sd.build_live(tmp_path, repo=object(), today=LIVE_DAY)
     longs = {c["symbol"]: c for c in out["long"]}
     assert set(longs) == {"L1", "L2", "L3"}
+    # 边界锁: 在簿卡按可下单卡展示 — 不带 reference / grade, blocked 不是 observe_only, 不进历史作废, 标逆风
     assert all(not c.get("reference") and c.get("grade") is None and c.get("headwind") for c in longs.values())
+    assert all(c.get("blocked") != "observe_only" for c in longs.values())
+    assert not any(h["symbol"] in longs for h in out["history"])
 
 
 # ── review fixes: minimum dwell (3 trading days), downgrade exempt ─────
