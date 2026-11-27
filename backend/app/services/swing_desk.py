@@ -427,6 +427,7 @@ def compose_boards(
     t1_sides: tuple[str, ...] = (),
     live_closes: dict[str, float] | None = None,
     t1_info: dict | None = None,
+    reference_long: int = 0,
 ) -> dict[str, Any]:
     """纯函数: 信号快照 → LONG/SHORT 板。
 
@@ -448,6 +449,10 @@ def compose_boards(
     t1_sides: 盘中 regime 切换新开的方向 (P1-B2 T1)。这些方向的卡用 live_closes (现价) 代替信号日收盘重算紧几何
         (公式不变), 带 timing_tier="T1" + t1_info, 一律观察级; 没有现价的票不出 (skipped reason "t1_no_live_price")。
         新参数全有缺省值: 不传时出卡结果与 P1-B1 相同, 卡上只多五个归因键。
+    reference_long: 多头参考卡上限 (Todo #18, regime.reference_caps; 缺省 0 = 不出)。只在 regime 路径 (传了 max_long) 生效:
+        排在可下单多头卡之后的下 n 张照常上板, 但一律 grade="observe" + blocked="observe_only" + reference=True,
+        走纸面下单簿既有的观察级拦截 (watchlist_book: grade == "observe" → skipped observe_only), 永不进簿。
+        可下单 + 参考合计受 MAX_PER_SIDE_HARD (12) 封顶; shadow 的 "cut" 仍按可下单上限截 (影子结算口径不变)。
     atr 缺的票不出卡 (旧信号表没有 atr → 板为空, 等下一次盘后扫描)。
     """
     ph_l, ph_s = _phantom_maps(signals)
@@ -523,6 +528,10 @@ def compose_boards(
                 or c.get("ledger_tier") == "observe" or c.get("timing_tier") == TIMING_T1):
             c["grade"] = "observe"
     long_cards, short_cards = long_ok[:n_long], short_ok_cards[:n_short]
+    # Todo #18 参考级: 只在 regime 路径出; 新建 dict, 不改 long_ok 里的原卡 (shadow 的 cut 卡保持原样)
+    n_ref = 0 if max_long is None else max(0, min(int(reference_long or 0), MAX_PER_SIDE_HARD - n_long))
+    refs = [dict(c, grade="observe", blocked="observe_only", reference=True) for c in long_ok[n_long:n_long + n_ref]]
+    long_cards = long_cards + refs
     extra: dict[str, Any] = {}
     if shadow:
         extra["shadow"] = ([{**c, "shadow": "cut"} for c in long_ok[n_long:] + short_ok_cards[n_short:]]
@@ -548,6 +557,7 @@ def compose_boards(
             "skipped": skipped,
             "ledger": ledger,
             **({"t1": {**(t1_info or {}), "sides": sorted(t1), "live_n": len(live_closes)}} if t1 else {}),
+            **({"reference": {"long": len(refs), "cap": n_ref}} if n_ref else {}),
             "geometry": {"entry": [K_NEAR, K_FAR], "stop_atr": STOP_A, "target_atr": TARGET_A,
                          "entry_days": ENTRY_DAYS, "hold_days": HOLD_DAYS},
         },
@@ -703,7 +713,7 @@ def mark_headwind(cards: list[dict], reg: dict | None) -> list[dict]:
     caps = reg.get("caps") or {}
     for c in cards:
         if (c.get("state") in ("pending", "in_zone") and c.get("timing_tier") != TIMING_T1
-                and caps.get(c.get("side")) == 0):
+                and not c.get("reference") and caps.get(c.get("side")) == 0):
             c["headwind"] = True
     return cards
 
@@ -764,6 +774,10 @@ def board_for_day(data_dir: Path, day: date, repo=None, *, shadow: bool = False,
     live: dict[str, float] = {}
     for side in sides:          # 一个方向一套价; 同票两侧都新开的情况按现行上限不存在
         live.update({s: a["price"] for (s, sd_), a in anchors.items() if sd_ == side})
+    ref_long = 0
+    if reg is not None:
+        from app.opportunity import regime as _rg
+        ref_long = (_rg.reference_caps(reg["state"], data_dir) or {}).get("long", 0)
     boards = compose_boards(signals=signals, closes=closes, as_of=day,
                             long_rules=long_rules, short_rules=short_rules, atr=atr, h4_state=h4, short_ok=short_ok,
                             rank_values=rv, tiebreak=tiebreak_for_day(data_dir, day), shadow=shadow,
@@ -773,7 +787,8 @@ def board_for_day(data_dir: Path, day: date, repo=None, *, shadow: bool = False,
                             ledger=ledger_for_day(data_dir, day, reg["state"] if reg else None),
                             regime_state=reg["state"] if reg else None, direction_gate=_direction_gate_id(data_dir),
                             t1_sides=sides, live_closes=live,
-                            t1_info={k: v for k, v in plan.items() if k != "sides"} if plan else None)
+                            t1_info={k: v for k, v in plan.items() if k != "sides"} if plan else None,
+                            reference_long=ref_long)
     for c in boards["long"] + boards["short"]:
         a = anchors.get((c["symbol"], c["side"])) if c.get("timing_tier") == TIMING_T1 else None
         if a is not None:       # 卡上记锚定价与现价来源 (live / snapshot / premarket)
@@ -1174,7 +1189,8 @@ def build_live(data_dir: Path, *, repo=None, loop=None, today: date | None = Non
                                     voided_at=(paper.get(cid) or {}).get("at")))
                 continue
             t1 = c.get("timing_tier") == TIMING_T1   # P1-B2: 簿在切换前就落了, T1 卡本来就不在簿里, 不当作被排除
-            if book is not None and cid not in in_book and not t1:
+            ref = c.get("reference") is True         # Todo #18 参考级: 设计上就不进簿, 落簿后照常上板 (不当作被排除)
+            if book is not None and cid not in in_book and not t1 and not ref:
                 history.append(dict(row, state="void", void_reason=excluded.get((c["symbol"], c["side"])) or "not_in_book",
                                     voided_at=(book or {}).get("built_at")))
                 continue
@@ -1193,8 +1209,8 @@ def build_live(data_dir: Path, *, repo=None, loop=None, today: date | None = Non
                                     voided_at=_last_entry_close(d).isoformat()))
                 continue
             row["state"], row["blocked"] = "pending", None
-            if t1:
-                row["blocked"] = "observe_only"      # T1 一律观察级: 上板展示, 交易环不挂单
+            if t1 or ref:
+                row["blocked"] = "observe_only"      # T1 / 参考级 一律观察级: 上板展示, 交易环不挂单
             elif cid in conflict_ids:
                 row["blocked"] = "direction_conflict"
             elif c["symbol"] in held_any:

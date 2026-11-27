@@ -495,7 +495,9 @@ def record_shadow(data_dir: Path, repo, day: date, *, now: datetime | None = Non
     rec = {"contract": SHADOW_CONTRACT, "card_contract": sd.CONTRACT, "day": day.isoformat(),
            "rules": {"long": board["long_rules"], "short": board["short_rules"]}, "tiebreak": board.get("tiebreak"),
            "per_side": sd.MAX_PER_SIDE, "short_gate": board["meta"].get("short_gate"),
-           "board": [{"symbol": c["symbol"], "side": c["side"]} for c in board["long"] + board["short"]],
+           # Todo #18: 参考级卡 (只上板不进簿) 不算进影子记录的 board, 影子结算口径与之前一致 (它们仍在 cut 里)
+           "board": [{"symbol": c["symbol"], "side": c["side"]} for c in board["long"] + board["short"]
+                     if not c.get("reference")],
            "cards": cards, "built_at": now.isoformat(timespec="seconds"),
            # late = 入场窗第 1 天过后才补记的 (上线前的信号日按当时的信号表与冻结规则重算)
            "late": us_clock.next_trading_day(day) < now.date()}
