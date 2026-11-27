@@ -7,7 +7,7 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 const toasts = vi.hoisted(() => ({ calls: [] as unknown[][] }))
 vi.mock('@/components/Toast', () => ({ toast: (...a: unknown[]) => { toasts.calls.push(a) } }))
 
-import { ciScale, FROZEN_UNKNOWN, fR, isObserve, ledgerRows, nextRejudge, parseReason, regimeFp, regimeOf, tierReason, anchorText, gateText } from './p1'
+import { ciScale, FROZEN_UNKNOWN, fPct, fR, isObserve, ledgerRows, nextRejudge, parseReason, regimeFp, regimeOf, tierReason, anchorText, gateText } from './p1'
 import { RegimeBar } from './RegimeBar'
 import { LedgerBlock } from './LedgerBlock'
 import { CiBar, CI_MIN_PX } from './CiBar'
@@ -25,11 +25,26 @@ const $$ = (s: string) => [...host.querySelectorAll(s)]
 
 it('regime 依据: 字符串还原成 读数 / 门槛 / 是否满足 (门槛 = regime.py 常量)', () => {
   expect(parseReason('自选宽度 61%')).toMatchObject({ value: '61%', ok: true })
+  // Todo #17: 门槛百分比不得带浮点尾巴 (0.55*100 = 55.00000000000001 曾把标签列挤成竖排)
+  expect(parseReason('自选宽度 55%').threshold).toBe('≥ 55% · 防守 < 40%')
+  expect(parseReason('自选宽度 55%').threshold).not.toContain('00000000')
   expect(parseReason('自选宽度 48%')).toMatchObject({ ok: false })
   expect(parseReason('波动比5/60 1.62')).toMatchObject({ value: '1.62', ok: false })
   expect(parseReason('SPY > MA50').ok).toBe(true)
   expect(parseReason('跌破前20日低').ok).toBe(false)
   expect(parseReason('某新依据')).toMatchObject({ label: '某新依据', ok: null })
+})
+
+it('fPct: 比例转百分比无浮点尾巴 (Todo #17)', () => {
+  expect(0.55 * 100).not.toBe(55) // 浮点前提: 裸 ×100 会带尾巴
+  expect(fPct(0.55)).toBe('55%')
+  expect(fPct(0.4)).toBe('40%')
+  expect(fPct(0.125)).toBe('12.5%')
+  expect(fPct(0.07)).toBe('7%')
+  expect(fPct(0.12345)).toBe('12.35%')
+  expect(fPct(0)).toBe('0%')
+  expect(fPct(null)).toBe('—')
+  expect(fPct(Number.NaN)).toBe('—')
 })
 
 it('下次重判: 交易日取下一个整点槽位, 15:00 后写盘后慢层, 非交易日写下一交易日', () => {
