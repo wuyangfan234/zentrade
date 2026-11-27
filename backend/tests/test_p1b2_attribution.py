@@ -77,7 +77,8 @@ def test_t1_switch_day_emits_t1_card_with_live_geometry(tmp_path, monkeypatch, c
     _setup(tmp_path, monkeypatch, regime_state=A, spy_ok=True)
     _hourly_state(tmp_path, D, LIVE_DAY)                                     # 整点重判: 进攻 → 防守
     b = _t1_board(tmp_path)
-    assert b["long"] == []                                                   # 防守态多头上限 0 (只降不升)
+    # 防守态可下单多头上限 0 (只降不升); Todo #18 起多头只剩参考级卡 (观察级, 不进簿)
+    assert [c for c in b["long"] if c.get("grade") != "observe"] == [] and all(c.get("reference") for c in b["long"])
     (c,) = b["short"]
     assert c["symbol"] == "AMD" and c["timing_tier"] == "T1" and c["regime_state"] == D
     g = sd.geometry("short", 198.0, 4.0)                                     # 公式不变, 只把 c 换成现价

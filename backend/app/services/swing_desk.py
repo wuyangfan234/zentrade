@@ -1181,6 +1181,10 @@ def build_live(data_dir: Path, *, repo=None, loop=None, today: date | None = Non
             if cid in positions:
                 continue
             row = dict(c, signal_day=d.isoformat(), card_id=cid, entry_day_n=min(max(n_open, 0), ENTRY_DAYS))
+            if c.get("reference") and cid in in_book:
+                # Todo #18: 簿在切换前就以可下单卡落盘 (如盘中进攻→防守), 重算板把它排成参考级 → 仍按簿里的可下单卡展示
+                for k in ("reference", "grade", "blocked"):
+                    row.pop(k, None)
             if cid in closed or cid in closed_ids:
                 history.append(dict(row, state="closed", **(closed.get(cid) or {})))
                 continue
@@ -1189,7 +1193,7 @@ def build_live(data_dir: Path, *, repo=None, loop=None, today: date | None = Non
                                     voided_at=(paper.get(cid) or {}).get("at")))
                 continue
             t1 = c.get("timing_tier") == TIMING_T1   # P1-B2: 簿在切换前就落了, T1 卡本来就不在簿里, 不当作被排除
-            ref = c.get("reference") is True         # Todo #18 参考级: 设计上就不进簿, 落簿后照常上板 (不当作被排除)
+            ref = row.get("reference") is True       # Todo #18 参考级: 设计上就不进簿, 落簿后照常上板 (不当作被排除)
             if book is not None and cid not in in_book and not t1 and not ref:
                 history.append(dict(row, state="void", void_reason=excluded.get((c["symbol"], c["side"])) or "not_in_book",
                                     voided_at=(book or {}).get("built_at")))
