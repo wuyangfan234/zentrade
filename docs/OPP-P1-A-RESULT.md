@@ -27,7 +27,7 @@
 | 状态 / 审计 | `data/rules/regime_state.json`、`data/rules/regime_audit.jsonl` | 审计只追加；每次切换一行，记录时间、触发层、前后状态、触发条件和依据数值。不写结算台账。 |
 | 盘后接入 | `decision_scan_job._regime_close` → `watchlist_v4.save_signals(regime=…)` | 快照只追加新键；旧快照没有这些键时仍可读，机会板按 tight-v1 旧口径处理。 |
 | 盘中接入 | `daily_pipeline._market_mood_update` → `regime.evaluate_hourly` | 与大盘整点重判同一任务；只在 `market_mood.due_slot` 窗口内执行，同一 slot 只评估一次。没有实时现价时不评估。 |
-| 作用面 | `swing_desk.board_for_day` / `regime_for_snapshot` / `compose_boards` | 多头上限缺省：进攻 5、震荡 5、防守 0，可由 `swing.json` 的 `regime_limits` 覆盖（键可写 `进攻/震荡/防守` 或 `attack/range/defense`，非负整数；坏值忽略；仍受每边 5 张封顶）。空头：只在防守开，上限 5，卡带 `grade: "observe"`。 |
+| 作用面 | `swing_desk.board_for_day` / `regime_for_snapshot` / `compose_boards` | 多头上限缺省：进攻 5、震荡 5、防守 0，可由 `swing.json` 的 `regime_limits` 覆盖（键可写 `进攻/震荡/防守` 或 `attack/range/defense`，非负整数；坏值忽略；仍受每边 5 张封顶）。**2026-11-26（Todo #17）起**：缺省改为进攻 5 / 震荡 8 / 防守 0，regime 路径不再受每边 5 张封顶，改为每侧 12 张硬天花板（`regime.LIMIT_HARD` = `swing_desk.MAX_PER_SIDE_HARD`）；`"regime": false` 回滚仍每边 5 张。空头：只在防守开，上限 5，卡带 `grade: "observe"`。 |
 | 盘中降级生效 | `regime.intraday_override` + `regime.lower` | 只认状态文件里 `mode == "hourly"` 且 `as_of` = 快照日的下一个交易日（即这张板在盘中生效的那天）的状态，并与快照态取更防守的一个，只降不升。前一交易日、快照日当天、盘后写入的状态都不影响当日板（防跨日污染）。板的 `meta.regime` 里有 `source`（`snapshot` / `intraday`）和 `snapshot_state`，可以核对。 |
 | 观察级不进簿 | `watchlist_book.build_swing_day` | `grade == "observe"` 的卡记 `skipped: observe_only`，不进 `RULE_ID = swing` 的纸面下单簿。 |
 | 多尺度门 | `backend/app/opportunity/multi_scale_gate.py` | 慢：MA50；中：MA20 + 5 日斜率；快：4h Phantom 方向。慢中同意 → 放行；慢中冲突且快层与其一同向 → 只放行观察级；其余 → 不放行（fail-closed）。 |

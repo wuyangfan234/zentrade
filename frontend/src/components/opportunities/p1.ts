@@ -14,6 +14,9 @@ export const fR = (v: number | null | undefined) => {
   const a = Math.abs(v).toFixed(2)
   return `${Number(a) === 0 ? '' : v > 0 ? '+' : MINUS}${a}R`
 }
+/** 比例 → 百分比文本 (Todo #17): 先 ×100 再按两位小数取整并去尾零, 挡掉 0.55*100=55.00000000000001 这类浮点尾巴。
+ *  0.55 → '55%' / 0.4 → '40%' / 0.125 → '12.5%' / 0.12345 → '12.35%'; 非有限数 → '—'。百分比拼接一律走这里, 禁裸 `${v * 100}%`。 */
+export const fPct = (v: number | null | undefined) => (fin(v) ? `${Number((v * 100).toFixed(2))}%` : '—')
 
 // ───────────────────────────── regime ─────────────────────────────
 export const REGIME_STATES: RegimeState[] = ['进攻', '震荡', '防守']
@@ -41,7 +44,7 @@ export function parseReason(raw: string): RegimeReason {
   m = /^自选宽度\s*(\d+(?:\.\d+)?)%$/.exec(raw)
   if (m) {
     const v = Number(m[1]) / 100
-    return { raw, label: '自选宽度 (收盘 > MA20)', value: `${m[1]}%`, threshold: `≥ ${BREADTH_ATTACK * 100}% · 防守 < ${BREADTH_DEFENSE * 100}%`, ok: v >= BREADTH_ATTACK }
+    return { raw, label: '自选宽度 (收盘 > MA20)', value: `${m[1]}%`, threshold: `≥ ${fPct(BREADTH_ATTACK)} · 防守 < ${fPct(BREADTH_DEFENSE)}`, ok: v >= BREADTH_ATTACK }
   }
   m = /^SPY\s*([<>])\s*EMA10$/.exec(raw)
   if (m) return { raw, label: 'SPY 对 EMA10', value: m[1] === '>' ? '在上方' : '在下方', threshold: '> EMA10', ok: m[1] === '>' }
