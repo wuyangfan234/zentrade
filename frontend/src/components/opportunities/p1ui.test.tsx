@@ -7,7 +7,7 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 const toasts = vi.hoisted(() => ({ calls: [] as unknown[][] }))
 vi.mock('@/components/Toast', () => ({ toast: (...a: unknown[]) => { toasts.calls.push(a) } }))
 
-import { ciScale, FROZEN_UNKNOWN, fPct, fR, isObserve, ledgerRows, nextRejudge, parseReason, regimeFp, regimeOf, tierReason, anchorText, gateText } from './p1'
+import { ciScale, FROZEN_UNKNOWN, fPct, fR, isObserve, isReference, REFERENCE_LABEL, ledgerRows, nextRejudge, parseReason, regimeFp, regimeOf, tierReason, anchorText, gateText } from './p1'
 import { RegimeBar } from './RegimeBar'
 import { LedgerBlock } from './LedgerBlock'
 import { CiBar, CI_MIN_PX } from './CiBar'
@@ -182,6 +182,29 @@ it('卡: T0 跨日有效; 观察级 / T1 单独成组 + 虚线 + 徽章; T1 写�
   await act(async () => { (host.querySelector('[data-observe-order="META"]') as HTMLElement).click() })
   expect(toasts.calls[0][0]).toBe('META · 观察级不进纸面下单簿')
   expect(opened).toEqual([])
+})
+
+it('卡 (Todo #18): 防守态多头参考卡单独成组, 文案「参考级 · 防守态 · 不进簿」, 与账本观察级不混; 不进今日机会计数; 下单只提示', async () => {
+  const sw = swingWith([CARDS.t0, CARDS.observe, CARDS.reference])
+  const opened: string[] = []
+  await render(<BoardCards swing={sw} quotes={{}} quotesAt={null} model={new Map()} ctx={{}} nav={100000} onOpen={(s) => opened.push(s)} />)
+  expect($$('[data-board-grid] [data-board-card]').map((e) => e.getAttribute('data-board-card'))).toEqual(['NVDA'])
+  expect($$('[data-observe-grid] [data-board-card]').map((e) => e.getAttribute('data-board-card'))).toEqual(['TSLA'])
+  expect($$('[data-reference-grid] [data-board-card]').map((e) => e.getAttribute('data-board-card'))).toEqual(['MU'])
+  expect(host.querySelector('[data-observe-count]')!.textContent).toBe('观察级 1')
+  expect(host.querySelector('[data-reference-count]')!.textContent).toBe('参考级 1')
+  expect(host.querySelector('[data-reference-head]')!.textContent).toContain('防守态 · 不进簿')
+  const mu = host.querySelector('[data-board-card="MU"]')!
+  expect(mu.className).toContain('border-dashed')
+  expect(mu.querySelector('[data-reference-badge]')!.textContent).toBe(REFERENCE_LABEL)
+  expect(REFERENCE_LABEL).toBe('参考级 · 防守态 · 不进簿')
+  expect(mu.querySelector('[data-observe-badge]')).toBeNull()
+  expect(host.querySelector('[data-board-card="TSLA"] [data-observe-badge]')!.textContent).toBe('观察级')
+  await act(async () => { (host.querySelector('[data-observe-order="MU"]') as HTMLElement).click() })
+  expect(toasts.calls.at(-1)![0]).toBe('MU · 参考级 (防守态) 只供判断, 不进纸面下单簿')
+  expect(opened).toEqual([])
+  expect(isReference(CARDS.reference)).toBe(true)
+  expect(isReference(CARDS.observe)).toBe(false)
 })
 
 it('末行补齐: 3 张卡 2 列 → 末张横跨 2 列; 4 张卡 2 列 → 不动; 无布局 (jsdom) → 不动', async () => {

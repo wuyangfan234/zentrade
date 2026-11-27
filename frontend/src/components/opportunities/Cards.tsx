@@ -8,7 +8,7 @@ import { cardVerdict, dayTag, gapText, md, SIDE_ARROW, setupKind, usdS, zonePos 
 import { PriceRuler, RulerLegend } from '@/components/opportunities/PriceRuler'
 import { badge } from '@/components/ui/badge'
 import { AttrToggle, ObserveOrderButton, TimingTags } from '@/components/opportunities/CardMeta'
-import { isObserve } from '@/components/opportunities/p1'
+import { isObserve, isReference, REFERENCE_HINT, REFERENCE_LABEL } from '@/components/opportunities/p1'
 
 const fin = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v)
 /** 美元按整数取色 (四舍五入为 0 = 平); 百分比按原值取色 */
@@ -159,7 +159,7 @@ function BoardCard({ c, q, model, ctx, nav, onOpen, names }: { c: SwingBoardCard
         <span className="whitespace-nowrap">{`进场 ${px(lo)} ~ ${px(hi)}`}</span>
         <span className="whitespace-nowrap">{fin(qty) ? `${qty} 股` : '股数 —'}</span>
         {fin(qty) && fin(nav) && nav > 0 && <span className="whitespace-nowrap text-muted">{`占资金 ${Math.round((qty * mid) / nav * 100)}%`}</span>}
-        {obs && <span className="ml-auto"><ObserveOrderButton symbol={c.symbol} /></span>}
+        {obs && <span className="ml-auto"><ObserveOrderButton symbol={c.symbol} hint={isReference(c) ? REFERENCE_HINT : undefined} /></span>}
       </div>
       <AttrToggle c={c} names={names} />
     </div>
@@ -172,8 +172,10 @@ export function BoardCards({ swing, error, quotes, quotesAt, model, ctx, nav, on
 }) {
   const all = swing ? [...swing.long, ...swing.short].filter((c) => c.state !== 'holding') : []
   // P1-B2: 观察级卡 (grade=observe / 全部 T1 卡) 单独一组, 虚线降级, 不进「今日机会」计数, 也不折进「不做」
-  const observe = all.filter(isObserve)
-  const cards = all.filter((c) => !isObserve(c))
+  // Todo #18: 参考级 (防守态多头, 被行情关) 与观察级 (账本降级 / 多尺度门 / T1 / 空头过渡期) 分开成组, 文案不混
+  const reference = all.filter(isReference)
+  const observe = all.filter((c) => isObserve(c) && !isReference(c))
+  const cards = all.filter((c) => !isObserve(c) && !isReference(c))
   const vs = cards.map((c) => ({ c, v: cardVerdict(c) }))
   const act = vs.filter((x) => x.v.order).map((x) => x.c)
   // 同票同原因的多张卡只写一次
@@ -187,6 +189,7 @@ export function BoardCards({ swing, error, quotes, quotesAt, model, ctx, nav, on
     <>
       <span className={badge('limit')} title="机会板策略命中 · 只有这里进入模拟下单">策略选出</span>
       {observe.length > 0 && <span data-observe-count={observe.length} className={badge('limit')}>{`观察级 ${observe.length}`}</span>}
+      {reference.length > 0 && <span data-reference-count={reference.length} className={badge('limit')} title={REFERENCE_HINT}>{`参考级 ${reference.length}`}</span>}
       {act.length > 0 && <RulerLegend kind="board" closed={closedPx} />}
     </>
   )
@@ -205,6 +208,14 @@ export function BoardCards({ swing, error, quotes, quotesAt, model, ctx, nav, on
             </div>
             <FillGrid data-observe-grid="" className={GRID}>
               {observe.map((c) => <BoardCard key={c.card_id ?? `${c.symbol}${c.side}${c.timing_tier ?? ''}`} c={c} q={quotes[c.symbol]} model={model} ctx={ctx[c.symbol]} nav={nav} onOpen={onOpen} names={names} />)}
+            </FillGrid>
+          </>}
+          {reference.length > 0 && <>
+            <div data-reference-head className="flex flex-wrap items-center gap-2 border-t border-dashed border-border px-3 pb-1.5 pt-2 text-[12px] text-secondary">
+              <b className="text-foreground">{`参考级 ${reference.length}`}</b><span>{REFERENCE_LABEL.replace(/^参考级 · /, '')}</span>
+            </div>
+            <FillGrid data-reference-grid="" className={GRID}>
+              {reference.map((c) => <BoardCard key={c.card_id ?? `${c.symbol}${c.side}ref`} c={c} q={quotes[c.symbol]} model={model} ctx={ctx[c.symbol]} nav={nav} onOpen={onOpen} names={names} />)}
             </FillGrid>
           </>}
           {skip.length > 0 && (

@@ -1004,6 +1004,9 @@ export type SwingBoardCard = {
   blocked?: 'holding_other' | 'cooldown' | 'earnings' | 'direction_conflict' | 'paper_watch' | 'observe_only' | null
   /** P1-B2 (docs/P1-B2-CARD-ATTRIBUTION.md) 观察级卡: 只上板, 不进纸面下单簿 (含全部 T1 卡) */
   grade?: 'observe' | null
+  /** Todo #18 参考级卡: 防守态多头按 regime_reference_limits 出, 只上板可见, 一律观察级、永不进纸面下单簿
+   *  (与账本观察档 ledger_tier=observe 的「观察级」语义不同: 这里是被行情关, 那里是被账本降级) */
+  reference?: boolean
   /** P1-B2 卡归因五字段 (只追加) */
   regime_state?: RegimeState | null
   gate_id?: string

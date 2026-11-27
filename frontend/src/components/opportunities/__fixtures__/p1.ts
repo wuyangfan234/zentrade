@@ -43,6 +43,10 @@ export const CARDS = {
     grade: 'observe', ledger_tier: 'observe', strategies: [{ id: 'tv_chandelier_exit', name: '吊灯翻空' }],
     score_components: { rules: [{ strategy: 'tv_chandelier_exit', n: 210, excess: 0.031, shrunk: 0.0271, tier: 'observe' }], k: 30, total: 0.0271 },
   }),
+  /** Todo #18 参考级: 防守态多头, 被行情关 (不是账本降级) */
+  reference: base('MU', 'long', {
+    grade: 'observe', blocked: 'observe_only', reference: true, verdict: undefined,
+  }),
   t1: base('META', 'short', {
     grade: 'observe', timing_tier: 'T1', blocked: 'observe_only', verdict: undefined, signal_close: 598.2,
     t1: { day: '2026-11-25', valid_until: '2026-11-26', from: '震荡', to: '防守', switched_at: '2026-11-25T11:00:00-05:00', slot: '11:00',

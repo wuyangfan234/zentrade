@@ -138,6 +138,10 @@ export function ciScale(vals: (number | null | undefined)[]): { min: number; max
 // ───────────────────────────── 卡 ─────────────────────────────
 export const isObserve = (c: Pick<SwingBoardCard, 'grade' | 'blocked' | 'timing_tier'>) =>
   c.grade === 'observe' || c.blocked === 'observe_only' || c.timing_tier === 'T1'
+/** Todo #18 参考级 (防守态多头, 被行情关): 视觉同观察级, 文案单独 — 与账本降级的「观察级」区分 */
+export const isReference = (c: Pick<SwingBoardCard, 'reference'>) => c.reference === true
+export const REFERENCE_LABEL = '参考级 · 防守态 · 不进簿'
+export const REFERENCE_HINT = '参考级 (防守态) 只供判断, 不进纸面下单簿'
 export const ANCHOR_SRC_ZH: Record<string, string> = { live: '实时报价', snapshot: '当日快照', premarket: '盘前价', unknown: '来源未知' }
 export const TIER_EN_ZH: Record<string, string> = { active: '在用', observe: '观察', revived: '复活', rank: '排序因子' }
 export function anchorText(t: CardT1Info | null | undefined): string {
