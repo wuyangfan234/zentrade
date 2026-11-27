@@ -22,6 +22,12 @@
 兜底。``"regime": false`` = 回到 tight-v1 (空头只看 SPY < MA50, 每边 5 张),
 且 regime 不再评估、不写状态与审计; 无需改代码。
 
+参考级卡 (Todo #18, 2026-11-26 用户原则「交易参考系统不能没有参考性」): 可下单上限之外, 另有一个**参考上限**
+(``rules/swing.json`` 的 ``regime_reference_limits``, 缺省 ``REFERENCE_LONG_CAP`` = 防守 3, 进攻/震荡 0)。
+参考卡接在可下单卡之后出, 上板可见、一律观察级 (grade=observe + reference=True), 走纸面簿既有的 observe_only
+拦截, 永不进纸面下单簿。``regime_limits`` 仍只表示**可下单**上限 (防守 0 不变), 两个键互不借用;
+可下单 + 参考合计仍受 ``LIMIT_HARD`` = 12 封顶。``"regime": false`` 回滚 = regime 整体不生效, 自然也没有参考卡。
+
 纯函数 (slow_target / fast_target / step) 不读文件、不出网, 便于单测与历史回放。
 """
 from __future__ import annotations
@@ -63,6 +69,8 @@ MIN_DWELL_DAYS = 3                          # 切换后至少驻留 3 个交易�
 LIMIT_HARD = 12
 LONG_CAP = {ATTACK: 5, RANGE: 8, DEFENSE: 0}
 SHORT_CAP = {ATTACK: 0, RANGE: 0, DEFENSE: 5}
+# 多头参考上限 (Todo #18): 只出「参考级」卡 (上板可见, 不进纸面下单簿), 与上面的可下单上限分开存、分开配。
+REFERENCE_LONG_CAP = {ATTACK: 0, RANGE: 0, DEFENSE: 3}
 LIMIT_ALIASES = {"attack": ATTACK, "range": RANGE, "defense": DEFENSE}
 
 STATE_FILE = "regime_state.json"
@@ -95,6 +103,27 @@ def long_limits(data_dir: Path | None) -> dict[str, int]:
             if st in RANK and isinstance(v, int) and not isinstance(v, bool) and v >= 0:
                 out[st] = min(v, LIMIT_HARD)
     return out
+
+
+def reference_limits(data_dir: Path | None) -> dict[str, int]:
+    """多头每态**参考**上限: swing.json 的 ``regime_reference_limits`` (键同 regime_limits, 也认 attack/range/defense);
+    缺省 / 坏值按 REFERENCE_LONG_CAP; 超过 LIMIT_HARD (12) 的按 12 截。这里的卡只上板、不进纸面下单簿;
+    与 ``regime_limits`` (可下单上限) 是两个键, 不互相读。"""
+    out = dict(REFERENCE_LONG_CAP)
+    raw = (_swing_cfg(data_dir) or {}).get("regime_reference_limits")
+    if isinstance(raw, dict):
+        for k, v in raw.items():
+            st = LIMIT_ALIASES.get(k, k)
+            if st in RANK and isinstance(v, int) and not isinstance(v, bool) and v >= 0:
+                out[st] = min(v, LIMIT_HARD)
+    return out
+
+
+def reference_caps(state: str | None, data_dir: Path | None = None) -> dict[str, int] | None:
+    """{"long": n} = 该态多头参考卡上限 (只上板, 不进簿); 未知状态 = None。空头没有参考档 (空头卡本来就全是观察级)。"""
+    if state not in RANK:
+        return None
+    return {"long": reference_limits(data_dir)[state]}
 
 
 def enabled(data_dir: Path | None) -> bool:

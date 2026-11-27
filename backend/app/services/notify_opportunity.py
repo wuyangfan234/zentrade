@@ -267,6 +267,8 @@ def _swing_lines(data_dir: Path, as_of) -> list[str] | None:
     lines = []
     for side, tag in (("long", "多"), ("short", "空")):
         for c in board.get(side) or []:
+            if c.get("reference"):
+                continue        # Todo #18 参考级卡只上板, 不进簿, 不当作挂单推送
             lo, hi = c["entry_zone"]
             lines.append(f"{c['symbol']} {tag} 挂单 {lo:.2f}-{hi:.2f} 止损 {c['stop']:.2f} 目标 {c['target']:.2f}"
                          f" · {'+'.join(x['name'] for x in c.get('strategies') or [])}")

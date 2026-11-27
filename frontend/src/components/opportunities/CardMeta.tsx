@@ -4,7 +4,7 @@ import { useState } from 'react'
 import type { SwingBoardCard } from '@/lib/api'
 import { badge } from '@/components/ui/badge'
 import { toast } from '@/components/Toast'
-import { anchorText, fR, gateText, isObserve, TIER_EN_ZH } from '@/components/opportunities/p1'
+import { anchorText, fR, gateText, isObserve, isReference, REFERENCE_HINT, REFERENCE_LABEL, TIER_EN_ZH } from '@/components/opportunities/p1'
 
 export const OBSERVE_HINT = '观察级不进纸面下单簿'
 
@@ -16,17 +16,18 @@ export function TimingTags({ c }: { c: SwingBoardCard }) {
         <span data-timing="T1" className={badge('warn')} title={c.t1 ? `${c.t1.from ?? ''} → ${c.t1.to ?? ''} · 有效至 ${c.t1.valid_until ?? '—'}` : undefined}>⚡ 盘中切换</span>
         <span data-anchor="" className="whitespace-nowrap text-[12px] tabular-nums text-secondary">{anchorText(c.t1)}</span>
       </> : c.timing_tier === 'T0' ? <span data-timing="T0" className={badge('status')}>跨日有效</span> : null}
-      {obs && <span data-observe-badge="" className={badge('limit')}>{c.timing_tier === 'T1' ? '观察级·不进纸面下单' : '观察级'}</span>}
+      {isReference(c) ? <span data-reference-badge="" className={badge('limit')} title={REFERENCE_HINT}>{REFERENCE_LABEL}</span>
+        : obs && <span data-observe-badge="" className={badge('limit')}>{c.timing_tier === 'T1' ? '观察级·不进纸面下单' : '观察级'}</span>}
       {c.headwind && <span data-headwind="" className={badge('warn')} title="盘中切换后这个方向上限为 0 · 未成交卡排到后面">逆风</span>}
     </div>
   )
 }
 
 /** 观察级卡的下单按钮: 点了只提示, 不进下单链 */
-export function ObserveOrderButton({ symbol }: { symbol: string }) {
+export function ObserveOrderButton({ symbol, hint = OBSERVE_HINT }: { symbol: string; hint?: string }) {
   return (
-    <button type="button" data-observe-order={symbol} title={OBSERVE_HINT}
-      onClick={(e) => { e.stopPropagation(); toast(`${symbol} · ${OBSERVE_HINT}`, 'error') }}
+    <button type="button" data-observe-order={symbol} title={hint}
+      onClick={(e) => { e.stopPropagation(); toast(`${symbol} · ${hint}`, 'error') }}
       onKeyDown={(e) => e.stopPropagation()}
       className="inline-flex h-6 shrink-0 items-center rounded-btn border border-dashed border-secondary/70 px-2 text-[12px] font-medium text-secondary hover:text-foreground">
       下单

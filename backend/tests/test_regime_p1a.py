@@ -307,13 +307,25 @@ def _empty_repo(tmp_path):
 def test_defense_opens_short_as_observe_only_and_closes_long(tmp_path, monkeypatch, cal):
     watch = _setup(tmp_path, monkeypatch, regime_state=D, spy_ok=False)
     board = sd.board_for_day(tmp_path, SIG_DAY, repo=object())
-    assert board["long"] == [] and [c["symbol"] for c in board["short"]] == ["AMD"]
+    # Todo #18: 防守态可下单多头仍 0; 多头只出参考级卡 (全部观察级, 下面断言不进簿)
+    assert _orderable_long(board) == [] and [c["symbol"] for c in board["short"]] == ["AMD"]
+    assert {c["symbol"] for c in board["long"]} == {"L1", "L2", "L3"} and all(_is_ref(c) for c in board["long"])
     assert board["short"][0]["grade"] == "observe" and board["meta"]["regime"]["state"] == D
     assert board["meta"]["short_gate"] is True                               # SPY 在 MA50 上也开 (由 regime 定)
     built = wb.build_day(tmp_path, _empty_repo(tmp_path), SIG_DAY, as_of_close=SIG_DAY, watch=watch,
                          pm=wv.permission(tmp_path))
     assert built["cards"] == []
     assert {"symbol": "AMD", "side": "short", "reason": "observe_only"} in built["skipped"]
+    for s in ("L1", "L2", "L3"):
+        assert {"symbol": s, "side": "long", "reason": "observe_only"} in built["skipped"]
+
+
+def _is_ref(c):
+    return c.get("reference") is True and c.get("grade") == "observe" and c.get("blocked") == "observe_only"
+
+
+def _orderable_long(b):
+    return [c for c in b["long"] if c.get("grade") != "observe"]
 
 
 def test_attack_and_range_no_short_and_long_caps(tmp_path, monkeypatch, cal):
@@ -401,7 +413,7 @@ def test_intraday_downgrade_applies_to_same_day_board(tmp_path, monkeypatch, cal
     assert sd.board_for_day(tmp_path, SIG_DAY, repo=object())["short"] == []
     b = sd.board_for_day(tmp_path, SIG_DAY, repo=object(), live_prices=lambda syms, d: {"AMD": (198.0, "live")},
                          t1_today=LIVE_DAY)
-    assert b["long"] == [] and [c["symbol"] for c in b["short"]] == ["AMD"]
+    assert _orderable_long(b) == [] and all(_is_ref(c) for c in b["long"]) and [c["symbol"] for c in b["short"]] == ["AMD"]
     assert b["short"][0]["timing_tier"] == "T1" and b["short"][0]["grade"] == "observe"
     assert b["meta"]["regime"]["state"] == D and b["meta"]["regime"]["source"] == "intraday"
     assert b["meta"]["regime"]["snapshot_state"] == A and b["meta"]["regime"]["caps"] == {"long": 0, "short": 5}
@@ -414,7 +426,7 @@ def test_intraday_state_never_upgrades_board(tmp_path, monkeypatch, cal):
     _setup(tmp_path, monkeypatch, regime_state=D, spy_ok=True)
     _hourly_state(tmp_path, A, LIVE_DAY)
     b = sd.board_for_day(tmp_path, SIG_DAY, repo=object())
-    assert b["long"] == [] and b["meta"]["regime"]["state"] == D and b["meta"]["regime"]["source"] == "snapshot"
+    assert _orderable_long(b) == [] and b["meta"]["regime"]["state"] == D and b["meta"]["regime"]["source"] == "snapshot"
 
 
 @pytest.mark.parametrize("as_of,mode", [(SIG_DAY, "hourly"), (date(2026, 10, 7), "hourly"),
@@ -514,6 +526,152 @@ def test_regime_limits_above_hard_ceiling_are_clamped(tmp_path, monkeypatch, cal
               short_rules=(), atr={s: 2.0 for s in syms}, h4_state={s: "long" for s in syms})
     assert len(sd.compose_boards(**kw, max_long=99)["long"]) == sd.MAX_PER_SIDE_HARD
     assert len(sd.compose_boards(**kw)["long"]) == sd.MAX_PER_SIDE
+
+
+# ── Todo #18 (2026-11-26 用户原则「交易参考系统不能没有参考性」): 防守态多头出参考级卡, 上板可见、永不进纸面簿 ──
+
+def _set_ref_limits(tmp_path, lim):
+    p = tmp_path / "rules" / "swing.json"
+    raw = json.loads(p.read_text())
+    raw["regime_reference_limits"] = lim
+    p.write_text(json.dumps(raw))
+
+
+def _book(tmp_path, syms):
+    return wb.build_day(tmp_path, _empty_repo(tmp_path), SIG_DAY, as_of_close=SIG_DAY, watch=set(syms),
+                        pm=wv.permission(tmp_path))
+
+
+def test_defense_reference_long_3_cards_all_observe_and_never_booked(tmp_path, monkeypatch, cal):
+    """E1: 防守态、多头候选 14 张 → 出 3 张参考卡, 全部观察级; 纸面下单簿一张多头都不收 (走 observe_only 拦截)。"""
+    _setup_many(tmp_path, monkeypatch, regime_state=D)
+    assert rg.REFERENCE_LONG_CAP == {A: 0, R: 0, D: 3} and rg.reference_caps(D, tmp_path) == {"long": 3}
+    b = sd.board_for_day(tmp_path, SIG_DAY, repo=object())
+    assert len(b["long"]) == 3 and all(_is_ref(c) for c in b["long"])       # 旧实现: 防守多头 0 张
+    assert b["meta"]["reference"] == {"long": 3, "cap": 3}
+    built = _book(tmp_path, [f"M{i:02d}" for i in range(N_MANY)])
+    assert [c for c in built["cards"] if c.get("side", "long") == "long"] == []
+    refs = {c["symbol"] for c in b["long"]}
+    assert {x["symbol"] for x in built["skipped"] if x.get("reason") == "observe_only"} >= refs
+    # 交易环/实时板同口径: 参考卡行带 blocked=observe_only (交易环不挂单)
+    assert all(c["blocked"] == "observe_only" for c in b["long"])
+
+
+def test_defense_orderable_long_stays_zero_with_reference_cap(tmp_path, monkeypatch, cal):
+    """E2: 参考上限不得变成可下单上限 — regime_limits 的防守仍 0, caps["long"] 仍 0, 可下单多头 0 张。"""
+    _setup_many(tmp_path, monkeypatch, regime_state=D)
+    _set_ref_limits(tmp_path, {"防守": 5})
+    assert rg.long_limits(tmp_path)[D] == 0 and rg.caps(D, tmp_path) == {"long": 0, "short": 5}
+    b = sd.board_for_day(tmp_path, SIG_DAY, repo=object())
+    assert b["meta"]["regime"]["caps"] == {"long": 0, "short": 5}
+    assert _orderable_long(b) == [] and len(b["long"]) == 5
+    # 反过来: regime_limits 里写参考键也不影响参考上限 (两个键互不借用)
+    p = tmp_path / "rules" / "swing.json"
+    raw = json.loads(p.read_text())
+    raw.pop("regime_reference_limits")
+    raw["regime_limits"] = {"防守": 0, "reference": 9}
+    p.write_text(json.dumps(raw))
+    assert rg.reference_limits(tmp_path)[D] == 3 and rg.long_limits(tmp_path)[D] == 0
+
+
+def test_regime_off_rollback_has_no_reference_cards(tmp_path, monkeypatch, cal):
+    """E3: "regime": false → 不产生参考卡, 仍是每边 5 张 (tight-v1), 卡上无 grade / reference。"""
+    _setup_many(tmp_path, monkeypatch, regime_state=D, regime_switch=False)
+    _set_ref_limits(tmp_path, {"防守": 5})
+    b = sd.board_for_day(tmp_path, SIG_DAY, repo=object())
+    assert "regime" not in b["meta"] and "reference" not in b["meta"]
+    assert len(b["long"]) == sd.MAX_PER_SIDE == 5
+    assert all("reference" not in c and "grade" not in c for c in b["long"] + b["short"])
+    # compose_boards 不传 max_long (tight-v1) 时, 即使传了 reference_long 也不出参考卡
+    rows = [_row("macd_golden", f"X{i:02d}") for i in range(20)]
+    syms = [r["symbol"] for r in rows]
+    kw = dict(signals=rows, closes={s: 100.0 for s in syms}, as_of=SIG_DAY, long_rules=("macd_golden",),
+              short_rules=(), atr={s: 2.0 for s in syms}, h4_state={s: "long" for s in syms})
+    out = sd.compose_boards(**kw, reference_long=3)["long"]
+    assert len(out) == 5 and not any(c.get("reference") for c in out)
+
+
+@pytest.mark.parametrize("cfg,want", [({"防守": 5}, 5), ({"defense": 1}, 1), ({"防守": 0}, 0), ({"防守": 20}, 12),
+                                      ({"防守": -1}, 3), ({"防守": True}, 3)])
+def test_reference_cap_configurable_and_clamped_to_12(tmp_path, monkeypatch, cal, cfg, want):
+    """E4: 参考上限可配 (写 5 出 5); 超 12 按 12 截; 坏值回缺省 3。"""
+    _setup_many(tmp_path, monkeypatch, regime_state=D)
+    _set_ref_limits(tmp_path, cfg)
+    assert rg.reference_limits(tmp_path)[D] == want
+    b = sd.board_for_day(tmp_path, SIG_DAY, repo=object())
+    assert len(b["long"]) == want and all(_is_ref(c) for c in b["long"]) and _orderable_long(b) == []
+
+
+def test_reference_plus_orderable_capped_by_hard_ceiling():
+    """E4 补: compose_boards 里 可下单 + 参考 合计不越过 MAX_PER_SIDE_HARD (12); 参考卡排在可下单卡之后。"""
+    rows = [_row("macd_golden", f"X{i:02d}") for i in range(20)]
+    syms = [r["symbol"] for r in rows]
+    kw = dict(signals=rows, closes={s: 100.0 for s in syms}, as_of=SIG_DAY, long_rules=("macd_golden",),
+              short_rules=(), atr={s: 2.0 for s in syms}, h4_state={s: "long" for s in syms})
+    out = sd.compose_boards(**kw, max_long=10, reference_long=12, shadow=True)
+    assert len(out["long"]) == 12 and len(_orderable_long(out)) == 10
+    assert [_is_ref(c) for c in out["long"]] == [False] * 10 + [True] * 2
+    # 影子结算口径不变: cut 仍按可下单上限截 (参考卡也在 cut 里), 且 cut 卡不带参考标记
+    cut = [c for c in out["shadow"] if c["shadow"] == "cut"]
+    assert len(cut) == 10 and not any(c.get("reference") or c.get("blocked") for c in cut)
+
+
+@pytest.mark.parametrize("state,n", [(A, 5), (R, 8)])
+def test_attack_and_range_unaffected_by_reference(tmp_path, monkeypatch, cal, state, n):
+    """E5: 进攻 5 / 震荡 8 维持 #17 行为, 没有参考卡 (全部可下单)。"""
+    _setup_many(tmp_path, monkeypatch, regime_state=state)
+    b = sd.board_for_day(tmp_path, SIG_DAY, repo=object())
+    assert len(b["long"]) == n and _orderable_long(b) == b["long"] and "reference" not in b["meta"]
+    assert not any(c.get("reference") for c in b["long"])
+
+
+def test_reference_cards_visible_on_live_board_after_book_and_not_pushed(tmp_path, monkeypatch, cal):
+    """参考卡落簿后在实时板仍可见 (pending + blocked=observe_only, 不当作被簿排除); 收盘推送不当作挂单列出;
+    交易环读的纸面簿里没有它们。"""
+    from app.services import decision_scan_job as job
+    from app.services import notify_opportunity as no
+    _setup_many(tmp_path, monkeypatch, regime_state=D)
+    syms = [f"M{i:02d}" for i in range(N_MANY)]
+    built = _book(tmp_path, syms)
+    wb.save_day(tmp_path, built)
+    assert [c for c in (wb.load_day(tmp_path, SIG_DAY) or {}).get("cards") or [] if c.get("side", "long") == "long"] == []
+    monkeypatch.setattr(no, "_repo_for_push", lambda: None)
+    assert no._swing_lines(tmp_path, SIG_DAY) == []                         # 参考卡不当作挂单推送
+    monkeypatch.setattr(job, "_watchlist", lambda: set(syms))
+    monkeypatch.setattr(sd, "_live_prices", lambda repo, s, today, now=None: {x: (100.5, "live") for x in s})
+    monkeypatch.setattr(sd, "_earnings_blocked", lambda *a: set())
+    monkeypatch.setattr(us_clock, "now", lambda: datetime.combine(LIVE_DAY, time(11, 30), tzinfo=us_clock.tz))
+    out = sd.build_live(tmp_path, repo=object(), today=LIVE_DAY)
+    refs = [c for c in out["long"] if c.get("reference")]
+    assert len(refs) == 3 and all(c["blocked"] == "observe_only" and c["state"] in ("pending", "in_zone") for c in refs)
+    assert not any(h["symbol"] in {c["symbol"] for c in refs} for h in out["history"])
+    assert not any(c.get("headwind") for c in refs)
+
+
+def test_booked_long_shown_as_orderable_after_intraday_downgrade(tmp_path, monkeypatch, cal):
+    """簿在进攻态落盘 (3 张可下单多头), 盘中降到防守: 重算板把它们排成参考级, 但实时板仍按簿里的可下单卡展示 (逆风)。"""
+    from app.services import decision_scan_job as job
+    watch = _setup(tmp_path, monkeypatch, regime_state=A, spy_ok=True)
+    wb.save_day(tmp_path, _book(tmp_path, watch))
+    _hourly_state(tmp_path, D, LIVE_DAY)
+    monkeypatch.setattr(job, "_watchlist", lambda: set(watch))
+    monkeypatch.setattr(sd, "_live_prices", lambda repo, s, today, now=None: {x: (101.0, "live") for x in s})
+    monkeypatch.setattr(sd, "_earnings_blocked", lambda *a: set())
+    monkeypatch.setattr(us_clock, "now", lambda: datetime.combine(LIVE_DAY, time(11, 30), tzinfo=us_clock.tz))
+    # 前提 (防空转): 盘中降到防守后, 重算板确实把这 3 张排成参考级; 而簿里它们是可下单卡
+    rb = sd.board_for_day(tmp_path, SIG_DAY, repo=object())
+    assert rb["meta"]["regime"]["state"] == D and {c["symbol"] for c in rb["long"]} == {"L1", "L2", "L3"}
+    assert all(_is_ref(c) for c in rb["long"])
+    booked = {c["symbol"] for c in (wb.load_day(tmp_path, SIG_DAY) or {}).get("cards") or [] if c.get("side", "long") == "long"}
+    assert booked == {"L1", "L2", "L3"}
+    out = sd.build_live(tmp_path, repo=object(), today=LIVE_DAY)
+    longs = {c["symbol"]: c for c in out["long"]}
+    assert set(longs) == {"L1", "L2", "L3"}
+    # 边界锁: 在簿卡按可下单卡展示 — 不带 reference / grade, blocked 不是 observe_only, 不进历史作废, 标逆风
+    assert all(not c.get("reference") and c.get("grade") is None and c.get("headwind") for c in longs.values())
+    assert all(c.get("blocked") != "observe_only" for c in longs.values())
+    assert not any(h["symbol"] in longs for h in out["history"])
+
 
 # ── review fixes: minimum dwell (3 trading days), downgrade exempt ─────
 
