@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+from datetime import UTC, datetime
 
 from app.services import factor_intake as fi
 
@@ -56,7 +57,8 @@ def test_retry_revalidates_cached_model_result_without_another_model_call(tmp_pa
     item_id = "cached"
     items = {item_id: {
         "id": item_id, "source": "manual", "source_name": "投递", "title": "CLV", "body": "F_t uses weighted CLV",
-        "fetched_at": "2026-11-05T00:00:00+00:00",
+        # 相对时间: _save_items 只保留 fetched_at 在 120 天内的非 pending 条目, 写死日期会在 2027-03 后被剪掉。
+        "fetched_at": datetime.now(UTC).isoformat(),
         "stage": "archived", "failure": "dsl_compile", "reason": "公式编译失败 E014",
         "attempts": 4, "retry_count": 3, "last_model_text": raw,
     }}
