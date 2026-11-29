@@ -3,16 +3,19 @@ from __future__ import annotations
 
 import json
 import threading
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 
 from app.services import factor_discover as fd
 from app.services import factor_intake as fi
 
 
 def _seed(data_dir, entries):
+    """published 必须用相对当前时间: 写死日期 30 天后会超出 fi.FRESH_DAYS 新鲜度窗口,
+    queued 条目在分拣前被判 stale 归档, 用例随时间流逝变红 (2026-11-29 实证)。"""
+    published = (datetime.now(UTC) - timedelta(days=1)).isoformat()
     items = {}
     for e in entries:
-        items[e["id"]] = {"source": "concretum", "source_name": "Concretum", "link": "", "published": "2026-10-30T00:00:00+00:00",
+        items[e["id"]] = {"source": "concretum", "source_name": "Concretum", "link": "", "published": published,
                           "fetched_at": datetime.now(UTC).isoformat(), "prefilter": "llm", **e}
     fi._save_items(data_dir, items)
 
