@@ -37,6 +37,7 @@ PLAN = [  # (scene, width, theme)
     ('crowd', 1280, 'dark'), ('crowd', 1440, 'dark'), ('crowd', 1920, 'dark'), ('crowd', 390, 'dark'),
     ('two', 1440, 'dark'), ('two', 1920, 'dark'), ('sparse', 1440, 'dark'), ('sparse', 1920, 'dark'), ('four', 1920, 'dark'),
     ('ci', 1440, 'dark'), ('ci', 390, 'dark'), ('ci', 1440, 'light'), ('ci', 390, 'light'),
+    ('ci', 1280, 'dark'), ('ci', 1920, 'dark'), ('ci', 1920, 'light'),  # Todo #22 三档列宽
 ]
 ONLY = set(filter(None, os.environ.get('ONLY', '').split(',')))
 
@@ -55,6 +56,18 @@ MEASURE = r"""() => {
     out.ledger = { rowH: rows, groupH: grp, headH: th && getComputedStyle(th).display !== 'none' ? +R(th).height.toFixed(1) : null, footH: tf ? +R(tf).height.toFixed(1) : null,
       legendH: led.querySelector('[data-ledger-legend]') ? +R(led.querySelector('[data-ledger-legend]')).height.toFixed(1) : null,
       blockH: +R(led).height.toFixed(1), scrollX: sc ? sc.scrollWidth - sc.clientWidth : null, zeroSpread: zero.length ? Math.max(...zero) - Math.min(...zero) : null, trunc }
+    // Todo #22: 每列宽 / 区间条实宽 / 策略名自然宽 (含 pl-3 pr-2) / 账本与卡片网格左右缘
+    if (th && getComputedStyle(th).display !== 'none') out.ledger.cols = [...th.children].map(c => +R(c).width.toFixed(1))
+    const bars = [...led.querySelectorAll('[data-ci-bar]')].map(b => +R(b).width.toFixed(1))
+    out.ledger.ciW = [...new Set(bars)]
+    const ax = led.querySelector('[data-ci-axis]'); out.ledger.axisW = ax ? +R(ax).width.toFixed(1) : null
+    const cv = document.createElement('canvas').getContext('2d')
+    const nameTd = led.querySelector('[data-ledger-row] td')
+    if (nameTd) { cv.font = getComputedStyle(nameTd).font; out.ledger.nameText = Math.max(...[...led.querySelectorAll('[data-ledger-row] > td:first-child')].map(t => cv.measureText(t.textContent).width)).toFixed(1) }
+    const tb = led.querySelector('table'), lr = R(led), tr = tb ? R(tb) : null
+    const grid = document.querySelector('[data-board-grid]')
+    out.ledger.box = { left: +lr.left.toFixed(1), right: +lr.right.toFixed(1), tableL: tr && +tr.left.toFixed(1), tableR: tr && +tr.right.toFixed(1),
+      gridL: grid ? +R(grid).left.toFixed(1) : null, gridR: grid ? +R(grid).right.toFixed(1) : null }
   }
   out.grids = [...document.querySelectorAll('[data-grid-fill]')].map(g => {
     const name = g.getAttributeNames().filter(a => a.startsWith('data-') && !['data-grid-fill', 'data-grid-cols', 'data-in-zone'].includes(a))[0]
@@ -149,6 +162,8 @@ def run():
         led = v.get('ledger') or {}
         print(k, 'ovX', v['docOverflowX'], 'errs', len(v['errs']), '| ledger row', sorted(set(led.get('rowH', []))), 'grp', sorted(set(led.get('groupH', []))), 'head', led.get('headH'),
               'foot', led.get('footH'), 'legend', led.get('legendH'), 'block', led.get('blockH'), 'scrollX', led.get('scrollX'), 'zero', led.get('zeroSpread'), 'trunc', led.get('trunc'))
+        if led.get('cols') or led.get('ciW'):
+            print('    cols', led.get('cols'), 'ciW', led.get('ciW'), 'axisW', led.get('axisW'), 'nameText', led.get('nameText'), 'box', led.get('box'))
         for g in v['grids']:
             print('   ', g['name'], 'cols', g['cols'], 'cw', g['contentW'], [(r['n'], r['h'], r['w'], r['left'], r['right']) for r in g['rows']], 'bad', g['bad'][:6])
         if v['errs']:

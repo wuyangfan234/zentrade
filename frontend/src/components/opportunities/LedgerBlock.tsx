@@ -4,9 +4,11 @@
  * 区间: #11 已合入 main (2faa44e), 后端切片 (strategy_ledger._cell_view) 带 ci_low / ci_high, 按全表同一刻度画区间条;
  *   历史旧簿没有这两个字段时显示「区间未返回」, 条宽不变, 不错位。单独合 #10 (不含 #11) 时区间也显示未返回。
  * 行高 (2026-11-29 Todo #20): 数据行 = 区间条 22px + 上下各 2px = 26px, 分组头 20px, 表头单行 24px, 区间刻度移到表底;
- *   手机 < md 改两行式 (不横向滚动)。 */
+ *   手机 < md 改两行式 (不横向滚动)。
+ * 列宽 (2026-11-29 Todo #22): 策略列封顶 STRAT_W, 「95% 区间」列不设宽 = 吃剩余宽度, 区间条宽 = 该列实测内容宽 (≥ CI_MIN_W);
+ *   table-fixed 的 <col> 不认 clamp()/calc(% − px) (Chrome 实测按自动列平分), 所以策略列宽由 ledgerCols 按容器实测宽算出。 */
 import type { SwingBoardsPayload } from '@/lib/api'
-import { CiAxis, CiBar } from '@/components/opportunities/CiBar'
+import { CI_MIN_W, CiAxis, CiBar, useContentWidth } from '@/components/opportunities/CiBar'
 import { SIDE_ARROW } from '@/components/opportunities/terms'
 import { ciScale, fR, LEDGER_TIERS, ledgerOf, ledgerRows, TIER_ICON, TIER_OFF } from '@/components/opportunities/p1'
 
@@ -18,8 +20,23 @@ const TIER_CHIP: Record<string, string> = {
   在用: 'bg-accent/10 text-accent dark:text-blue-300', 复活: 'bg-accent/10 text-accent dark:text-blue-300',
   观察: 'bg-elevated text-foreground', 待定: 'border border-dashed border-warning/70 text-warning', 冷冻: 'border border-dashed border-warning/70 text-warning',
 }
-/** 区间条宽 (桌面 192px 列 − pr-2; 手机两行式第 2、3 轨 124 + 4 + 48 = 176, 0 基准与表底刻度同一横坐标) */
-const CI_W = 176
+/** 未量到宽度 (jsdom / 首帧前) 时的区间条宽 = 手机两行式第 2、3 轨 124 + 4 + 48 = 176 (各布局里最窄的一档, 不会溢出)。
+ *  真浏览器里条宽 = 表底刻度格的实测内容宽: 桌面 = 区间列 − pr-2, 手机 = 176; 每行与刻度同一个宽度, 0 基准同一横坐标。 */
+const CI_FALLBACK_W = 176
+/** 策略列宽上限: 实测最长策略名 volume_price_surge 13px 半粗 = 122.5px, ×1.3 ≈ 160 + 左右内边距 12 + 8 = 180, 取 200 留余量 */
+export const STRAT_W = 200
+/** 定宽列: 方向 64 + 滚动超额 76 + 样本 n 56 + 档位 96 (与 colgroup 一致) */
+export const FIXED_W = 64 + 76 + 56 + 96
+/** 区间列下限 = 条宽下限 + pr-2 (区间格 pl-0, 去掉 td 默认 1px 左内边距) */
+export const CI_COL_MIN = CI_MIN_W + 8
+/** 桌面表最小宽 (md 以上; 与 md:min-w-[640px] 一致) */
+export const TABLE_MIN = 640
+/** 策略列宽: 容器够宽时封顶 STRAT_W, 不够时先保区间列 ≥ CI_COL_MIN, 余下给策略列 (1280 视口 654 → 162, 仍放得下最长策略名)。
+ *  未量到 (0) 时按 STRAT_W。区间列不设宽, table-fixed 把剩余宽度全给它。 */
+export function ledgerCols(containerW: number): { strat: number } {
+  if (!(containerW > 0)) return { strat: STRAT_W }
+  return { strat: Math.max(0, Math.min(STRAT_W, Math.max(containerW, TABLE_MIN) - FIXED_W - CI_COL_MIN)) }
+}
 /** 手机 (< md) 两行式: 行 1 = 策略名 | 方向 | 档位; 行 2 = 超额 | 区间条 | n. 表头 / 表底刻度用同一套轨道, 390 宽不横滚 */
 const M_ROW = 'max-md:grid max-md:grid-cols-[48px_124px_48px_minmax(0,1fr)] max-md:items-center max-md:gap-x-1 max-md:px-3'
 const toneR = (v: number | null) => (v == null || Math.abs(v) < 0.005 ? 'text-foreground' : v > 0 ? 'text-bull dark:text-red-400' : 'text-bear')
@@ -31,6 +48,10 @@ export function LedgerBlock({ swing, names }: { swing: SwingBoardsPayload | null
   const groups = LEDGER_TIERS.map((t) => ({ t, rows: rows.filter((r) => r.tier === t) })).filter((g) => g.rows.length > 0)
   const other = rows.filter((r) => !(LEDGER_TIERS as string[]).includes(r.tier))
   if (other.length) groups.push({ t: other[0].tier as never, rows: other })
+  const [wrapRef, wrapW] = useContentWidth<HTMLDivElement>()
+  const [axisRef, axisW] = useContentWidth<HTMLTableCellElement>()
+  const { strat } = ledgerCols(wrapW)
+  const ciW = axisW > 0 ? axisW : CI_FALLBACK_W
   return (
     <section data-ledger="" className="mb-3 min-w-0 overflow-hidden rounded-card border border-border bg-surface">
       <div className="flex flex-wrap items-center gap-x-2 gap-y-1 px-3 py-2.5">
@@ -47,9 +68,9 @@ export function LedgerBlock({ swing, names }: { swing: SwingBoardsPayload | null
       {!l ? <div data-ledger-empty="" className="px-3 pb-3 text-[13px] text-muted">机会板未返回账本切片</div> : <>
         {STATUS_NOTE[l.status] && <div data-ledger-status={l.status} className="mx-3 mb-2 rounded-btn border border-warning/50 bg-warning/10 px-2.5 py-1.5 text-[12px] font-semibold text-warning">{STATUS_NOTE[l.status]}</div>}
         {rows.length === 0 ? <div data-ledger-empty="" className="px-3 pb-3 text-[13px] text-muted">账本切片无规则</div> : (
-          <div className="overflow-x-auto">
+          <div ref={wrapRef} className="overflow-x-auto">
             <table className="w-full table-fixed text-xs max-md:block md:min-w-[640px]" data-ledger-table="">
-              <colgroup><col /><col className="w-[64px]" /><col className="w-[76px]" /><col className="w-[192px]" /><col className="w-[56px]" /><col className="w-[96px]" /></colgroup>
+              <colgroup><col data-ledger-col="strategy" style={{ width: strat }} /><col className="w-[64px]" /><col className="w-[76px]" /><col data-ledger-col="ci" /><col className="w-[56px]" /><col className="w-[96px]" /></colgroup>
               <thead className="max-md:block"><tr className={`border-b border-border text-[11px] leading-4 text-secondary ${M_ROW}`}>
                 <th className="py-1 pl-3 text-left font-medium max-md:hidden">策略</th><th className="py-1 text-left font-medium max-md:hidden">方向</th>
                 <th className="py-1 pr-2 text-right font-medium max-md:col-start-1 max-md:pr-0 max-md:text-left">滚动超额</th>
@@ -68,7 +89,7 @@ export function LedgerBlock({ swing, names }: { swing: SwingBoardsPayload | null
                         <td className={`truncate py-0.5 pl-3 pr-2 text-[13px] font-semibold max-md:col-span-2 max-md:col-start-1 max-md:row-start-1 max-md:whitespace-normal max-md:break-words max-md:px-0 ${off ? 'text-secondary line-through decoration-warning/70' : 'text-foreground'}`} title={r.rule}>{r.name}</td>
                         <td className="whitespace-nowrap py-0.5 text-[12px] text-secondary max-md:col-start-3 max-md:row-start-1">{SIDE_ARROW[r.side]}</td>
                         <td className={`whitespace-nowrap py-0.5 pr-2 text-right text-[13px] font-semibold tabular-nums max-md:col-start-1 max-md:row-start-2 max-md:pr-0 max-md:text-left ${toneR(r.excess)}`}>{fR(r.excess)}</td>
-                        <td className="py-0.5 pr-2 max-md:col-span-2 max-md:col-start-2 max-md:row-start-2 max-md:pr-0"><CiBar v={r.excess} lo={r.lo} hi={r.hi} min={sc.min} max={sc.max} width={CI_W} dim={off} /></td>
+                        <td className="py-0.5 pl-0 pr-2 max-md:col-span-2 max-md:col-start-2 max-md:row-start-2 max-md:pr-0"><CiBar v={r.excess} lo={r.lo} hi={r.hi} min={sc.min} max={sc.max} width={ciW} dim={off} /></td>
                         <td className="whitespace-nowrap py-0.5 pr-2 text-right tabular-nums text-foreground max-md:col-start-4 max-md:row-start-2 max-md:pr-0"><span className="text-secondary md:hidden">{'n '}</span>{r.n ?? '—'}</td>
                         <td className="py-0.5 pr-3 max-md:col-start-4 max-md:row-start-1 max-md:justify-self-end max-md:pr-0"><span data-tier-chip={r.tier} className={`inline-flex h-5 items-center gap-1 whitespace-nowrap rounded-[4px] px-1.5 text-[11px] font-semibold leading-none ${TIER_CHIP[r.tier] ?? 'bg-elevated text-secondary'}`}>
                           <span aria-hidden="true">{TIER_ICON[r.tier] ?? '·'}</span>{off ? `${r.tier}·不出卡` : r.tier}</span></td>
@@ -80,7 +101,7 @@ export function LedgerBlock({ swing, names }: { swing: SwingBoardsPayload | null
               {/* 区间刻度放表底 (像图表 x 轴): 表头单行, 刻度仍与每行 0 基准同一横坐标 */}
               <tfoot className="max-md:block"><tr data-ledger-axis="" className={`border-t border-border ${M_ROW}`}>
                 <td colSpan={3} className="max-md:hidden" />
-                <td className="pb-0.5 pr-2 pt-1 max-md:col-span-2 max-md:col-start-2 max-md:pr-0"><CiAxis min={sc.min} max={sc.max} width={CI_W} /></td>
+                <td ref={axisRef} data-ledger-axis-cell="" className="pb-0.5 pl-0 pr-2 pt-1 max-md:col-span-2 max-md:col-start-2 max-md:pr-0"><CiAxis min={sc.min} max={sc.max} width={ciW} /></td>
                 <td colSpan={2} className="max-md:hidden" />
               </tr></tfoot>
             </table>

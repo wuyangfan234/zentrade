@@ -3,15 +3,42 @@
  *  - 0 基准 = 实线贯穿全高, 一眼看出跨没跨 0;
  *  - 区间整体 > 0 实色, 整体 < 0 熊色, 跨 0 = 负段琥珀斜纹 + 正段浅色 (不只靠颜色: data-ci-cross + 端点数字);
  *  - 区间宽度最小 MIN_PX 像素, 端点标数值 (窄时合成一个标签)。
- *  - 2026-11-29 (Todo #20) 高度 30 → CI_BAR_H = 22, 块级显示 (不留行内基线空隙): 账本数据行从约 34px 压到 26px。 */
+ *  - 2026-11-29 (Todo #20) 高度 30 → CI_BAR_H = 22, 块级显示 (不留行内基线空隙): 账本数据行从约 34px 压到 26px。
+ *  - 2026-11-29 (Todo #22) 宽度不再写死 176: 调用方用 useContentWidth 量所在格的内容宽后传 width, 刻度按实际像素重算
+ *    (不用 viewBox 缩放, 端点数字 / 0 基准线宽 / 区间最小宽度 / 斜纹都按真实像素画, 不会被拉伸变形)。 */
+import { useLayoutEffect, useState } from 'react'
+
 const fin = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v)
 const MINUS = '−'
 const n2 = (v: number) => { const a = Math.abs(v).toFixed(2); return `${Number(a) === 0 ? '' : v > 0 ? '+' : MINUS}${a}` }
 export const CI_MIN_PX = 8
 /** 区间条总高 (端点数字 + 条 + 0 基准); 账本行高契约 = 它 + 单元格上下各 2px */
 export const CI_BAR_H = 22
+/** 区间条最小 / 默认宽 (Todo #22): 桌面账本区间列吃剩余宽度, 但条宽不小于它 */
+export const CI_MIN_W = 192
 
-export function CiBar({ v, lo, hi, min, max, width = 176, strong = false, dim = false }: {
+/** 量元素内容宽 (clientWidth − 左右 padding, 向下取整), 随容器尺寸变化重量。
+ *  回调 ref: 元素晚挂载 (数据后到) 也能接上; 未布局 (jsdom / display:none) 时为 0, 调用方自行回退。 */
+export function useContentWidth<T extends HTMLElement>(): [(el: T | null) => void, number] {
+  const [el, setEl] = useState<T | null>(null)
+  const [w, setW] = useState(0)
+  useLayoutEffect(() => {
+    if (!el) return
+    const read = () => {
+      const cs = getComputedStyle(el)
+      const v = Math.floor(el.clientWidth - (parseFloat(cs.paddingLeft) || 0) - (parseFloat(cs.paddingRight) || 0))
+      setW(Number.isFinite(v) && v > 0 ? v : 0)
+    }
+    read()
+    if (typeof ResizeObserver === 'undefined') return
+    const ro = new ResizeObserver(read)
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [el])
+  return [setEl, w]
+}
+
+export function CiBar({ v, lo, hi, min, max, width = CI_MIN_W, strong = false, dim = false }: {
   v: number | null; lo: number | null; hi: number | null; min: number; max: number; width?: number; strong?: boolean; dim?: boolean
 }) {
   const W = width, H = CI_BAR_H, PAD = 6, Y = 15
@@ -50,7 +77,7 @@ export function CiBar({ v, lo, hi, min, max, width = 176, strong = false, dim = 
 }
 
 /** 表头刻度: 两端 + 0 */
-export function CiAxis({ min, max, width = 176 }: { min: number; max: number; width?: number }) {
+export function CiAxis({ min, max, width = CI_MIN_W }: { min: number; max: number; width?: number }) {
   const PAD = 6
   const x = (t: number) => PAD + ((t - min) / (max - min || 1)) * (width - PAD * 2)
   return (
