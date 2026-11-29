@@ -1,305 +1,6 @@
 {
+ "note": "Todo #22 复审重测: before = 54cfebd (修前), v1 = dfef9ef (审查打回版, 策略列封顶 200), after = 本次 (按实测名宽). nameText/names 字体由 computed style 分项拼 (旧探针 getComputedStyle().font 为空串, canvas 退回 10px 默认字体, 旧 90.0 作废; v1 组的 nameText 仍是旧量法, 只看其 cols 与 trunc)",
  "before": {
-  "before-full-1280-dark": {
-   "docOverflowX": 0,
-   "ledger": {
-    "rowH": [
-     26,
-     26.5,
-     26.5,
-     26.5,
-     26.5,
-     26,
-     26.5
-    ],
-    "groupH": [
-     20.5,
-     20,
-     20,
-     20,
-     20
-    ],
-    "headH": 24.5,
-    "footH": 20.5,
-    "legendH": 28,
-    "blockH": 424,
-    "scrollX": 0,
-    "zeroSpread": 0,
-    "trunc": [],
-    "cols": [
-     170,
-     64,
-     76,
-     192,
-     56,
-     96
-    ],
-    "ciW": [
-     176
-    ],
-    "axisW": 176,
-    "nameText": "90.0",
-    "box": {
-     "left": 248,
-     "right": 904,
-     "tableL": 249,
-     "tableR": 903,
-     "gridL": 249,
-     "gridR": 903
-    }
-   },
-   "errs": []
-  },
-  "before-full-1440-dark": {
-   "docOverflowX": 0,
-   "ledger": {
-    "rowH": [
-     26,
-     26.5,
-     26.5,
-     26.5,
-     26.5,
-     26,
-     26.5
-    ],
-    "groupH": [
-     20.5,
-     20,
-     20,
-     20,
-     20
-    ],
-    "headH": 24.5,
-    "footH": 20.5,
-    "legendH": 28,
-    "blockH": 424,
-    "scrollX": 0,
-    "zeroSpread": 0,
-    "trunc": [],
-    "cols": [
-     330,
-     64,
-     76,
-     192,
-     56,
-     96
-    ],
-    "ciW": [
-     176
-    ],
-    "axisW": 176,
-    "nameText": "90.0",
-    "box": {
-     "left": 248,
-     "right": 1064,
-     "tableL": 249,
-     "tableR": 1063,
-     "gridL": 249,
-     "gridR": 1063
-    }
-   },
-   "errs": []
-  },
-  "before-full-1920-dark": {
-   "docOverflowX": 0,
-   "ledger": {
-    "rowH": [
-     26,
-     26.5,
-     26.5,
-     26.5,
-     26.5,
-     26,
-     26.5
-    ],
-    "groupH": [
-     20.5,
-     20,
-     20,
-     20,
-     20
-    ],
-    "headH": 24.5,
-    "footH": 20.5,
-    "legendH": 28,
-    "blockH": 402,
-    "scrollX": 0,
-    "zeroSpread": 0,
-    "trunc": [],
-    "cols": [
-     554,
-     64,
-     76,
-     192,
-     56,
-     96
-    ],
-    "ciW": [
-     176
-    ],
-    "axisW": 176,
-    "nameText": "90.0",
-    "box": {
-     "left": 376,
-     "right": 1416,
-     "tableL": 377,
-     "tableR": 1415,
-     "gridL": 377,
-     "gridR": 1415
-    }
-   },
-   "errs": []
-  },
-  "before-full-390-dark": {
-   "docOverflowX": 0,
-   "ledger": {
-    "rowH": [
-     58,
-     59,
-     58,
-     59,
-     58,
-     58,
-     58
-    ],
-    "groupH": [
-     20,
-     20,
-     20,
-     20,
-     20
-    ],
-    "headH": 25,
-    "footH": 21,
-    "legendH": 48,
-    "blockH": 712,
-    "scrollX": 0,
-    "zeroSpread": 0,
-    "trunc": [],
-    "cols": [
-     0,
-     0,
-     48,
-     176,
-     100,
-     0
-    ],
-    "ciW": [
-     176
-    ],
-    "axisW": 176,
-    "nameText": "90.0",
-    "box": {
-     "left": 16,
-     "right": 374,
-     "tableL": 17,
-     "tableR": 373,
-     "gridL": 17,
-     "gridR": 373
-    }
-   },
-   "errs": []
-  },
-  "before-full-1440-light": {
-   "docOverflowX": 0,
-   "ledger": {
-    "rowH": [
-     26,
-     26.5,
-     26.5,
-     26.5,
-     26.5,
-     26,
-     26.5
-    ],
-    "groupH": [
-     20.5,
-     20,
-     20,
-     20,
-     20
-    ],
-    "headH": 24.5,
-    "footH": 20.5,
-    "legendH": 28,
-    "blockH": 424,
-    "scrollX": 0,
-    "zeroSpread": 0,
-    "trunc": [],
-    "cols": [
-     330,
-     64,
-     76,
-     192,
-     56,
-     96
-    ],
-    "ciW": [
-     176
-    ],
-    "axisW": 176,
-    "nameText": "90.0",
-    "box": {
-     "left": 248,
-     "right": 1064,
-     "tableL": 249,
-     "tableR": 1063,
-     "gridL": 249,
-     "gridR": 1063
-    }
-   },
-   "errs": []
-  },
-  "before-full-390-light": {
-   "docOverflowX": 0,
-   "ledger": {
-    "rowH": [
-     58,
-     59,
-     58,
-     59,
-     58,
-     58,
-     58
-    ],
-    "groupH": [
-     20,
-     20,
-     20,
-     20,
-     20
-    ],
-    "headH": 25,
-    "footH": 21,
-    "legendH": 48,
-    "blockH": 712,
-    "scrollX": 0,
-    "zeroSpread": 0,
-    "trunc": [],
-    "cols": [
-     0,
-     0,
-     48,
-     176,
-     100,
-     0
-    ],
-    "ciW": [
-     176
-    ],
-    "axisW": 176,
-    "nameText": "90.0",
-    "box": {
-     "left": 16,
-     "right": 374,
-     "tableL": 17,
-     "tableR": 373,
-     "gridL": 17,
-     "gridR": 373
-    }
-   },
-   "errs": []
-  },
   "before-ci-1440-dark": {
    "docOverflowX": 0,
    "ledger": {
@@ -335,7 +36,42 @@
      176
     ],
     "axisW": 176,
-    "nameText": "90.0",
+    "nameText": 126.5,
+    "names": [
+     [
+      "volume_price_surge",
+      126.5,
+      310
+     ],
+     [
+      "tv_chandelier_exit",
+      112.9,
+      310
+     ],
+     [
+      "tv_zlsma_cross",
+      95.4,
+      310
+     ],
+     [
+      "macd_golden",
+      84.3,
+      310
+     ],
+     [
+      "tv_halftrend",
+      74.6,
+      310
+     ]
+    ],
+    "nameTitles": [
+     "tv_halftrend",
+     "tv_zlsma_cross",
+     "tv_chandelier_exit",
+     "macd_golden",
+     "volume_price_surge"
+    ],
+    "font": "600 13px Inter, \"HarmonyOS Sans SC\", \"PingFang SC\", system-ui, sans-serif",
     "box": {
      "left": 248,
      "right": 1064,
@@ -382,7 +118,42 @@
      176
     ],
     "axisW": 176,
-    "nameText": "90.0",
+    "nameText": 126.5,
+    "names": [
+     [
+      "volume_price_surge",
+      126.5,
+      176
+     ],
+     [
+      "tv_chandelier_exit",
+      112.9,
+      176
+     ],
+     [
+      "tv_zlsma_cross",
+      95.4,
+      176
+     ],
+     [
+      "macd_golden",
+      84.3,
+      176
+     ],
+     [
+      "tv_halftrend",
+      74.6,
+      176
+     ]
+    ],
+    "nameTitles": [
+     "tv_halftrend",
+     "tv_zlsma_cross",
+     "tv_chandelier_exit",
+     "macd_golden",
+     "volume_price_surge"
+    ],
+    "font": "600 13px Inter, \"HarmonyOS Sans SC\", \"PingFang SC\", system-ui, sans-serif",
     "box": {
      "left": 16,
      "right": 374,
@@ -429,7 +200,42 @@
      176
     ],
     "axisW": 176,
-    "nameText": "90.0",
+    "nameText": 126.5,
+    "names": [
+     [
+      "volume_price_surge",
+      126.5,
+      310
+     ],
+     [
+      "tv_chandelier_exit",
+      112.9,
+      310
+     ],
+     [
+      "tv_zlsma_cross",
+      95.4,
+      310
+     ],
+     [
+      "macd_golden",
+      84.3,
+      310
+     ],
+     [
+      "tv_halftrend",
+      74.6,
+      310
+     ]
+    ],
+    "nameTitles": [
+     "tv_halftrend",
+     "tv_zlsma_cross",
+     "tv_chandelier_exit",
+     "macd_golden",
+     "volume_price_surge"
+    ],
+    "font": "600 13px Inter, \"HarmonyOS Sans SC\", \"PingFang SC\", system-ui, sans-serif",
     "box": {
      "left": 248,
      "right": 1064,
@@ -476,7 +282,42 @@
      176
     ],
     "axisW": 176,
-    "nameText": "90.0",
+    "nameText": 126.5,
+    "names": [
+     [
+      "volume_price_surge",
+      126.5,
+      176
+     ],
+     [
+      "tv_chandelier_exit",
+      112.9,
+      176
+     ],
+     [
+      "tv_zlsma_cross",
+      95.4,
+      176
+     ],
+     [
+      "macd_golden",
+      84.3,
+      176
+     ],
+     [
+      "tv_halftrend",
+      74.6,
+      176
+     ]
+    ],
+    "nameTitles": [
+     "tv_halftrend",
+     "tv_zlsma_cross",
+     "tv_chandelier_exit",
+     "macd_golden",
+     "volume_price_surge"
+    ],
+    "font": "600 13px Inter, \"HarmonyOS Sans SC\", \"PingFang SC\", system-ui, sans-serif",
     "box": {
      "left": 16,
      "right": 374,
@@ -523,7 +364,42 @@
      176
     ],
     "axisW": 176,
-    "nameText": "90.0",
+    "nameText": 126.5,
+    "names": [
+     [
+      "volume_price_surge",
+      126.5,
+      150
+     ],
+     [
+      "tv_chandelier_exit",
+      112.9,
+      150
+     ],
+     [
+      "tv_zlsma_cross",
+      95.4,
+      150
+     ],
+     [
+      "macd_golden",
+      84.3,
+      150
+     ],
+     [
+      "tv_halftrend",
+      74.6,
+      150
+     ]
+    ],
+    "nameTitles": [
+     "tv_halftrend",
+     "tv_zlsma_cross",
+     "tv_chandelier_exit",
+     "macd_golden",
+     "volume_price_surge"
+    ],
+    "font": "600 13px Inter, \"HarmonyOS Sans SC\", \"PingFang SC\", system-ui, sans-serif",
     "box": {
      "left": 248,
      "right": 904,
@@ -570,7 +446,42 @@
      176
     ],
     "axisW": 176,
-    "nameText": "90.0",
+    "nameText": 126.5,
+    "names": [
+     [
+      "volume_price_surge",
+      126.5,
+      534
+     ],
+     [
+      "tv_chandelier_exit",
+      112.9,
+      534
+     ],
+     [
+      "tv_zlsma_cross",
+      95.4,
+      534
+     ],
+     [
+      "macd_golden",
+      84.3,
+      534
+     ],
+     [
+      "tv_halftrend",
+      74.6,
+      534
+     ]
+    ],
+    "nameTitles": [
+     "tv_halftrend",
+     "tv_zlsma_cross",
+     "tv_chandelier_exit",
+     "macd_golden",
+     "volume_price_surge"
+    ],
+    "font": "600 13px Inter, \"HarmonyOS Sans SC\", \"PingFang SC\", system-ui, sans-serif",
     "box": {
      "left": 376,
      "right": 1416,
@@ -617,12 +528,1402 @@
      176
     ],
     "axisW": 176,
-    "nameText": "90.0",
+    "nameText": 126.5,
+    "names": [
+     [
+      "volume_price_surge",
+      126.5,
+      534
+     ],
+     [
+      "tv_chandelier_exit",
+      112.9,
+      534
+     ],
+     [
+      "tv_zlsma_cross",
+      95.4,
+      534
+     ],
+     [
+      "macd_golden",
+      84.3,
+      534
+     ],
+     [
+      "tv_halftrend",
+      74.6,
+      534
+     ]
+    ],
+    "nameTitles": [
+     "tv_halftrend",
+     "tv_zlsma_cross",
+     "tv_chandelier_exit",
+     "macd_golden",
+     "volume_price_surge"
+    ],
+    "font": "600 13px Inter, \"HarmonyOS Sans SC\", \"PingFang SC\", system-ui, sans-serif",
     "box": {
      "left": 376,
      "right": 1416,
      "tableL": 377,
      "tableR": 1415,
+     "gridL": null,
+     "gridR": null
+    }
+   },
+   "errs": []
+  },
+  "before-real-1280-dark": {
+   "docOverflowX": 0,
+   "ledger": {
+    "rowH": [
+     26.5,
+     27,
+     26.5,
+     26.5,
+     27,
+     26.5,
+     26.5,
+     27,
+     26.5,
+     26.5,
+     26.5,
+     26.5
+    ],
+    "groupH": [
+     20.5,
+     20,
+     20,
+     20,
+     20
+    ],
+    "headH": 24.5,
+    "footH": 20.5,
+    "legendH": 28,
+    "blockH": 559,
+    "scrollX": 0,
+    "zeroSpread": 0,
+    "trunc": [
+     "UT Bot（ATR 追踪止损）翻多",
+     "platform_consolidation_breakout",
+     "Supertrend（超级趋势）翻多",
+     "long_lower_shadow_reversal",
+     "macd_below_zero_revival",
+     "three_down_days_overnight",
+     "Phantom 4h（幻影）波段"
+    ],
+    "cols": [
+     170,
+     64,
+     76,
+     192,
+     56,
+     96
+    ],
+    "ciW": [
+     176
+    ],
+    "axisW": 176,
+    "nameText": 206.1,
+    "names": [
+     [
+      "platform_consolidation_breakout",
+      206.1,
+      208
+     ],
+     [
+      "long_lower_shadow_reversal",
+      181.1,
+      182
+     ],
+     [
+      "three_down_days_overnight",
+      176,
+      177
+     ],
+     [
+      "UT Bot（ATR 追踪止损）翻多",
+      175.2,
+      176
+     ],
+     [
+      "Supertrend（超级趋势）翻多",
+      174.8,
+      175
+     ],
+     [
+      "macd_below_zero_revival",
+      161.4,
+      163
+     ],
+     [
+      "Phantom 4h（幻影）波段",
+      153.7,
+      154
+     ],
+     [
+      "volume_price_surge",
+      126.5,
+      150
+     ],
+     [
+      "tv_chandelier_exit",
+      112.9,
+      150
+     ],
+     [
+      "tv_zlsma_cross",
+      95.4,
+      150
+     ],
+     [
+      "macd_golden",
+      84.3,
+      150
+     ],
+     [
+      "tv_halftrend",
+      74.6,
+      150
+     ]
+    ],
+    "nameTitles": [
+     "tv_halftrend",
+     "tv_zlsma_cross",
+     "tv_ut_bot",
+     "platform_consolidation_breakout",
+     "tv_supertrend",
+     "tv_chandelier_exit",
+     "long_lower_shadow_reversal",
+     "macd_below_zero_revival",
+     "macd_golden",
+     "three_down_days_overnight",
+     "volume_price_surge",
+     "phantom_4h"
+    ],
+    "font": "600 13px Inter, \"HarmonyOS Sans SC\", \"PingFang SC\", system-ui, sans-serif",
+    "box": {
+     "left": 248,
+     "right": 904,
+     "tableL": 249,
+     "tableR": 903,
+     "gridL": null,
+     "gridR": null
+    }
+   },
+   "errs": []
+  },
+  "before-real-1440-dark": {
+   "docOverflowX": 0,
+   "ledger": {
+    "rowH": [
+     26.5,
+     27,
+     26.5,
+     26.5,
+     27,
+     26.5,
+     26.5,
+     27,
+     26.5,
+     26.5,
+     26.5,
+     26.5
+    ],
+    "groupH": [
+     20.5,
+     20,
+     20,
+     20,
+     20
+    ],
+    "headH": 24.5,
+    "footH": 20.5,
+    "legendH": 28,
+    "blockH": 559,
+    "scrollX": 0,
+    "zeroSpread": 0,
+    "trunc": [],
+    "cols": [
+     330,
+     64,
+     76,
+     192,
+     56,
+     96
+    ],
+    "ciW": [
+     176
+    ],
+    "axisW": 176,
+    "nameText": 206.1,
+    "names": [
+     [
+      "platform_consolidation_breakout",
+      206.1,
+      310
+     ],
+     [
+      "long_lower_shadow_reversal",
+      181.1,
+      310
+     ],
+     [
+      "three_down_days_overnight",
+      176,
+      310
+     ],
+     [
+      "UT Bot（ATR 追踪止损）翻多",
+      175.2,
+      310
+     ],
+     [
+      "Supertrend（超级趋势）翻多",
+      174.8,
+      310
+     ],
+     [
+      "macd_below_zero_revival",
+      161.4,
+      310
+     ],
+     [
+      "Phantom 4h（幻影）波段",
+      153.7,
+      310
+     ],
+     [
+      "volume_price_surge",
+      126.5,
+      310
+     ],
+     [
+      "tv_chandelier_exit",
+      112.9,
+      310
+     ],
+     [
+      "tv_zlsma_cross",
+      95.4,
+      310
+     ],
+     [
+      "macd_golden",
+      84.3,
+      310
+     ],
+     [
+      "tv_halftrend",
+      74.6,
+      310
+     ]
+    ],
+    "nameTitles": [
+     "tv_halftrend",
+     "tv_zlsma_cross",
+     "tv_ut_bot",
+     "platform_consolidation_breakout",
+     "tv_supertrend",
+     "tv_chandelier_exit",
+     "long_lower_shadow_reversal",
+     "macd_below_zero_revival",
+     "macd_golden",
+     "three_down_days_overnight",
+     "volume_price_surge",
+     "phantom_4h"
+    ],
+    "font": "600 13px Inter, \"HarmonyOS Sans SC\", \"PingFang SC\", system-ui, sans-serif",
+    "box": {
+     "left": 248,
+     "right": 1064,
+     "tableL": 249,
+     "tableR": 1063,
+     "gridL": null,
+     "gridR": null
+    }
+   },
+   "errs": []
+  },
+  "before-real-1920-dark": {
+   "docOverflowX": 0,
+   "ledger": {
+    "rowH": [
+     26.5,
+     27,
+     26.5,
+     26.5,
+     27,
+     26.5,
+     26.5,
+     27,
+     26.5,
+     26.5,
+     26.5,
+     26.5
+    ],
+    "groupH": [
+     20.5,
+     20,
+     20,
+     20,
+     20
+    ],
+    "headH": 24.5,
+    "footH": 20.5,
+    "legendH": 28,
+    "blockH": 537,
+    "scrollX": 0,
+    "zeroSpread": 0,
+    "trunc": [],
+    "cols": [
+     554,
+     64,
+     76,
+     192,
+     56,
+     96
+    ],
+    "ciW": [
+     176
+    ],
+    "axisW": 176,
+    "nameText": 206.1,
+    "names": [
+     [
+      "platform_consolidation_breakout",
+      206.1,
+      534
+     ],
+     [
+      "long_lower_shadow_reversal",
+      181.1,
+      534
+     ],
+     [
+      "three_down_days_overnight",
+      176,
+      534
+     ],
+     [
+      "UT Bot（ATR 追踪止损）翻多",
+      175.2,
+      534
+     ],
+     [
+      "Supertrend（超级趋势）翻多",
+      174.8,
+      534
+     ],
+     [
+      "macd_below_zero_revival",
+      161.4,
+      534
+     ],
+     [
+      "Phantom 4h（幻影）波段",
+      153.7,
+      534
+     ],
+     [
+      "volume_price_surge",
+      126.5,
+      534
+     ],
+     [
+      "tv_chandelier_exit",
+      112.9,
+      534
+     ],
+     [
+      "tv_zlsma_cross",
+      95.4,
+      534
+     ],
+     [
+      "macd_golden",
+      84.3,
+      534
+     ],
+     [
+      "tv_halftrend",
+      74.6,
+      534
+     ]
+    ],
+    "nameTitles": [
+     "tv_halftrend",
+     "tv_zlsma_cross",
+     "tv_ut_bot",
+     "platform_consolidation_breakout",
+     "tv_supertrend",
+     "tv_chandelier_exit",
+     "long_lower_shadow_reversal",
+     "macd_below_zero_revival",
+     "macd_golden",
+     "three_down_days_overnight",
+     "volume_price_surge",
+     "phantom_4h"
+    ],
+    "font": "600 13px Inter, \"HarmonyOS Sans SC\", \"PingFang SC\", system-ui, sans-serif",
+    "box": {
+     "left": 376,
+     "right": 1416,
+     "tableL": 377,
+     "tableR": 1415,
+     "gridL": null,
+     "gridR": null
+    }
+   },
+   "errs": []
+  },
+  "before-real-1440-light": {
+   "docOverflowX": 0,
+   "ledger": {
+    "rowH": [
+     26.5,
+     27,
+     26.5,
+     26.5,
+     27,
+     26.5,
+     26.5,
+     27,
+     26.5,
+     26.5,
+     26.5,
+     26.5
+    ],
+    "groupH": [
+     20.5,
+     20,
+     20,
+     20,
+     20
+    ],
+    "headH": 24.5,
+    "footH": 20.5,
+    "legendH": 28,
+    "blockH": 559,
+    "scrollX": 0,
+    "zeroSpread": 0,
+    "trunc": [],
+    "cols": [
+     330,
+     64,
+     76,
+     192,
+     56,
+     96
+    ],
+    "ciW": [
+     176
+    ],
+    "axisW": 176,
+    "nameText": 206.1,
+    "names": [
+     [
+      "platform_consolidation_breakout",
+      206.1,
+      310
+     ],
+     [
+      "long_lower_shadow_reversal",
+      181.1,
+      310
+     ],
+     [
+      "three_down_days_overnight",
+      176,
+      310
+     ],
+     [
+      "UT Bot（ATR 追踪止损）翻多",
+      175.2,
+      310
+     ],
+     [
+      "Supertrend（超级趋势）翻多",
+      174.8,
+      310
+     ],
+     [
+      "macd_below_zero_revival",
+      161.4,
+      310
+     ],
+     [
+      "Phantom 4h（幻影）波段",
+      153.7,
+      310
+     ],
+     [
+      "volume_price_surge",
+      126.5,
+      310
+     ],
+     [
+      "tv_chandelier_exit",
+      112.9,
+      310
+     ],
+     [
+      "tv_zlsma_cross",
+      95.4,
+      310
+     ],
+     [
+      "macd_golden",
+      84.3,
+      310
+     ],
+     [
+      "tv_halftrend",
+      74.6,
+      310
+     ]
+    ],
+    "nameTitles": [
+     "tv_halftrend",
+     "tv_zlsma_cross",
+     "tv_ut_bot",
+     "platform_consolidation_breakout",
+     "tv_supertrend",
+     "tv_chandelier_exit",
+     "long_lower_shadow_reversal",
+     "macd_below_zero_revival",
+     "macd_golden",
+     "three_down_days_overnight",
+     "volume_price_surge",
+     "phantom_4h"
+    ],
+    "font": "600 13px Inter, \"HarmonyOS Sans SC\", \"PingFang SC\", system-ui, sans-serif",
+    "box": {
+     "left": 248,
+     "right": 1064,
+     "tableL": 249,
+     "tableR": 1063,
+     "gridL": null,
+     "gridR": null
+    }
+   },
+   "errs": []
+  },
+  "before-real-768-dark": {
+   "docOverflowX": 0,
+   "ledger": {
+    "rowH": [
+     26.5,
+     27,
+     26.5,
+     26.5,
+     27,
+     26.5,
+     26.5,
+     27,
+     26.5,
+     26.5,
+     26.5,
+     26.5
+    ],
+    "groupH": [
+     20.5,
+     20,
+     20,
+     20,
+     20
+    ],
+    "headH": 24.5,
+    "footH": 20.5,
+    "legendH": 28,
+    "blockH": 559,
+    "scrollX": 146,
+    "zeroSpread": 0,
+    "trunc": [
+     "UT Bot（ATR 追踪止损）翻多",
+     "platform_consolidation_breakout",
+     "Supertrend（超级趋势）翻多",
+     "long_lower_shadow_reversal",
+     "macd_below_zero_revival",
+     "three_down_days_overnight",
+     "Phantom 4h（幻影）波段"
+    ],
+    "cols": [
+     156,
+     64,
+     76,
+     192,
+     56,
+     96
+    ],
+    "ciW": [
+     176
+    ],
+    "axisW": 176,
+    "nameText": 206.1,
+    "names": [
+     [
+      "platform_consolidation_breakout",
+      206.1,
+      208
+     ],
+     [
+      "long_lower_shadow_reversal",
+      181.1,
+      182
+     ],
+     [
+      "three_down_days_overnight",
+      176,
+      177
+     ],
+     [
+      "UT Bot（ATR 追踪止损）翻多",
+      175.2,
+      176
+     ],
+     [
+      "Supertrend（超级趋势）翻多",
+      174.8,
+      175
+     ],
+     [
+      "macd_below_zero_revival",
+      161.4,
+      163
+     ],
+     [
+      "Phantom 4h（幻影）波段",
+      153.7,
+      154
+     ],
+     [
+      "volume_price_surge",
+      126.5,
+      136
+     ],
+     [
+      "tv_chandelier_exit",
+      112.9,
+      136
+     ],
+     [
+      "tv_zlsma_cross",
+      95.4,
+      136
+     ],
+     [
+      "macd_golden",
+      84.3,
+      136
+     ],
+     [
+      "tv_halftrend",
+      74.6,
+      136
+     ]
+    ],
+    "nameTitles": [
+     "tv_halftrend",
+     "tv_zlsma_cross",
+     "tv_ut_bot",
+     "platform_consolidation_breakout",
+     "tv_supertrend",
+     "tv_chandelier_exit",
+     "long_lower_shadow_reversal",
+     "macd_below_zero_revival",
+     "macd_golden",
+     "three_down_days_overnight",
+     "volume_price_surge",
+     "phantom_4h"
+    ],
+    "font": "600 13px Inter, \"HarmonyOS Sans SC\", \"PingFang SC\", system-ui, sans-serif",
+    "box": {
+     "left": 248,
+     "right": 744,
+     "tableL": 249,
+     "tableR": 889,
+     "gridL": null,
+     "gridR": null
+    }
+   },
+   "errs": []
+  },
+  "before-real-1024-dark": {
+   "docOverflowX": 0,
+   "ledger": {
+    "rowH": [
+     26.5,
+     27,
+     26.5,
+     26.5,
+     27,
+     26.5,
+     26.5,
+     27,
+     26.5,
+     26.5,
+     26.5,
+     26.5
+    ],
+    "groupH": [
+     20.5,
+     20,
+     20,
+     20,
+     20
+    ],
+    "headH": 24.5,
+    "footH": 20.5,
+    "legendH": 28,
+    "blockH": 559,
+    "scrollX": 0,
+    "zeroSpread": 0,
+    "trunc": [],
+    "cols": [
+     266,
+     64,
+     76,
+     192,
+     56,
+     96
+    ],
+    "ciW": [
+     176
+    ],
+    "axisW": 176,
+    "nameText": 206.1,
+    "names": [
+     [
+      "platform_consolidation_breakout",
+      206.1,
+      246
+     ],
+     [
+      "long_lower_shadow_reversal",
+      181.1,
+      246
+     ],
+     [
+      "three_down_days_overnight",
+      176,
+      246
+     ],
+     [
+      "UT Bot（ATR 追踪止损）翻多",
+      175.2,
+      246
+     ],
+     [
+      "Supertrend（超级趋势）翻多",
+      174.8,
+      246
+     ],
+     [
+      "macd_below_zero_revival",
+      161.4,
+      246
+     ],
+     [
+      "Phantom 4h（幻影）波段",
+      153.7,
+      246
+     ],
+     [
+      "volume_price_surge",
+      126.5,
+      246
+     ],
+     [
+      "tv_chandelier_exit",
+      112.9,
+      246
+     ],
+     [
+      "tv_zlsma_cross",
+      95.4,
+      246
+     ],
+     [
+      "macd_golden",
+      84.3,
+      246
+     ],
+     [
+      "tv_halftrend",
+      74.6,
+      246
+     ]
+    ],
+    "nameTitles": [
+     "tv_halftrend",
+     "tv_zlsma_cross",
+     "tv_ut_bot",
+     "platform_consolidation_breakout",
+     "tv_supertrend",
+     "tv_chandelier_exit",
+     "long_lower_shadow_reversal",
+     "macd_below_zero_revival",
+     "macd_golden",
+     "three_down_days_overnight",
+     "volume_price_surge",
+     "phantom_4h"
+    ],
+    "font": "600 13px Inter, \"HarmonyOS Sans SC\", \"PingFang SC\", system-ui, sans-serif",
+    "box": {
+     "left": 248,
+     "right": 1000,
+     "tableL": 249,
+     "tableR": 999,
+     "gridL": null,
+     "gridR": null
+    }
+   },
+   "errs": []
+  },
+  "before-real-390-dark": {
+   "docOverflowX": 0,
+   "ledger": {
+    "rowH": [
+     59,
+     59,
+     58,
+     71,
+     59,
+     58,
+     71,
+     59,
+     58,
+     71,
+     58,
+     58
+    ],
+    "groupH": [
+     20,
+     20,
+     20,
+     20,
+     20
+    ],
+    "headH": 25,
+    "footH": 21,
+    "legendH": 48,
+    "blockH": 1043,
+    "scrollX": 0,
+    "zeroSpread": 0,
+    "trunc": [],
+    "cols": [
+     0,
+     0,
+     48,
+     176,
+     100,
+     0
+    ],
+    "ciW": [
+     176
+    ],
+    "axisW": 176,
+    "nameText": 206.1,
+    "names": [
+     [
+      "platform_consolidation_breakout",
+      206.1,
+      176
+     ],
+     [
+      "long_lower_shadow_reversal",
+      181.1,
+      176
+     ],
+     [
+      "three_down_days_overnight",
+      176,
+      176
+     ],
+     [
+      "UT Bot（ATR 追踪止损）翻多",
+      175.2,
+      176
+     ],
+     [
+      "Supertrend（超级趋势）翻多",
+      174.8,
+      176
+     ],
+     [
+      "macd_below_zero_revival",
+      161.4,
+      176
+     ],
+     [
+      "Phantom 4h（幻影）波段",
+      153.7,
+      176
+     ],
+     [
+      "volume_price_surge",
+      126.5,
+      176
+     ],
+     [
+      "tv_chandelier_exit",
+      112.9,
+      176
+     ],
+     [
+      "tv_zlsma_cross",
+      95.4,
+      176
+     ],
+     [
+      "macd_golden",
+      84.3,
+      176
+     ],
+     [
+      "tv_halftrend",
+      74.6,
+      176
+     ]
+    ],
+    "nameTitles": [
+     "tv_halftrend",
+     "tv_zlsma_cross",
+     "tv_ut_bot",
+     "platform_consolidation_breakout",
+     "tv_supertrend",
+     "tv_chandelier_exit",
+     "long_lower_shadow_reversal",
+     "macd_below_zero_revival",
+     "macd_golden",
+     "three_down_days_overnight",
+     "volume_price_surge",
+     "phantom_4h"
+    ],
+    "font": "600 13px Inter, \"HarmonyOS Sans SC\", \"PingFang SC\", system-ui, sans-serif",
+    "box": {
+     "left": 16,
+     "right": 374,
+     "tableL": 17,
+     "tableR": 373,
+     "gridL": null,
+     "gridR": null
+    }
+   },
+   "errs": []
+  }
+ },
+ "v1": {
+  "v1-real-1280-dark": {
+   "docOverflowX": 0,
+   "ledger": {
+    "rowH": [
+     26.5,
+     27,
+     26.5,
+     26.5,
+     27,
+     26.5,
+     26.5,
+     27,
+     26.5,
+     26.5,
+     26.5,
+     26.5
+    ],
+    "groupH": [
+     20.5,
+     20,
+     20,
+     20,
+     20
+    ],
+    "headH": 24.5,
+    "footH": 20.5,
+    "legendH": 28,
+    "blockH": 559,
+    "scrollX": 0,
+    "zeroSpread": 0,
+    "trunc": [
+     "UT Bot（ATR 追踪止损）翻多",
+     "platform_consolidation_breakout",
+     "Supertrend（超级趋势）翻多",
+     "long_lower_shadow_reversal",
+     "macd_below_zero_revival",
+     "three_down_days_overnight",
+     "Phantom 4h（幻影）波段"
+    ],
+    "cols": [
+     162,
+     64,
+     76,
+     200,
+     56,
+     96
+    ],
+    "ciW": [
+     192
+    ],
+    "axisW": 192,
+    "nameText": "144.5",
+    "box": {
+     "left": 248,
+     "right": 904,
+     "tableL": 249,
+     "tableR": 903,
+     "gridL": null,
+     "gridR": null
+    }
+   },
+   "errs": []
+  },
+  "v1-real-1440-dark": {
+   "docOverflowX": 0,
+   "ledger": {
+    "rowH": [
+     26.5,
+     27,
+     26.5,
+     26.5,
+     27,
+     26.5,
+     26.5,
+     27,
+     26.5,
+     26.5,
+     26.5,
+     26.5
+    ],
+    "groupH": [
+     20.5,
+     20,
+     20,
+     20,
+     20
+    ],
+    "headH": 24.5,
+    "footH": 20.5,
+    "legendH": 28,
+    "blockH": 559,
+    "scrollX": 0,
+    "zeroSpread": 0,
+    "trunc": [
+     "platform_consolidation_breakout",
+     "long_lower_shadow_reversal"
+    ],
+    "cols": [
+     200,
+     64,
+     76,
+     322,
+     56,
+     96
+    ],
+    "ciW": [
+     314
+    ],
+    "axisW": 314,
+    "nameText": "144.5",
+    "box": {
+     "left": 248,
+     "right": 1064,
+     "tableL": 249,
+     "tableR": 1063,
+     "gridL": null,
+     "gridR": null
+    }
+   },
+   "errs": []
+  },
+  "v1-real-1920-dark": {
+   "docOverflowX": 0,
+   "ledger": {
+    "rowH": [
+     26.5,
+     27,
+     26.5,
+     26.5,
+     27,
+     26.5,
+     26.5,
+     27,
+     26.5,
+     26.5,
+     26.5,
+     26.5
+    ],
+    "groupH": [
+     20.5,
+     20,
+     20,
+     20,
+     20
+    ],
+    "headH": 24.5,
+    "footH": 20.5,
+    "legendH": 28,
+    "blockH": 537,
+    "scrollX": 0,
+    "zeroSpread": 0,
+    "trunc": [
+     "platform_consolidation_breakout",
+     "long_lower_shadow_reversal"
+    ],
+    "cols": [
+     200,
+     64,
+     76,
+     546,
+     56,
+     96
+    ],
+    "ciW": [
+     538
+    ],
+    "axisW": 538,
+    "nameText": "144.5",
+    "box": {
+     "left": 376,
+     "right": 1416,
+     "tableL": 377,
+     "tableR": 1415,
+     "gridL": null,
+     "gridR": null
+    }
+   },
+   "errs": []
+  },
+  "v1-real-1440-light": {
+   "docOverflowX": 0,
+   "ledger": {
+    "rowH": [
+     26.5,
+     27,
+     26.5,
+     26.5,
+     27,
+     26.5,
+     26.5,
+     27,
+     26.5,
+     26.5,
+     26.5,
+     26.5
+    ],
+    "groupH": [
+     20.5,
+     20,
+     20,
+     20,
+     20
+    ],
+    "headH": 24.5,
+    "footH": 20.5,
+    "legendH": 28,
+    "blockH": 559,
+    "scrollX": 0,
+    "zeroSpread": 0,
+    "trunc": [
+     "platform_consolidation_breakout",
+     "long_lower_shadow_reversal"
+    ],
+    "cols": [
+     200,
+     64,
+     76,
+     322,
+     56,
+     96
+    ],
+    "ciW": [
+     314
+    ],
+    "axisW": 314,
+    "nameText": "144.5",
+    "box": {
+     "left": 248,
+     "right": 1064,
+     "tableL": 249,
+     "tableR": 1063,
+     "gridL": null,
+     "gridR": null
+    }
+   },
+   "errs": []
+  },
+  "v1-real-768-dark": {
+   "docOverflowX": 0,
+   "ledger": {
+    "rowH": [
+     26.5,
+     27,
+     26.5,
+     26.5,
+     27,
+     26.5,
+     26.5,
+     27,
+     26.5,
+     26.5,
+     26.5,
+     26.5
+    ],
+    "groupH": [
+     20.5,
+     20,
+     20,
+     20,
+     20
+    ],
+    "headH": 24.5,
+    "footH": 20.5,
+    "legendH": 28,
+    "blockH": 559,
+    "scrollX": 146,
+    "zeroSpread": 0,
+    "trunc": [
+     "UT Bot（ATR 追踪止损）翻多",
+     "platform_consolidation_breakout",
+     "Supertrend（超级趋势）翻多",
+     "long_lower_shadow_reversal",
+     "macd_below_zero_revival",
+     "three_down_days_overnight",
+     "Phantom 4h（幻影）波段"
+    ],
+    "cols": [
+     148,
+     64,
+     76,
+     200,
+     56,
+     96
+    ],
+    "ciW": [
+     192
+    ],
+    "axisW": 192,
+    "nameText": "144.5",
+    "box": {
+     "left": 248,
+     "right": 744,
+     "tableL": 249,
+     "tableR": 889,
+     "gridL": null,
+     "gridR": null
+    }
+   },
+   "errs": []
+  },
+  "v1-real-1024-dark": {
+   "docOverflowX": 0,
+   "ledger": {
+    "rowH": [
+     26.5,
+     27,
+     26.5,
+     26.5,
+     27,
+     26.5,
+     26.5,
+     27,
+     26.5,
+     26.5,
+     26.5,
+     26.5
+    ],
+    "groupH": [
+     20.5,
+     20,
+     20,
+     20,
+     20
+    ],
+    "headH": 24.5,
+    "footH": 20.5,
+    "legendH": 28,
+    "blockH": 559,
+    "scrollX": 0,
+    "zeroSpread": 0,
+    "trunc": [
+     "platform_consolidation_breakout",
+     "long_lower_shadow_reversal"
+    ],
+    "cols": [
+     200,
+     64,
+     76,
+     258,
+     56,
+     96
+    ],
+    "ciW": [
+     250
+    ],
+    "axisW": 250,
+    "nameText": "144.5",
+    "box": {
+     "left": 248,
+     "right": 1000,
+     "tableL": 249,
+     "tableR": 999,
+     "gridL": null,
+     "gridR": null
+    }
+   },
+   "errs": []
+  },
+  "v1-real-390-dark": {
+   "docOverflowX": 0,
+   "ledger": {
+    "rowH": [
+     59,
+     59,
+     58,
+     71,
+     59,
+     58,
+     71,
+     59,
+     58,
+     71,
+     58,
+     58
+    ],
+    "groupH": [
+     20,
+     20,
+     20,
+     20,
+     20
+    ],
+    "headH": 25,
+    "footH": 21,
+    "legendH": 48,
+    "blockH": 1043,
+    "scrollX": 0,
+    "zeroSpread": 0,
+    "trunc": [],
+    "cols": [
+     0,
+     0,
+     48,
+     176,
+     100,
+     0
+    ],
+    "ciW": [
+     176
+    ],
+    "axisW": 176,
+    "nameText": "144.5",
+    "box": {
+     "left": 16,
+     "right": 374,
+     "tableL": 17,
+     "tableR": 373,
      "gridL": null,
      "gridR": null
     }
@@ -658,18 +1959,65 @@
     "zeroSpread": 0,
     "trunc": [],
     "cols": [
-     162,
+     149,
      64,
      76,
-     200,
+     213,
      56,
      96
     ],
     "ciW": [
-     192
+     205
     ],
-    "axisW": 192,
-    "nameText": "90.0",
+    "axisW": 205,
+    "nameText": 126.5,
+    "names": [
+     [
+      "volume_price_surge",
+      126.5,
+      129
+     ],
+     [
+      "ibs_mean_reversion",
+      125.6,
+      129
+     ],
+     [
+      "tv_smc_structure",
+      107.6,
+      129
+     ],
+     [
+      "tv_zlsma_cross",
+      95.4,
+      129
+     ],
+     [
+      "macd_golden",
+      84.3,
+      129
+     ],
+     [
+      "半趋势翻空",
+      65,
+      129
+     ],
+     [
+      "吊灯翻空",
+      52,
+      129
+     ]
+    ],
+    "nameTitles": [
+     "半趋势翻空 · tv_halftrend",
+     "tv_zlsma_cross",
+     "吊灯翻空 · tv_chandelier_exit",
+     "tv_smc_structure",
+     "macd_golden",
+     "volume_price_surge",
+     "ibs_mean_reversion"
+    ],
+    "font": "600 13px Inter, \"HarmonyOS Sans SC\", \"PingFang SC\", system-ui, sans-serif",
     "box": {
      "left": 248,
      "right": 904,
@@ -708,18 +2056,65 @@
     "zeroSpread": 0,
     "trunc": [],
     "cols": [
-     200,
+     149,
      64,
      76,
-     322,
+     373,
      56,
      96
     ],
     "ciW": [
-     314
+     365
     ],
-    "axisW": 314,
-    "nameText": "90.0",
+    "axisW": 365,
+    "nameText": 126.5,
+    "names": [
+     [
+      "volume_price_surge",
+      126.5,
+      129
+     ],
+     [
+      "ibs_mean_reversion",
+      125.6,
+      129
+     ],
+     [
+      "tv_smc_structure",
+      107.6,
+      129
+     ],
+     [
+      "tv_zlsma_cross",
+      95.4,
+      129
+     ],
+     [
+      "macd_golden",
+      84.3,
+      129
+     ],
+     [
+      "半趋势翻空",
+      65,
+      129
+     ],
+     [
+      "吊灯翻空",
+      52,
+      129
+     ]
+    ],
+    "nameTitles": [
+     "半趋势翻空 · tv_halftrend",
+     "tv_zlsma_cross",
+     "吊灯翻空 · tv_chandelier_exit",
+     "tv_smc_structure",
+     "macd_golden",
+     "volume_price_surge",
+     "ibs_mean_reversion"
+    ],
+    "font": "600 13px Inter, \"HarmonyOS Sans SC\", \"PingFang SC\", system-ui, sans-serif",
     "box": {
      "left": 248,
      "right": 1064,
@@ -758,18 +2153,65 @@
     "zeroSpread": 0,
     "trunc": [],
     "cols": [
-     200,
+     149,
      64,
      76,
-     546,
+     597,
      56,
      96
     ],
     "ciW": [
-     538
+     589
     ],
-    "axisW": 538,
-    "nameText": "90.0",
+    "axisW": 589,
+    "nameText": 126.5,
+    "names": [
+     [
+      "volume_price_surge",
+      126.5,
+      129
+     ],
+     [
+      "ibs_mean_reversion",
+      125.6,
+      129
+     ],
+     [
+      "tv_smc_structure",
+      107.6,
+      129
+     ],
+     [
+      "tv_zlsma_cross",
+      95.4,
+      129
+     ],
+     [
+      "macd_golden",
+      84.3,
+      129
+     ],
+     [
+      "半趋势翻空",
+      65,
+      129
+     ],
+     [
+      "吊灯翻空",
+      52,
+      129
+     ]
+    ],
+    "nameTitles": [
+     "半趋势翻空 · tv_halftrend",
+     "tv_zlsma_cross",
+     "吊灯翻空 · tv_chandelier_exit",
+     "tv_smc_structure",
+     "macd_golden",
+     "volume_price_surge",
+     "ibs_mean_reversion"
+    ],
+    "font": "600 13px Inter, \"HarmonyOS Sans SC\", \"PingFang SC\", system-ui, sans-serif",
     "box": {
      "left": 376,
      "right": 1416,
@@ -819,7 +2261,54 @@
      176
     ],
     "axisW": 176,
-    "nameText": "90.0",
+    "nameText": 126.5,
+    "names": [
+     [
+      "volume_price_surge",
+      126.5,
+      176
+     ],
+     [
+      "ibs_mean_reversion",
+      125.6,
+      176
+     ],
+     [
+      "tv_smc_structure",
+      107.6,
+      176
+     ],
+     [
+      "tv_zlsma_cross",
+      95.4,
+      176
+     ],
+     [
+      "macd_golden",
+      84.3,
+      176
+     ],
+     [
+      "半趋势翻空",
+      65,
+      176
+     ],
+     [
+      "吊灯翻空",
+      52,
+      176
+     ]
+    ],
+    "nameTitles": [
+     "半趋势翻空 · tv_halftrend",
+     "tv_zlsma_cross",
+     "吊灯翻空 · tv_chandelier_exit",
+     "tv_smc_structure",
+     "macd_golden",
+     "volume_price_surge",
+     "ibs_mean_reversion"
+    ],
+    "font": "600 13px Inter, \"HarmonyOS Sans SC\", \"PingFang SC\", system-ui, sans-serif",
     "box": {
      "left": 16,
      "right": 374,
@@ -858,18 +2347,65 @@
     "zeroSpread": 0,
     "trunc": [],
     "cols": [
-     200,
+     149,
      64,
      76,
-     322,
+     373,
      56,
      96
     ],
     "ciW": [
-     314
+     365
     ],
-    "axisW": 314,
-    "nameText": "90.0",
+    "axisW": 365,
+    "nameText": 126.5,
+    "names": [
+     [
+      "volume_price_surge",
+      126.5,
+      129
+     ],
+     [
+      "ibs_mean_reversion",
+      125.6,
+      129
+     ],
+     [
+      "tv_smc_structure",
+      107.6,
+      129
+     ],
+     [
+      "tv_zlsma_cross",
+      95.4,
+      129
+     ],
+     [
+      "macd_golden",
+      84.3,
+      129
+     ],
+     [
+      "半趋势翻空",
+      65,
+      129
+     ],
+     [
+      "吊灯翻空",
+      52,
+      129
+     ]
+    ],
+    "nameTitles": [
+     "半趋势翻空 · tv_halftrend",
+     "tv_zlsma_cross",
+     "吊灯翻空 · tv_chandelier_exit",
+     "tv_smc_structure",
+     "macd_golden",
+     "volume_price_surge",
+     "ibs_mean_reversion"
+    ],
+    "font": "600 13px Inter, \"HarmonyOS Sans SC\", \"PingFang SC\", system-ui, sans-serif",
     "box": {
      "left": 248,
      "right": 1064,
@@ -919,7 +2455,54 @@
      176
     ],
     "axisW": 176,
-    "nameText": "90.0",
+    "nameText": 126.5,
+    "names": [
+     [
+      "volume_price_surge",
+      126.5,
+      176
+     ],
+     [
+      "ibs_mean_reversion",
+      125.6,
+      176
+     ],
+     [
+      "tv_smc_structure",
+      107.6,
+      176
+     ],
+     [
+      "tv_zlsma_cross",
+      95.4,
+      176
+     ],
+     [
+      "macd_golden",
+      84.3,
+      176
+     ],
+     [
+      "半趋势翻空",
+      65,
+      176
+     ],
+     [
+      "吊灯翻空",
+      52,
+      176
+     ]
+    ],
+    "nameTitles": [
+     "半趋势翻空 · tv_halftrend",
+     "tv_zlsma_cross",
+     "吊灯翻空 · tv_chandelier_exit",
+     "tv_smc_structure",
+     "macd_golden",
+     "volume_price_surge",
+     "ibs_mean_reversion"
+    ],
+    "font": "600 13px Inter, \"HarmonyOS Sans SC\", \"PingFang SC\", system-ui, sans-serif",
     "box": {
      "left": 16,
      "right": 374,
@@ -955,18 +2538,53 @@
     "zeroSpread": 0,
     "trunc": [],
     "cols": [
-     200,
+     149,
      64,
      76,
-     322,
+     373,
      56,
      96
     ],
     "ciW": [
-     314
+     365
     ],
-    "axisW": 314,
-    "nameText": "90.0",
+    "axisW": 365,
+    "nameText": 126.5,
+    "names": [
+     [
+      "volume_price_surge",
+      126.5,
+      129
+     ],
+     [
+      "tv_chandelier_exit",
+      112.9,
+      129
+     ],
+     [
+      "tv_zlsma_cross",
+      95.4,
+      129
+     ],
+     [
+      "macd_golden",
+      84.3,
+      129
+     ],
+     [
+      "tv_halftrend",
+      74.6,
+      129
+     ]
+    ],
+    "nameTitles": [
+     "tv_halftrend",
+     "tv_zlsma_cross",
+     "tv_chandelier_exit",
+     "macd_golden",
+     "volume_price_surge"
+    ],
+    "font": "600 13px Inter, \"HarmonyOS Sans SC\", \"PingFang SC\", system-ui, sans-serif",
     "box": {
      "left": 248,
      "right": 1064,
@@ -1013,7 +2631,42 @@
      176
     ],
     "axisW": 176,
-    "nameText": "90.0",
+    "nameText": 126.5,
+    "names": [
+     [
+      "volume_price_surge",
+      126.5,
+      176
+     ],
+     [
+      "tv_chandelier_exit",
+      112.9,
+      176
+     ],
+     [
+      "tv_zlsma_cross",
+      95.4,
+      176
+     ],
+     [
+      "macd_golden",
+      84.3,
+      176
+     ],
+     [
+      "tv_halftrend",
+      74.6,
+      176
+     ]
+    ],
+    "nameTitles": [
+     "tv_halftrend",
+     "tv_zlsma_cross",
+     "tv_chandelier_exit",
+     "macd_golden",
+     "volume_price_surge"
+    ],
+    "font": "600 13px Inter, \"HarmonyOS Sans SC\", \"PingFang SC\", system-ui, sans-serif",
     "box": {
      "left": 16,
      "right": 374,
@@ -1049,18 +2702,53 @@
     "zeroSpread": 0,
     "trunc": [],
     "cols": [
-     200,
+     149,
      64,
      76,
-     322,
+     373,
      56,
      96
     ],
     "ciW": [
-     314
+     365
     ],
-    "axisW": 314,
-    "nameText": "90.0",
+    "axisW": 365,
+    "nameText": 126.5,
+    "names": [
+     [
+      "volume_price_surge",
+      126.5,
+      129
+     ],
+     [
+      "tv_chandelier_exit",
+      112.9,
+      129
+     ],
+     [
+      "tv_zlsma_cross",
+      95.4,
+      129
+     ],
+     [
+      "macd_golden",
+      84.3,
+      129
+     ],
+     [
+      "tv_halftrend",
+      74.6,
+      129
+     ]
+    ],
+    "nameTitles": [
+     "tv_halftrend",
+     "tv_zlsma_cross",
+     "tv_chandelier_exit",
+     "macd_golden",
+     "volume_price_surge"
+    ],
+    "font": "600 13px Inter, \"HarmonyOS Sans SC\", \"PingFang SC\", system-ui, sans-serif",
     "box": {
      "left": 248,
      "right": 1064,
@@ -1107,7 +2795,42 @@
      176
     ],
     "axisW": 176,
-    "nameText": "90.0",
+    "nameText": 126.5,
+    "names": [
+     [
+      "volume_price_surge",
+      126.5,
+      176
+     ],
+     [
+      "tv_chandelier_exit",
+      112.9,
+      176
+     ],
+     [
+      "tv_zlsma_cross",
+      95.4,
+      176
+     ],
+     [
+      "macd_golden",
+      84.3,
+      176
+     ],
+     [
+      "tv_halftrend",
+      74.6,
+      176
+     ]
+    ],
+    "nameTitles": [
+     "tv_halftrend",
+     "tv_zlsma_cross",
+     "tv_chandelier_exit",
+     "macd_golden",
+     "volume_price_surge"
+    ],
+    "font": "600 13px Inter, \"HarmonyOS Sans SC\", \"PingFang SC\", system-ui, sans-serif",
     "box": {
      "left": 16,
      "right": 374,
@@ -1143,18 +2866,53 @@
     "zeroSpread": 0,
     "trunc": [],
     "cols": [
-     162,
+     149,
      64,
      76,
-     200,
+     213,
      56,
      96
     ],
     "ciW": [
-     192
+     205
     ],
-    "axisW": 192,
-    "nameText": "90.0",
+    "axisW": 205,
+    "nameText": 126.5,
+    "names": [
+     [
+      "volume_price_surge",
+      126.5,
+      129
+     ],
+     [
+      "tv_chandelier_exit",
+      112.9,
+      129
+     ],
+     [
+      "tv_zlsma_cross",
+      95.4,
+      129
+     ],
+     [
+      "macd_golden",
+      84.3,
+      129
+     ],
+     [
+      "tv_halftrend",
+      74.6,
+      129
+     ]
+    ],
+    "nameTitles": [
+     "tv_halftrend",
+     "tv_zlsma_cross",
+     "tv_chandelier_exit",
+     "macd_golden",
+     "volume_price_surge"
+    ],
+    "font": "600 13px Inter, \"HarmonyOS Sans SC\", \"PingFang SC\", system-ui, sans-serif",
     "box": {
      "left": 248,
      "right": 904,
@@ -1190,18 +2948,53 @@
     "zeroSpread": 0,
     "trunc": [],
     "cols": [
-     200,
+     149,
      64,
      76,
-     546,
+     597,
      56,
      96
     ],
     "ciW": [
-     538
+     589
     ],
-    "axisW": 538,
-    "nameText": "90.0",
+    "axisW": 589,
+    "nameText": 126.5,
+    "names": [
+     [
+      "volume_price_surge",
+      126.5,
+      129
+     ],
+     [
+      "tv_chandelier_exit",
+      112.9,
+      129
+     ],
+     [
+      "tv_zlsma_cross",
+      95.4,
+      129
+     ],
+     [
+      "macd_golden",
+      84.3,
+      129
+     ],
+     [
+      "tv_halftrend",
+      74.6,
+      129
+     ]
+    ],
+    "nameTitles": [
+     "tv_halftrend",
+     "tv_zlsma_cross",
+     "tv_chandelier_exit",
+     "macd_golden",
+     "volume_price_surge"
+    ],
+    "font": "600 13px Inter, \"HarmonyOS Sans SC\", \"PingFang SC\", system-ui, sans-serif",
     "box": {
      "left": 376,
      "right": 1416,
@@ -1237,23 +3030,998 @@
     "zeroSpread": 0,
     "trunc": [],
     "cols": [
-     200,
+     149,
      64,
      76,
-     546,
+     597,
      56,
      96
     ],
     "ciW": [
-     538
+     589
     ],
-    "axisW": 538,
-    "nameText": "90.0",
+    "axisW": 589,
+    "nameText": 126.5,
+    "names": [
+     [
+      "volume_price_surge",
+      126.5,
+      129
+     ],
+     [
+      "tv_chandelier_exit",
+      112.9,
+      129
+     ],
+     [
+      "tv_zlsma_cross",
+      95.4,
+      129
+     ],
+     [
+      "macd_golden",
+      84.3,
+      129
+     ],
+     [
+      "tv_halftrend",
+      74.6,
+      129
+     ]
+    ],
+    "nameTitles": [
+     "tv_halftrend",
+     "tv_zlsma_cross",
+     "tv_chandelier_exit",
+     "macd_golden",
+     "volume_price_surge"
+    ],
+    "font": "600 13px Inter, \"HarmonyOS Sans SC\", \"PingFang SC\", system-ui, sans-serif",
     "box": {
      "left": 376,
      "right": 1416,
      "tableL": 377,
      "tableR": 1415,
+     "gridL": null,
+     "gridR": null
+    }
+   },
+   "errs": []
+  },
+  "after-real-1280-dark": {
+   "docOverflowX": 0,
+   "ledger": {
+    "rowH": [
+     26.5,
+     27,
+     26.5,
+     26.5,
+     27,
+     26.5,
+     26.5,
+     27,
+     26.5,
+     26.5,
+     26.5,
+     26.5
+    ],
+    "groupH": [
+     20.5,
+     20,
+     20,
+     20,
+     20
+    ],
+    "headH": 24.5,
+    "footH": 20.5,
+    "legendH": 28,
+    "blockH": 559,
+    "scrollX": 0,
+    "zeroSpread": 0,
+    "trunc": [
+     "UT Bot（ATR 追踪止损）翻多",
+     "platform_consolidation_breakout",
+     "Supertrend（超级趋势）翻多",
+     "long_lower_shadow_reversal",
+     "macd_below_zero_revival",
+     "three_down_days_overnight",
+     "Phantom 4h（幻影）波段"
+    ],
+    "cols": [
+     162,
+     64,
+     76,
+     200,
+     56,
+     96
+    ],
+    "ciW": [
+     192
+    ],
+    "axisW": 192,
+    "nameText": 206.1,
+    "names": [
+     [
+      "platform_consolidation_breakout",
+      206.1,
+      208
+     ],
+     [
+      "long_lower_shadow_reversal",
+      181.1,
+      182
+     ],
+     [
+      "three_down_days_overnight",
+      176,
+      177
+     ],
+     [
+      "UT Bot（ATR 追踪止损）翻多",
+      175.2,
+      176
+     ],
+     [
+      "Supertrend（超级趋势）翻多",
+      174.8,
+      175
+     ],
+     [
+      "macd_below_zero_revival",
+      161.4,
+      163
+     ],
+     [
+      "Phantom 4h（幻影）波段",
+      153.7,
+      154
+     ],
+     [
+      "volume_price_surge",
+      126.5,
+      142
+     ],
+     [
+      "tv_chandelier_exit",
+      112.9,
+      142
+     ],
+     [
+      "tv_zlsma_cross",
+      95.4,
+      142
+     ],
+     [
+      "macd_golden",
+      84.3,
+      142
+     ],
+     [
+      "tv_halftrend",
+      74.6,
+      142
+     ]
+    ],
+    "nameTitles": [
+     "tv_halftrend",
+     "tv_zlsma_cross",
+     "UT Bot（ATR 追踪止损）翻多 · tv_ut_bot",
+     "platform_consolidation_breakout",
+     "Supertrend（超级趋势）翻多 · tv_supertrend",
+     "tv_chandelier_exit",
+     "long_lower_shadow_reversal",
+     "macd_below_zero_revival",
+     "macd_golden",
+     "three_down_days_overnight",
+     "volume_price_surge",
+     "Phantom 4h（幻影）波段 · phantom_4h"
+    ],
+    "font": "600 13px Inter, \"HarmonyOS Sans SC\", \"PingFang SC\", system-ui, sans-serif",
+    "box": {
+     "left": 248,
+     "right": 904,
+     "tableL": 249,
+     "tableR": 903,
+     "gridL": null,
+     "gridR": null
+    }
+   },
+   "errs": []
+  },
+  "after-real-1440-dark": {
+   "docOverflowX": 0,
+   "ledger": {
+    "rowH": [
+     26.5,
+     27,
+     26.5,
+     26.5,
+     27,
+     26.5,
+     26.5,
+     27,
+     26.5,
+     26.5,
+     26.5,
+     26.5
+    ],
+    "groupH": [
+     20.5,
+     20,
+     20,
+     20,
+     20
+    ],
+    "headH": 24.5,
+    "footH": 20.5,
+    "legendH": 28,
+    "blockH": 559,
+    "scrollX": 0,
+    "zeroSpread": 0,
+    "trunc": [],
+    "cols": [
+     229,
+     64,
+     76,
+     293,
+     56,
+     96
+    ],
+    "ciW": [
+     285
+    ],
+    "axisW": 285,
+    "nameText": 206.1,
+    "names": [
+     [
+      "platform_consolidation_breakout",
+      206.1,
+      209
+     ],
+     [
+      "long_lower_shadow_reversal",
+      181.1,
+      209
+     ],
+     [
+      "three_down_days_overnight",
+      176,
+      209
+     ],
+     [
+      "UT Bot（ATR 追踪止损）翻多",
+      175.2,
+      209
+     ],
+     [
+      "Supertrend（超级趋势）翻多",
+      174.8,
+      209
+     ],
+     [
+      "macd_below_zero_revival",
+      161.4,
+      209
+     ],
+     [
+      "Phantom 4h（幻影）波段",
+      153.7,
+      209
+     ],
+     [
+      "volume_price_surge",
+      126.5,
+      209
+     ],
+     [
+      "tv_chandelier_exit",
+      112.9,
+      209
+     ],
+     [
+      "tv_zlsma_cross",
+      95.4,
+      209
+     ],
+     [
+      "macd_golden",
+      84.3,
+      209
+     ],
+     [
+      "tv_halftrend",
+      74.6,
+      209
+     ]
+    ],
+    "nameTitles": [
+     "tv_halftrend",
+     "tv_zlsma_cross",
+     "UT Bot（ATR 追踪止损）翻多 · tv_ut_bot",
+     "platform_consolidation_breakout",
+     "Supertrend（超级趋势）翻多 · tv_supertrend",
+     "tv_chandelier_exit",
+     "long_lower_shadow_reversal",
+     "macd_below_zero_revival",
+     "macd_golden",
+     "three_down_days_overnight",
+     "volume_price_surge",
+     "Phantom 4h（幻影）波段 · phantom_4h"
+    ],
+    "font": "600 13px Inter, \"HarmonyOS Sans SC\", \"PingFang SC\", system-ui, sans-serif",
+    "box": {
+     "left": 248,
+     "right": 1064,
+     "tableL": 249,
+     "tableR": 1063,
+     "gridL": null,
+     "gridR": null
+    }
+   },
+   "errs": []
+  },
+  "after-real-1920-dark": {
+   "docOverflowX": 0,
+   "ledger": {
+    "rowH": [
+     26.5,
+     27,
+     26.5,
+     26.5,
+     27,
+     26.5,
+     26.5,
+     27,
+     26.5,
+     26.5,
+     26.5,
+     26.5
+    ],
+    "groupH": [
+     20.5,
+     20,
+     20,
+     20,
+     20
+    ],
+    "headH": 24.5,
+    "footH": 20.5,
+    "legendH": 28,
+    "blockH": 537,
+    "scrollX": 0,
+    "zeroSpread": 0,
+    "trunc": [],
+    "cols": [
+     229,
+     64,
+     76,
+     517,
+     56,
+     96
+    ],
+    "ciW": [
+     509
+    ],
+    "axisW": 509,
+    "nameText": 206.1,
+    "names": [
+     [
+      "platform_consolidation_breakout",
+      206.1,
+      209
+     ],
+     [
+      "long_lower_shadow_reversal",
+      181.1,
+      209
+     ],
+     [
+      "three_down_days_overnight",
+      176,
+      209
+     ],
+     [
+      "UT Bot（ATR 追踪止损）翻多",
+      175.2,
+      209
+     ],
+     [
+      "Supertrend（超级趋势）翻多",
+      174.8,
+      209
+     ],
+     [
+      "macd_below_zero_revival",
+      161.4,
+      209
+     ],
+     [
+      "Phantom 4h（幻影）波段",
+      153.7,
+      209
+     ],
+     [
+      "volume_price_surge",
+      126.5,
+      209
+     ],
+     [
+      "tv_chandelier_exit",
+      112.9,
+      209
+     ],
+     [
+      "tv_zlsma_cross",
+      95.4,
+      209
+     ],
+     [
+      "macd_golden",
+      84.3,
+      209
+     ],
+     [
+      "tv_halftrend",
+      74.6,
+      209
+     ]
+    ],
+    "nameTitles": [
+     "tv_halftrend",
+     "tv_zlsma_cross",
+     "UT Bot（ATR 追踪止损）翻多 · tv_ut_bot",
+     "platform_consolidation_breakout",
+     "Supertrend（超级趋势）翻多 · tv_supertrend",
+     "tv_chandelier_exit",
+     "long_lower_shadow_reversal",
+     "macd_below_zero_revival",
+     "macd_golden",
+     "three_down_days_overnight",
+     "volume_price_surge",
+     "Phantom 4h（幻影）波段 · phantom_4h"
+    ],
+    "font": "600 13px Inter, \"HarmonyOS Sans SC\", \"PingFang SC\", system-ui, sans-serif",
+    "box": {
+     "left": 376,
+     "right": 1416,
+     "tableL": 377,
+     "tableR": 1415,
+     "gridL": null,
+     "gridR": null
+    }
+   },
+   "errs": []
+  },
+  "after-real-1440-light": {
+   "docOverflowX": 0,
+   "ledger": {
+    "rowH": [
+     26.5,
+     27,
+     26.5,
+     26.5,
+     27,
+     26.5,
+     26.5,
+     27,
+     26.5,
+     26.5,
+     26.5,
+     26.5
+    ],
+    "groupH": [
+     20.5,
+     20,
+     20,
+     20,
+     20
+    ],
+    "headH": 24.5,
+    "footH": 20.5,
+    "legendH": 28,
+    "blockH": 559,
+    "scrollX": 0,
+    "zeroSpread": 0,
+    "trunc": [],
+    "cols": [
+     229,
+     64,
+     76,
+     293,
+     56,
+     96
+    ],
+    "ciW": [
+     285
+    ],
+    "axisW": 285,
+    "nameText": 206.1,
+    "names": [
+     [
+      "platform_consolidation_breakout",
+      206.1,
+      209
+     ],
+     [
+      "long_lower_shadow_reversal",
+      181.1,
+      209
+     ],
+     [
+      "three_down_days_overnight",
+      176,
+      209
+     ],
+     [
+      "UT Bot（ATR 追踪止损）翻多",
+      175.2,
+      209
+     ],
+     [
+      "Supertrend（超级趋势）翻多",
+      174.8,
+      209
+     ],
+     [
+      "macd_below_zero_revival",
+      161.4,
+      209
+     ],
+     [
+      "Phantom 4h（幻影）波段",
+      153.7,
+      209
+     ],
+     [
+      "volume_price_surge",
+      126.5,
+      209
+     ],
+     [
+      "tv_chandelier_exit",
+      112.9,
+      209
+     ],
+     [
+      "tv_zlsma_cross",
+      95.4,
+      209
+     ],
+     [
+      "macd_golden",
+      84.3,
+      209
+     ],
+     [
+      "tv_halftrend",
+      74.6,
+      209
+     ]
+    ],
+    "nameTitles": [
+     "tv_halftrend",
+     "tv_zlsma_cross",
+     "UT Bot（ATR 追踪止损）翻多 · tv_ut_bot",
+     "platform_consolidation_breakout",
+     "Supertrend（超级趋势）翻多 · tv_supertrend",
+     "tv_chandelier_exit",
+     "long_lower_shadow_reversal",
+     "macd_below_zero_revival",
+     "macd_golden",
+     "three_down_days_overnight",
+     "volume_price_surge",
+     "Phantom 4h（幻影）波段 · phantom_4h"
+    ],
+    "font": "600 13px Inter, \"HarmonyOS Sans SC\", \"PingFang SC\", system-ui, sans-serif",
+    "box": {
+     "left": 248,
+     "right": 1064,
+     "tableL": 249,
+     "tableR": 1063,
+     "gridL": null,
+     "gridR": null
+    }
+   },
+   "errs": []
+  },
+  "after-real-768-dark": {
+   "docOverflowX": 0,
+   "ledger": {
+    "rowH": [
+     26.5,
+     27,
+     26.5,
+     26.5,
+     27,
+     26.5,
+     26.5,
+     27,
+     26.5,
+     26.5,
+     26.5,
+     26.5
+    ],
+    "groupH": [
+     20.5,
+     20,
+     20,
+     20,
+     20
+    ],
+    "headH": 24.5,
+    "footH": 20.5,
+    "legendH": 28,
+    "blockH": 559,
+    "scrollX": 146,
+    "zeroSpread": 0,
+    "trunc": [
+     "UT Bot（ATR 追踪止损）翻多",
+     "platform_consolidation_breakout",
+     "Supertrend（超级趋势）翻多",
+     "long_lower_shadow_reversal",
+     "macd_below_zero_revival",
+     "three_down_days_overnight",
+     "Phantom 4h（幻影）波段"
+    ],
+    "cols": [
+     148,
+     64,
+     76,
+     200,
+     56,
+     96
+    ],
+    "ciW": [
+     192
+    ],
+    "axisW": 192,
+    "nameText": 206.1,
+    "names": [
+     [
+      "platform_consolidation_breakout",
+      206.1,
+      208
+     ],
+     [
+      "long_lower_shadow_reversal",
+      181.1,
+      182
+     ],
+     [
+      "three_down_days_overnight",
+      176,
+      177
+     ],
+     [
+      "UT Bot（ATR 追踪止损）翻多",
+      175.2,
+      176
+     ],
+     [
+      "Supertrend（超级趋势）翻多",
+      174.8,
+      175
+     ],
+     [
+      "macd_below_zero_revival",
+      161.4,
+      163
+     ],
+     [
+      "Phantom 4h（幻影）波段",
+      153.7,
+      154
+     ],
+     [
+      "volume_price_surge",
+      126.5,
+      128
+     ],
+     [
+      "tv_chandelier_exit",
+      112.9,
+      128
+     ],
+     [
+      "tv_zlsma_cross",
+      95.4,
+      128
+     ],
+     [
+      "macd_golden",
+      84.3,
+      128
+     ],
+     [
+      "tv_halftrend",
+      74.6,
+      128
+     ]
+    ],
+    "nameTitles": [
+     "tv_halftrend",
+     "tv_zlsma_cross",
+     "UT Bot（ATR 追踪止损）翻多 · tv_ut_bot",
+     "platform_consolidation_breakout",
+     "Supertrend（超级趋势）翻多 · tv_supertrend",
+     "tv_chandelier_exit",
+     "long_lower_shadow_reversal",
+     "macd_below_zero_revival",
+     "macd_golden",
+     "three_down_days_overnight",
+     "volume_price_surge",
+     "Phantom 4h（幻影）波段 · phantom_4h"
+    ],
+    "font": "600 13px Inter, \"HarmonyOS Sans SC\", \"PingFang SC\", system-ui, sans-serif",
+    "box": {
+     "left": 248,
+     "right": 744,
+     "tableL": 249,
+     "tableR": 889,
+     "gridL": null,
+     "gridR": null
+    }
+   },
+   "errs": []
+  },
+  "after-real-1024-dark": {
+   "docOverflowX": 0,
+   "ledger": {
+    "rowH": [
+     26.5,
+     27,
+     26.5,
+     26.5,
+     27,
+     26.5,
+     26.5,
+     27,
+     26.5,
+     26.5,
+     26.5,
+     26.5
+    ],
+    "groupH": [
+     20.5,
+     20,
+     20,
+     20,
+     20
+    ],
+    "headH": 24.5,
+    "footH": 20.5,
+    "legendH": 28,
+    "blockH": 559,
+    "scrollX": 0,
+    "zeroSpread": 0,
+    "trunc": [],
+    "cols": [
+     229,
+     64,
+     76,
+     229,
+     56,
+     96
+    ],
+    "ciW": [
+     221
+    ],
+    "axisW": 221,
+    "nameText": 206.1,
+    "names": [
+     [
+      "platform_consolidation_breakout",
+      206.1,
+      209
+     ],
+     [
+      "long_lower_shadow_reversal",
+      181.1,
+      209
+     ],
+     [
+      "three_down_days_overnight",
+      176,
+      209
+     ],
+     [
+      "UT Bot（ATR 追踪止损）翻多",
+      175.2,
+      209
+     ],
+     [
+      "Supertrend（超级趋势）翻多",
+      174.8,
+      209
+     ],
+     [
+      "macd_below_zero_revival",
+      161.4,
+      209
+     ],
+     [
+      "Phantom 4h（幻影）波段",
+      153.7,
+      209
+     ],
+     [
+      "volume_price_surge",
+      126.5,
+      209
+     ],
+     [
+      "tv_chandelier_exit",
+      112.9,
+      209
+     ],
+     [
+      "tv_zlsma_cross",
+      95.4,
+      209
+     ],
+     [
+      "macd_golden",
+      84.3,
+      209
+     ],
+     [
+      "tv_halftrend",
+      74.6,
+      209
+     ]
+    ],
+    "nameTitles": [
+     "tv_halftrend",
+     "tv_zlsma_cross",
+     "UT Bot（ATR 追踪止损）翻多 · tv_ut_bot",
+     "platform_consolidation_breakout",
+     "Supertrend（超级趋势）翻多 · tv_supertrend",
+     "tv_chandelier_exit",
+     "long_lower_shadow_reversal",
+     "macd_below_zero_revival",
+     "macd_golden",
+     "three_down_days_overnight",
+     "volume_price_surge",
+     "Phantom 4h（幻影）波段 · phantom_4h"
+    ],
+    "font": "600 13px Inter, \"HarmonyOS Sans SC\", \"PingFang SC\", system-ui, sans-serif",
+    "box": {
+     "left": 248,
+     "right": 1000,
+     "tableL": 249,
+     "tableR": 999,
+     "gridL": null,
+     "gridR": null
+    }
+   },
+   "errs": []
+  },
+  "after-real-390-dark": {
+   "docOverflowX": 0,
+   "ledger": {
+    "rowH": [
+     59,
+     59,
+     58,
+     71,
+     59,
+     58,
+     71,
+     59,
+     58,
+     71,
+     58,
+     58
+    ],
+    "groupH": [
+     20,
+     20,
+     20,
+     20,
+     20
+    ],
+    "headH": 25,
+    "footH": 21,
+    "legendH": 48,
+    "blockH": 1043,
+    "scrollX": 0,
+    "zeroSpread": 0,
+    "trunc": [],
+    "cols": [
+     0,
+     0,
+     48,
+     176,
+     100,
+     0
+    ],
+    "ciW": [
+     176
+    ],
+    "axisW": 176,
+    "nameText": 206.1,
+    "names": [
+     [
+      "platform_consolidation_breakout",
+      206.1,
+      176
+     ],
+     [
+      "long_lower_shadow_reversal",
+      181.1,
+      176
+     ],
+     [
+      "three_down_days_overnight",
+      176,
+      176
+     ],
+     [
+      "UT Bot（ATR 追踪止损）翻多",
+      175.2,
+      176
+     ],
+     [
+      "Supertrend（超级趋势）翻多",
+      174.8,
+      176
+     ],
+     [
+      "macd_below_zero_revival",
+      161.4,
+      176
+     ],
+     [
+      "Phantom 4h（幻影）波段",
+      153.7,
+      176
+     ],
+     [
+      "volume_price_surge",
+      126.5,
+      176
+     ],
+     [
+      "tv_chandelier_exit",
+      112.9,
+      176
+     ],
+     [
+      "tv_zlsma_cross",
+      95.4,
+      176
+     ],
+     [
+      "macd_golden",
+      84.3,
+      176
+     ],
+     [
+      "tv_halftrend",
+      74.6,
+      176
+     ]
+    ],
+    "nameTitles": [
+     "tv_halftrend",
+     "tv_zlsma_cross",
+     "UT Bot（ATR 追踪止损）翻多 · tv_ut_bot",
+     "platform_consolidation_breakout",
+     "Supertrend（超级趋势）翻多 · tv_supertrend",
+     "tv_chandelier_exit",
+     "long_lower_shadow_reversal",
+     "macd_below_zero_revival",
+     "macd_golden",
+     "three_down_days_overnight",
+     "volume_price_surge",
+     "Phantom 4h（幻影）波段 · phantom_4h"
+    ],
+    "font": "600 13px Inter, \"HarmonyOS Sans SC\", \"PingFang SC\", system-ui, sans-serif",
+    "box": {
+     "left": 16,
+     "right": 374,
+     "tableL": 17,
+     "tableR": 373,
      "gridL": null,
      "gridR": null
     }

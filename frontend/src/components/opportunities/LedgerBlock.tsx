@@ -5,9 +5,12 @@
  *   历史旧簿没有这两个字段时显示「区间未返回」, 条宽不变, 不错位。单独合 #10 (不含 #11) 时区间也显示未返回。
  * 行高 (2026-11-29 Todo #20): 数据行 = 区间条 22px + 上下各 2px = 26px, 分组头 20px, 表头单行 24px, 区间刻度移到表底;
  *   手机 < md 改两行式 (不横向滚动)。
- * 列宽 (2026-11-29 Todo #22): 策略列封顶 STRAT_W, 「95% 区间」列不设宽 = 吃剩余宽度, 区间条宽 = 该列实测内容宽 (≥ CI_MIN_W);
- *   table-fixed 的 <col> 不认 clamp()/calc(% − px) (Chrome 实测按自动列平分), 所以策略列宽由 ledgerCols 按容器实测宽算出。 */
+ * 列宽 (2026-11-29 Todo #22): 策略列宽 = clamp(当前各行实测最大名宽 + 20, 140, 260), 「95% 区间」列不设宽 = 吃剩余宽度,
+ *   区间条宽 = 该列实测内容宽 (≥ CI_MIN_W)。容器不够时先保区间列 ≥ CI_COL_MIN, 策略名允许截断 (title 悬停看全名)。
+ *   table-fixed 的 <col> 不认 clamp()/calc(% − px) (Chrome 实测按自动列平分), 所以策略列宽由 ledgerCols 算出写进 style.width。
+ *   名宽用 canvas measureText 量 (纯测量不动布局, 不会「改宽 → 再量宽」循环)。 */
 import type { SwingBoardsPayload } from '@/lib/api'
+import { useLayoutEffect, useRef, useState } from 'react'
 import { CI_MIN_W, CiAxis, CiBar, useContentWidth } from '@/components/opportunities/CiBar'
 import { SIDE_ARROW } from '@/components/opportunities/terms'
 import { ciScale, fR, LEDGER_TIERS, ledgerOf, ledgerRows, TIER_ICON, TIER_OFF } from '@/components/opportunities/p1'
@@ -23,19 +26,37 @@ const TIER_CHIP: Record<string, string> = {
 /** 未量到宽度 (jsdom / 首帧前) 时的区间条宽 = 手机两行式第 2、3 轨 124 + 4 + 48 = 176 (各布局里最窄的一档, 不会溢出)。
  *  真浏览器里条宽 = 表底刻度格的实测内容宽: 桌面 = 区间列 − pr-2, 手机 = 176; 每行与刻度同一个宽度, 0 基准同一横坐标。 */
 const CI_FALLBACK_W = 176
-/** 策略列宽上限: 实测最长策略名 volume_price_surge 13px 半粗 = 122.5px, ×1.3 ≈ 160 + 左右内边距 12 + 8 = 180, 取 200 留余量 */
+/** 策略列宽 = clamp(实测最大名宽 + NAME_PAD, STRAT_MIN, STRAT_MAX)。真实规则最长名 platform_consolidation_breakout
+ *  (600 13px Inter) 浏览器实测 206.1px → 207 + 20 + 2 = 229 (见 docs/ui-shots/README.md「Todo #22」)。260 = 绝对封顶, 防超长名把区间列挤没。 */
+export const STRAT_MIN = 140
+export const STRAT_MAX = 260
+/** 名宽未量到 (jsdom / 首帧前) 时的策略列宽 */
 export const STRAT_W = 200
+/** 策略名格左右内边距 pl-3 + pr-2 */
+export const NAME_PAD = 12 + 8
+/** canvas measureText 与 DOM 排版的取整差 (实测 scrollWidth 比 canvas 宽至多 2px) */
+export const NAME_SLACK = 2
 /** 定宽列: 方向 64 + 滚动超额 76 + 样本 n 56 + 档位 96 (与 colgroup 一致) */
 export const FIXED_W = 64 + 76 + 56 + 96
 /** 区间列下限 = 条宽下限 + pr-2 (区间格 pl-0, 去掉 td 默认 1px 左内边距) */
 export const CI_COL_MIN = CI_MIN_W + 8
 /** 桌面表最小宽 (md 以上; 与 md:min-w-[640px] 一致) */
 export const TABLE_MIN = 640
-/** 策略列宽: 容器够宽时封顶 STRAT_W, 不够时先保区间列 ≥ CI_COL_MIN, 余下给策略列 (1280 视口 654 → 162, 仍放得下最长策略名)。
- *  未量到 (0) 时按 STRAT_W。区间列不设宽, table-fixed 把剩余宽度全给它。 */
-export function ledgerCols(containerW: number): { strat: number } {
-  if (!(containerW > 0)) return { strat: STRAT_W }
-  return { strat: Math.max(0, Math.min(STRAT_W, Math.max(containerW, TABLE_MIN) - FIXED_W - CI_COL_MIN)) }
+/** 策略列宽: 想要 = clamp(nameW + NAME_PAD, STRAT_MIN, STRAT_MAX) (nameW 未量到 → STRAT_W);
+ *  容器不够时先保区间列 ≥ CI_COL_MIN, 余下给策略列 —— 1280 视口容器 654 → 162, 名宽 > 142 的会截断, 由 title 兜底。
+ *  区间列不设宽, table-fixed 把剩余宽度全给它。 */
+export function ledgerCols(containerW: number, nameW = 0): { strat: number; want: number } {
+  const want = nameW > 0 ? Math.min(STRAT_MAX, Math.max(STRAT_MIN, Math.ceil(nameW) + NAME_PAD + NAME_SLACK)) : STRAT_W
+  if (!(containerW > 0)) return { strat: want, want }
+  return { strat: Math.max(0, Math.min(want, Math.max(containerW, TABLE_MIN) - FIXED_W - CI_COL_MIN)), want }
+}
+/** 一组文字在 el 的字体下的最大渲染宽 (canvas measureText)。getComputedStyle().font 在 Chrome 常为空串, 必须分项拼; 无 canvas (jsdom) 时 0 */
+export function maxTextWidth(el: Element, texts: string[]): number {
+  const cx = document.createElement('canvas').getContext?.('2d')
+  if (!cx) return 0
+  const cs = getComputedStyle(el)
+  cx.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`
+  return texts.reduce((m, t) => Math.max(m, cx.measureText(t).width), 0)
 }
 /** 手机 (< md) 两行式: 行 1 = 策略名 | 方向 | 档位; 行 2 = 超额 | 区间条 | n. 表头 / 表底刻度用同一套轨道, 390 宽不横滚 */
 const M_ROW = 'max-md:grid max-md:grid-cols-[48px_124px_48px_minmax(0,1fr)] max-md:items-center max-md:gap-x-1 max-md:px-3'
@@ -50,7 +71,15 @@ export function LedgerBlock({ swing, names }: { swing: SwingBoardsPayload | null
   if (other.length) groups.push({ t: other[0].tier as never, rows: other })
   const [wrapRef, wrapW] = useContentWidth<HTMLDivElement>()
   const [axisRef, axisW] = useContentWidth<HTMLTableCellElement>()
-  const { strat } = ledgerCols(wrapW)
+  const tableRef = useRef<HTMLTableElement>(null)
+  const [nameW, setNameW] = useState(0)
+  const nameKey = rows.map((r) => r.name).join('\u0001')
+  useLayoutEffect(() => {
+    const td = tableRef.current?.querySelector('[data-ledger-name]')
+    if (!td || !(wrapW > 0)) return  // 未布局 (jsdom / display:none) 不量, 按 STRAT_W
+    setNameW(maxTextWidth(td, nameKey.split('\u0001')))
+  }, [nameKey, wrapW])
+  const { strat } = ledgerCols(wrapW, nameW)
   const ciW = axisW > 0 ? axisW : CI_FALLBACK_W
   return (
     <section data-ledger="" className="mb-3 min-w-0 overflow-hidden rounded-card border border-border bg-surface">
@@ -69,8 +98,8 @@ export function LedgerBlock({ swing, names }: { swing: SwingBoardsPayload | null
         {STATUS_NOTE[l.status] && <div data-ledger-status={l.status} className="mx-3 mb-2 rounded-btn border border-warning/50 bg-warning/10 px-2.5 py-1.5 text-[12px] font-semibold text-warning">{STATUS_NOTE[l.status]}</div>}
         {rows.length === 0 ? <div data-ledger-empty="" className="px-3 pb-3 text-[13px] text-muted">账本切片无规则</div> : (
           <div ref={wrapRef} className="overflow-x-auto">
-            <table className="w-full table-fixed text-xs max-md:block md:min-w-[640px]" data-ledger-table="">
-              <colgroup><col data-ledger-col="strategy" style={{ width: strat }} /><col className="w-[64px]" /><col className="w-[76px]" /><col data-ledger-col="ci" /><col className="w-[56px]" /><col className="w-[96px]" /></colgroup>
+            <table ref={tableRef} className="w-full table-fixed text-xs max-md:block md:min-w-[640px]" data-ledger-table="">
+              <colgroup><col data-ledger-col="strategy" data-name-w={nameW ? nameW.toFixed(1) : undefined} style={{ width: strat }} /><col className="w-[64px]" /><col className="w-[76px]" /><col data-ledger-col="ci" /><col className="w-[56px]" /><col className="w-[96px]" /></colgroup>
               <thead className="max-md:block"><tr className={`border-b border-border text-[11px] leading-4 text-secondary ${M_ROW}`}>
                 <th className="py-1 pl-3 text-left font-medium max-md:hidden">策略</th><th className="py-1 text-left font-medium max-md:hidden">方向</th>
                 <th className="py-1 pr-2 text-right font-medium max-md:col-start-1 max-md:pr-0 max-md:text-left">滚动超额</th>
@@ -86,7 +115,7 @@ export function LedgerBlock({ swing, names }: { swing: SwingBoardsPayload | null
                     return (
                       <tr key={r.key} data-ledger-row={r.key} data-tier={r.tier}
                         className={`border-b border-border/60 last:border-b-0 ${M_ROW} max-md:py-1 ${off ? 'shadow-[inset_3px_0_0_hsl(var(--warning))]' : ''}`}>
-                        <td className={`truncate py-0.5 pl-3 pr-2 text-[13px] font-semibold max-md:col-span-2 max-md:col-start-1 max-md:row-start-1 max-md:whitespace-normal max-md:break-words max-md:px-0 ${off ? 'text-secondary line-through decoration-warning/70' : 'text-foreground'}`} title={r.rule}>{r.name}</td>
+                        <td data-ledger-name="" className={`truncate py-0.5 pl-3 pr-2 text-[13px] font-semibold max-md:col-span-2 max-md:col-start-1 max-md:row-start-1 max-md:whitespace-normal max-md:break-words max-md:px-0 ${off ? 'text-secondary line-through decoration-warning/70' : 'text-foreground'}`} title={r.name === r.rule ? r.name : `${r.name} · ${r.rule}`}>{r.name}</td>
                         <td className="whitespace-nowrap py-0.5 text-[12px] text-secondary max-md:col-start-3 max-md:row-start-1">{SIDE_ARROW[r.side]}</td>
                         <td className={`whitespace-nowrap py-0.5 pr-2 text-right text-[13px] font-semibold tabular-nums max-md:col-start-1 max-md:row-start-2 max-md:pr-0 max-md:text-left ${toneR(r.excess)}`}>{fR(r.excess)}</td>
                         <td className="py-0.5 pl-0 pr-2 max-md:col-span-2 max-md:col-start-2 max-md:row-start-2 max-md:pr-0"><CiBar v={r.excess} lo={r.lo} hi={r.hi} min={sc.min} max={sc.max} width={ciW} dim={off} /></td>

@@ -100,33 +100,75 @@
 
 ## Todo #22 机会页: 策略账本列宽按容器自适应 (1280 / 1440 / 1920)
 
-同上离线 mock 真渲染 (`ONLY=full,ci`, `ci` 场景带区间), 几何由 [tools/probe20.py](tools/probe20.py) 新增的列宽测量量出 (每列 `<th>` 宽、区间条实宽、表 / 卡片网格左右缘),
-原始数据 [compare/22-geometry.json](compare/22-geometry.json)。
+同上离线 mock 真渲染。几何由 [tools/probe20.py](tools/probe20.py) 量出 (每列 `<th>` 宽、区间条实宽、策略名渲染宽、表 / 卡片网格左右缘),
+原始数据 [compare/22-geometry.json](compare/22-geometry.json)。三组: **修前** = `54cfebd`; **v1** = `dfef9ef` (复审打回版, 策略列写死封顶 200); **修后** = 本次。
 
-| 区块 | 修前 | 修后 |
-|---|---|---|
-| 1280 账本 (暗) | [22-ledger-1280-dark-before.png](compare/22-ledger-1280-dark-before.png) | [22-ledger-1280-dark-after.png](compare/22-ledger-1280-dark-after.png) |
-| 1440 账本 (暗) | [22-ledger-1440-dark-before.png](compare/22-ledger-1440-dark-before.png) | [22-ledger-1440-dark-after.png](compare/22-ledger-1440-dark-after.png) |
-| 1920 账本 (暗) | [22-ledger-1920-dark-before.png](compare/22-ledger-1920-dark-before.png) 策略名右侧约 400px 空白 | [22-ledger-1920-dark-after.png](compare/22-ledger-1920-dark-after.png) |
-| 亮色 | [22-ledger-1440-light-before.png](compare/22-ledger-1440-light-before.png) | [22-ledger-1440-light-after.png](compare/22-ledger-1440-light-after.png) · 1920 [22-ledger-1920-light-after.png](compare/22-ledger-1920-light-after.png) |
-| 390 两行式 (不变) | — | [22-ledger-390-dark-after.png](compare/22-ledger-390-dark-after.png) |
-| 1920 是否给账本加 max-width | [22-1920-maxwidth-variant.png](compare/22-1920-maxwidth-variant.png) 表限 814 (= 1440 表宽), 右缘停在 x=1191 | [22-1920-fullwidth-chosen.png](compare/22-1920-fullwidth-chosen.png) **采用: 不加** |
+### 复审更正: 策略名宽度的依据
 
-每列宽 (px, 顺序 = 策略 / 方向 / 滚动超额 / 95% 区间 / 样本 n / 档位):
+- 夹具账本最长名只有 `volume_price_surge`。v1 报告里的「122.5px」不是账本里的实测值; 探针当时报的 `nameText = 90.0` 也不对:
+  `getComputedStyle(td).font` 在 Chrome 里是空串, canvas 退回默认 10px sans-serif。探针已改为按 `fontStyle fontWeight fontSize fontFamily` 分项拼字体串
+  (实测为 `600 13px Inter, "HarmonyOS Sans SC", "PingFang SC", system-ui, sans-serif`), 并用 `scrollWidth` 交叉核对 (两者最多差 2px)。
+- 账本显示的是 `backend/config/{swing,watchlist}_rule_history.json` 里的全部规则。探针新增 `real` 场景 = `ci` + 4 个真实长 id + 3 条带中文别名的显示名。
+  Chromium 实测渲染宽 (px): `platform_consolidation_breakout` **206.1** · `long_lower_shadow_reversal` 181.1 · `three_down_days_overnight` 176.0 ·
+  `UT Bot（ATR 追踪止损）翻多` 175.2 · `Supertrend（超级趋势）翻多` 174.8 · `macd_below_zero_revival` 161.4 · `Phantom 4h（幻影）波段` 153.7 ·
+  夹具最长 `volume_price_surge` 126.5。
+- v1 写死 200 时, 1440 / 1920 / 1024 都新增截断 `platform_consolidation_breakout`、`long_lower_shadow_reversal` (修前这几档 `trunc` 为空), 违反 #20「不倒退」。
 
-| 视口 | 表宽 | 修前列宽 | 修后列宽 | 区间条宽 修前 → 修后 |
-|---|---|---|---|---|
-| 1280 | 654 | 170 / 64 / 76 / 192 / 56 / 96 | **162** / 64 / 76 / **200** / 56 / 96 | 176 → 192 |
-| 1440 | 814 | 330 / 64 / 76 / 192 / 56 / 96 | **200** / 64 / 76 / **322** / 56 / 96 | 176 → 314 |
-| 1920 | 1038 | 554 / 64 / 76 / 192 / 56 / 96 | **200** / 64 / 76 / **546** / 56 / 96 | 176 → 538 |
-| 390 | 两行式 | 区间轨 176 | 不变 | 176 → 176 (修前条 176 放在 175 内容宽里溢出 1px, 修后区间格 `pl-0` 正好 176) |
+### 现行规则
 
-不倒退 (修前 = 修后): 数据行 26 / 26.5 · 分组头 20 / 20.5 · 表头 24.5 · 表底刻度 20.5 · 图例 28 · `blockH` 424 (full 1280/1440) / 402 (full 1920) / 351 · 329 (ci) · 390 两行式每条 58 / 59、`blockH` 712 / 575 ·
-三档与 390 的 `zeroSpread` = 0、`trunc` = []、账本 `scrollX` = 0、`documentElement` 横向溢出 = 0、控制台报错 0。
+策略列宽 = `clamp(ceil(当前各行最大名宽) + 20 (pl-3 + pr-2) + 2 (canvas 与排版的取整差), 140, 260)`, 名宽用 canvas `measureText` 量
+(纯测量不动布局, 不会出现「改宽 → 再量宽」的循环)。260 是绝对上限, 防止未来出现超长名把区间列挤没。区间列不设宽, 吃剩余宽度。
+容器不够时**先保区间列 ≥ 200 (条宽 192 + pr-2)**, 余下宽度给策略列。
 
-取值依据:
-- **策略列上限 200**: 实测最长策略名 `volume_price_surge` (13px 半粗) = 122.5px, ×1.3 ≈ 160, 加左右内边距 12 + 8 = 180, 取 200 留余量 (任务书建议 200–260 的下沿)。
-- **区间列下限 200 = 条宽 192 + pr-2**: 容器不够时先保区间列, 余下给策略列; 1280 时策略列 162 (文字区 142 ≥ 122.5, 不截断)。md 下限表宽 640 时策略列 148 (文字区 128) 仍放得下。
-- **为什么不用纯 CSS**: table-fixed 的 `<col>` 写 `clamp(140px, calc(100% − 492px), 220px)` 在 Chrome 实测被当成自动列 (与区间列平分), 所以策略列宽由 `ledgerCols(容器宽)` 算出写进 `style.width`, 区间列不设宽吃剩余。
-- **区间条测宽 = ResizeObserver, 不用 viewBox**: 条宽 = 表底刻度格实测内容宽, 每行与刻度同一个 `width`, 刻度按真实像素重算; 端点数字恒为 10px、0 基准线宽 2px、区间最小 8px、斜纹 4px 周期都不随宽度拉伸。
-- **1920 不加 max-width**: 不加时账本表左右缘 377 / 1415 与上方卡片网格完全一致; 加 814 上限后右缘停在 1191, 不落在 3 列卡片的任何一条列边 (377–708 / 718–1049 / 1059–1415) 上, 右侧多出 224px 空带, 头部说明文字却仍铺满整宽, 更不平衡。区间条在 1920 变长 (538) 只是同一刻度放大, 刻度分辨率更高, 不显空。
+**1280 的取舍**: 654 − 292 (方向 / 超额 / n / 档位) − 200 = 162。真实最长名要 229, 「区间列 ≥ 192」和「策略列 ≥ 最长名」需要容器 ≥ 721px, 物理上不可能同时满足。
+取舍是保区间条 (这个账本的主要信息), 策略名允许截断; 每个策略名格都有 `title` = 全名 (有中文显示名时附规则 id, 如「UT Bot（ATR 追踪止损）翻多 · tv_ut_bot」), 悬停可看。
+1280 实测截断 7 条 (取自 `after-real-1280-dark.trunc`): `UT Bot（ATR 追踪止损）翻多`、`platform_consolidation_breakout`、`Supertrend（超级趋势）翻多`、
+`long_lower_shadow_reversal`、`macd_below_zero_revival`、`three_down_days_overnight`、`Phantom 4h（幻影）波段`。修前 1280 的策略列也只有 170, **同样截断这 7 条**, 不是新增。
+
+### 每列宽 (px, 顺序 = 策略 / 方向 / 滚动超额 / 95% 区间 / 样本 n / 档位)
+
+真实长名 (`real` 场景):
+
+| 视口 | 表宽 | 修前 | v1 (打回) | **修后** | 区间条 修前 → 修后 | `trunc` 修前 / v1 / 修后 |
+|---|---|---|---|---|---|---|
+| 1280 | 654 | 170/64/76/192/56/96 | 162/…/200/… | **162**/64/76/**200**/56/96 | 176 → 192 | 7 / 7 / 7 (同一批) |
+| 1440 | 814 | 330/64/76/192/56/96 | 200/…/322/… | **229**/64/76/**293**/56/96 | 176 → 285 | 0 / **2** / 0 |
+| 1920 | 1038 | 554/64/76/192/56/96 | 200/…/546/… | **229**/64/76/**517**/56/96 | 176 → 509 | 0 / **2** / 0 |
+| 1024 | 750 | 266/64/76/192/56/96 | 200/…/258/… | **229**/64/76/**229**/56/96 | 176 → 221 | 0 / **2** / 0 |
+| 768 | 容器 494, 表 640 横滚 | 156/64/76/192/56/96 | 148/…/200/… | **148**/64/76/**200**/56/96 | 176 → 192 | 7 / 7 / 7 |
+| 390 | 两行式 | 区间轨 176 | 不变 | 不变 | 176 → 176 | 0 / 0 / 0 |
+
+夹具名 (`ci` 场景, 最长 126.5 → 策略列 149):
+
+| 视口 | 修前 | 修后 | 区间条 修前 → 修后 |
+|---|---|---|---|
+| 1280 | 170/64/76/192/56/96 | **149**/64/76/**213**/56/96 | 176 → 205 |
+| 1440 | 330/64/76/192/56/96 | **149**/64/76/**373**/56/96 | 176 → 365 |
+| 1920 | 554/64/76/192/56/96 | **149**/64/76/**597**/56/96 | 176 → 589 |
+
+768 断点: 视口 768 时已是 md (表格式), 容器 494 < 表最小宽 640, 表横向可滚 146px。修前也是 146, 是既有行为, 本卡不改。
+1024 时容器 750, 无横滚, 策略列 229 与区间列 229 并存, 无截断。
+
+不倒退 (修前 = 修后): 数据行 26 / 26.5 (`real` 12 行时 26.5 / 27, 修前同值) · 分组头 20 / 20.5 · 表头 24.5 · 表底刻度 20.5 · 图例 28 ·
+`blockH` full 424 / 402、ci 351 / 329、real 559 / 537 · 390 两行式 `blockH` 712 / 575 / 1043 ·
+所有档位 `zeroSpread` = 0、`documentElement` 横向溢出 = 0、控制台报错 0; 除 1280 / 768 上面列出的、修前就有的 7 条外, `trunc` 均为空。
+
+### 截图
+
+| 区块 | 修前 | v1 (打回) | 修后 |
+|---|---|---|---|
+| 1280 真实长名 (暗) | [22-real-1280-dark-before.png](compare/22-real-1280-dark-before.png) | [22-real-1280-dark-v1.png](compare/22-real-1280-dark-v1.png) | [22-real-1280-dark-after.png](compare/22-real-1280-dark-after.png) |
+| 1440 真实长名 (暗) | [22-real-1440-dark-before.png](compare/22-real-1440-dark-before.png) | [22-real-1440-dark-v1.png](compare/22-real-1440-dark-v1.png) | [22-real-1440-dark-after.png](compare/22-real-1440-dark-after.png) |
+| 1920 真实长名 (暗) | [22-real-1920-dark-before.png](compare/22-real-1920-dark-before.png) | [22-real-1920-dark-v1.png](compare/22-real-1920-dark-v1.png) | [22-real-1920-dark-after.png](compare/22-real-1920-dark-after.png) |
+| 1440 真实长名 (亮) | [22-real-1440-light-before.png](compare/22-real-1440-light-before.png) | — | [22-real-1440-light-after.png](compare/22-real-1440-light-after.png) |
+| 768 / 1024 (md 断点上下) | [768](compare/22-real-768-dark-before.png) · [1024](compare/22-real-1024-dark-before.png) | — | [768](compare/22-real-768-dark-after.png) · [1024](compare/22-real-1024-dark-after.png) |
+| 390 两行式 | — | — | [22-real-390-dark-after.png](compare/22-real-390-dark-after.png) · 夹具 [22-ledger-390-dark-after.png](compare/22-ledger-390-dark-after.png) |
+| 夹具名 1280 / 1440 / 1920 (暗) | [1280](compare/22-ledger-1280-dark-before.png) · [1440](compare/22-ledger-1440-dark-before.png) · [1920](compare/22-ledger-1920-dark-before.png) | — | [1280](compare/22-ledger-1280-dark-after.png) · [1440](compare/22-ledger-1440-dark-after.png) · [1920](compare/22-ledger-1920-dark-after.png) |
+| 夹具名 亮色 | [22-ledger-1440-light-before.png](compare/22-ledger-1440-light-before.png) | — | [1440](compare/22-ledger-1440-light-after.png) · [1920](compare/22-ledger-1920-light-after.png) |
+| 1920 是否给账本加 max-width | [22-1920-maxwidth-variant.png](compare/22-1920-maxwidth-variant.png) 表宽限 814, 右缘停在 x=1191 | — | [22-1920-fullwidth-chosen.png](compare/22-1920-fullwidth-chosen.png) **采用: 不加** |
+
+### 其余取值依据 (复审已放行, 未改)
+
+- **为什么不用纯 CSS**: table-fixed 的 `<col>` 写 `clamp(140px, calc(100% − 492px), 220px)`, Chrome 实测会当成自动列, 与区间列平分宽度; 所以策略列宽由 `ledgerCols(容器宽, 名宽)` 算出后写进 `style.width`。
+- **区间条测宽用 ResizeObserver, 不用 viewBox**: 条宽 = 表底刻度格的实测内容宽, 每行与刻度用同一个 `width`, 刻度按真实像素重算; 端点数字恒为 10px, 0 基准线宽 2px、区间最小 8px、斜纹 4px 周期都不随宽度拉伸。区间格 `pl-0` 修掉了手机下 1px 溢出。
+- **1920 不加 max-width**: 不加时账本表左右缘 377 / 1415, 与上方卡片网格完全一致; 加 814 上限后右缘停在 1191, 不落在三列卡片的任何一条列边 (377–708 / 718–1049 / 1059–1415) 上, 右侧多出 224px 空带, 而表头说明文字仍铺满整宽, 更不平衡。

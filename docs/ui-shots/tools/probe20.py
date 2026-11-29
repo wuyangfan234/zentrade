@@ -31,6 +31,22 @@ crowd['ls_rank'] = {'contract': 'ls-rank-v1', 'day': '2026-11-25', 'hold_until':
 crowd['ls_rank']['all'] = crowd['ls_rank']['long'] + crowd['ls_rank']['short']
 D['OPP']['crowd'] = crowd
 
+# Todo #22 复审: 账本显示的是 backend/config/{swing,watchlist}_rule_history.json 的全部规则, 真实最长名远长于夹具 (90px)。
+# real = ci + 4 个真实长 id (未映射时前端直接显示原始 id) + 3 条经 displayStrategyName 补中文别名的显示名 (名字由 swing.history[].strategies 喂给 ruleNames)。
+real = copy.deepcopy(D['OPP']['ci'])
+real['swing']['meta']['ledger']['cells'].update({
+    'platform_consolidation_breakout|long': {'n': 233, 'excess': 0.071, 'tier': '观察', 'ci_low': -0.02, 'ci_high': 0.16},
+    'long_lower_shadow_reversal|long': {'n': 187, 'excess': 0.044, 'tier': '待定', 'ci_low': -0.06, 'ci_high': 0.15},
+    'three_down_days_overnight|long': {'n': 302, 'excess': -0.081, 'tier': '冷冻', 'ci_low': -0.17, 'ci_high': -0.01},
+    'macd_below_zero_revival|long': {'n': 145, 'excess': 0.022, 'tier': '待定', 'ci_low': -0.09, 'ci_high': 0.13},
+    'tv_ut_bot|long': {'n': 318, 'excess': 0.093, 'tier': '在用', 'ci_low': 0.012, 'ci_high': 0.174},
+    'tv_supertrend|long': {'n': 276, 'excess': 0.058, 'tier': '观察', 'ci_low': -0.03, 'ci_high': 0.146},
+    'phantom_4h|long': {'n': 121, 'excess': 0.105, 'tier': '复活', 'ci_low': 0.004, 'ci_high': 0.206},
+})
+real['swing']['history'] = [{'side': 'long', 'strategies': [{'id': 'tv_ut_bot', 'name': 'UT Bot 翻多'}, {'id': 'tv_supertrend', 'name': 'Supertrend 翻多'},
+                                                             {'id': 'phantom_4h', 'name': 'Phantom 4h 波段（原版·吊灯止损）'}]}]
+D['OPP']['real'] = real
+
 PLAN = [  # (scene, width, theme)
     ('full', 1280, 'dark'), ('full', 1440, 'dark'), ('full', 1920, 'dark'), ('full', 390, 'dark'),
     ('full', 1440, 'light'), ('full', 390, 'light'),
@@ -38,6 +54,8 @@ PLAN = [  # (scene, width, theme)
     ('two', 1440, 'dark'), ('two', 1920, 'dark'), ('sparse', 1440, 'dark'), ('sparse', 1920, 'dark'), ('four', 1920, 'dark'),
     ('ci', 1440, 'dark'), ('ci', 390, 'dark'), ('ci', 1440, 'light'), ('ci', 390, 'light'),
     ('ci', 1280, 'dark'), ('ci', 1920, 'dark'), ('ci', 1920, 'light'),  # Todo #22 三档列宽
+    ('real', 1280, 'dark'), ('real', 1440, 'dark'), ('real', 1920, 'dark'), ('real', 1440, 'light'),  # Todo #22 复审: 真实长名
+    ('real', 768, 'dark'), ('real', 1024, 'dark'), ('real', 390, 'dark'),  # md 断点上下 + 手机
 ]
 ONLY = set(filter(None, os.environ.get('ONLY', '').split(',')))
 
@@ -63,7 +81,15 @@ MEASURE = r"""() => {
     const ax = led.querySelector('[data-ci-axis]'); out.ledger.axisW = ax ? +R(ax).width.toFixed(1) : null
     const cv = document.createElement('canvas').getContext('2d')
     const nameTd = led.querySelector('[data-ledger-row] td')
-    if (nameTd) { cv.font = getComputedStyle(nameTd).font; out.ledger.nameText = Math.max(...[...led.querySelectorAll('[data-ledger-row] > td:first-child')].map(t => cv.measureText(t.textContent).width)).toFixed(1) }
+    // 复审修正: getComputedStyle().font 在 Chrome 常为空串, canvas 会退回默认 10px sans-serif (旧数 90.0 即此误差); 改由分项拼字体串
+    if (nameTd) {
+      const cs = getComputedStyle(nameTd); cv.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`
+      const names = [...led.querySelectorAll('[data-ledger-row] > td:first-child')].map(t => [t.textContent, +cv.measureText(t.textContent).width.toFixed(1), Math.max(0, t.scrollWidth - (parseFloat(getComputedStyle(t).paddingLeft) || 0) - (parseFloat(getComputedStyle(t).paddingRight) || 0))])
+      out.ledger.nameText = Math.max(...names.map(n => n[1]))
+      out.ledger.names = names.sort((a, b) => b[1] - a[1])
+      out.ledger.nameTitles = [...led.querySelectorAll('[data-ledger-row] > td:first-child')].map(t => t.getAttribute('title'))
+      out.ledger.font = cv.font
+    }
     const tb = led.querySelector('table'), lr = R(led), tr = tb ? R(tb) : null
     const grid = document.querySelector('[data-board-grid]')
     out.ledger.box = { left: +lr.left.toFixed(1), right: +lr.right.toFixed(1), tableL: tr && +tr.left.toFixed(1), tableR: tr && +tr.right.toFixed(1),
