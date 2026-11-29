@@ -57,38 +57,54 @@ export function Section({ title, count, tags, meta, children, hero, ...rest }: {
 }
 
 /** 同一网格的卡等高 (auto-rows-fr: 不只同一行, 换行后的各行也一样高); 卡内最后一行贴底, 多出的高度留在价格尺下方。
- * 2026-11-26 用户指定细节: auto-fit (不是 auto-fill) —— 卡少于一行时空列收掉、卡拉伸占满, 不会 2 张卡占 3 列右侧空一整列。 */
-export const GRID = 'grid auto-rows-fr gap-2.5 px-3 pb-3 [grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))]'
-export const CARD = 'flex min-h-[186px] min-w-0 cursor-pointer flex-col rounded-card border px-3 pb-2 pt-2.5 hover:bg-elevated'
-export const CARD_FOOT = 'mt-auto flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] tabular-nums text-secondary'
-/** 末行补齐 (2026-11-26 用户指定细节): 多行且末行不满时, 末行卡按剩余列平分加宽, 末行永远补满或左右对称, 不留「右侧空一整列」。
- *  - 3 列及以下: 不设跨度上限, 直接补满 (3 列时 2 列上限没意义, 反而会在 3 列剩 1 张时右侧空一列);
- *  - 4 列及以上: 每张最多跨 2 列 (宽屏不让最后一张拉满整行), 剩余空列为奇数时第一张再加 1 列, 其余空列左右平分居中。
- * auto-fit 已让「不足一行」时空列收掉。列数读 computed grid-template-columns (收掉的 0px 轨道不算), jsdom 无布局时不动。 */
-export const FILL_MAX_SPAN = 2
-/** 末行 rem 张卡在 cols 列里的跨度与起始偏移 (纯函数, 单测守着); 保证 cols − Σspans 为偶数且 offset = 其一半 */
+ * 2026-11-26 用户指定细节: auto-fit (不是 auto-fill) —— 卡少于一行时空列收掉, 不会 2 张卡占 3 列右侧空一整列。
+ * 2026-11-29 (Todo #20): 卡最小宽度走 CSS 变量 --card-min (同类网格改变量即可, 如因子页 150px); 卡高 = 内容自然高 + CARD_MIN_H 下限,
+ *   不再用 186px 硬撑。FillGrid 有布局时按 --card-min 自算列数, 用「半列」轨道把末行 / 不足一行的卡按同宽居中 (见 lastRowLayout)。 */
+export const GRID = 'grid auto-rows-fr gap-2.5 px-3 pb-3 [--card-min:280px] [grid-template-columns:repeat(auto-fit,minmax(min(100%,var(--card-min)),1fr))]'
+/** 卡高下限 (px): 实测最矮的持仓卡 (无提醒标签) 自然高 = 下限, 机会卡自然高在其上, 同排由 auto-rows-fr 拉齐 */
+export const CARD_MIN_H = 150
+export const CARD = 'flex min-h-[150px] min-w-0 cursor-pointer flex-col rounded-card border px-3 pb-2 pt-2.5 hover:bg-elevated'
+export const CARD_FOOT = 'mt-auto flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px] tabular-nums text-secondary'
+/** 末行 / 不足一行的卡怎么摆 (2026-11-26 用户指定「补满或左右对称, 不留右侧空一整列」; 2026-11-29 Todo #20 改为「与上排同宽、居中」)。
+ *  旧做法按剩余列平分加宽: 2 列剩 1 张 / 一行只有 1 张时一张卡拉满整行 (宽矮条), 3 列剩 1 张跨 2 列又压不到列线、卡内大片横向空白。
+ *  现做法: 网格按「半列」划分 (cols 列 = 2·cols 条半列轨道, 一张卡跨 2 条 = 一列宽, 与上排同宽), 末行 rem 张卡整体居中:
+ *  - 3 列剩 1 张 = 正好落在中间一列 (对齐列线); 2 列剩 1 张 / 3 列剩 2 张 = 左右各空半列, 对称;
+ *  - 任何卡都不超过一列宽, cols ≥ 2 时绝不拉满整行。 */
+export const CARD_SPAN = 2
+/** 末行 rem 张卡在 cols 列里的跨度与起始偏移, 单位 = 半列轨道 (纯函数, 单测守着): 每张 2 条, 偏移 = 左右空白平分 = cols − rem */
 export function lastRowLayout(cols: number, rem: number): { spans: number[]; offset: number } {
   if (cols <= 1 || rem <= 0 || rem >= cols) return { spans: [], offset: 0 }
-  const base = Math.floor(cols / rem), extra = cols % rem
-  const cap = cols <= 3 ? Infinity : FILL_MAX_SPAN
-  const spans = Array.from({ length: rem }, (_, i) => Math.min(cap, base + (i < extra ? 1 : 0)))
-  let gap = cols - spans.reduce((a, b) => a + b, 0)
-  if (gap % 2 === 1) { spans[0] += 1; gap -= 1 }
-  return { spans, offset: gap / 2 }
+  return { spans: Array.from({ length: rem }, () => CARD_SPAN), offset: cols - rem }
+}
+/** 网格列数 = 内容宽能放下几张 --card-min 宽的卡 (与 auto-fit 的满行列数一致); 没有布局 (jsdom) 时返回 0 */
+export function gridCols(inner: number, minW: number, gap: number): number {
+  if (!(inner > 0) || !(minW > 0)) return 0
+  return Math.max(1, Math.floor((inner + gap) / (Math.min(minW, inner) + gap)))
 }
 export function FillGrid({ children, ...rest }: HTMLAttributes<HTMLDivElement> & Record<`data-${string}`, string | number | undefined>) {
   const ref = useRef<HTMLDivElement>(null)
   const apply = () => {
     const el = ref.current
     if (!el || typeof getComputedStyle === 'undefined') return
-    const cols = getComputedStyle(el).gridTemplateColumns.split(' ').filter((t) => t && t !== 'none' && parseFloat(t) > 0).length
     const kids = [...el.children] as HTMLElement[]
     for (const k of kids) k.style.gridColumn = ''
-    const rem = cols > 1 && kids.length > cols ? kids.length % cols : 0
+    el.style.gridTemplateColumns = ''
+    const cs = getComputedStyle(el)
+    const gap = parseFloat(cs.columnGap) || 0
+    const inner = el.clientWidth - (parseFloat(cs.paddingLeft) || 0) - (parseFloat(cs.paddingRight) || 0)
+    const cols = gridCols(inner, typeof cs.getPropertyValue === 'function' ? parseFloat(cs.getPropertyValue('--card-min')) : NaN, gap)
     el.dataset.gridCols = String(cols)
+    if (cols < 2) return
+    // 半列轨道: 一张卡跨 2 条 = 原来一列宽 (2 条半列 + 中间 1 个 gap = 一列), 末行可以按半列居中
+    el.style.gridTemplateColumns = `repeat(${cols * 2}, minmax(0, 1fr))`
+    const rem = kids.length % cols
     const { spans, offset } = lastRowLayout(cols, rem)
-    const last = kids.slice(kids.length - spans.length)
-    last.forEach((k, i) => { k.style.gridColumn = i === 0 && offset > 0 ? `${offset + 1} / span ${spans[i]}` : `span ${spans[i]}` })
+    const lastStart = kids.length - spans.length
+    kids.forEach((k, i) => {
+      if (i < lastStart) { k.style.gridColumn = `span ${CARD_SPAN}`; return }
+      const j = i - lastStart
+      k.style.gridColumn = j === 0 && offset > 0 ? `${offset + 1} / span ${spans[j]}` : `span ${spans[j]}`
+    })
   }
   useLayoutEffect(apply)
   useEffect(() => {
@@ -143,14 +159,15 @@ function BoardCard({ c, q, model, ctx, nav, onOpen, names }: { c: SwingBoardCard
           {src && src !== 'live' && SRC_ZH[src] && <span className="ml-1.5 text-[11px] font-medium text-muted">{SRC_ZH[src]}</span>}
         </span>
       </div>
+      {/* 状态 + 时效 / 观察级标签合成一行 (放不下才折行): 卡高少一行 (Todo #20) */}
       <div data-card-state className="mt-1 flex min-h-[22px] flex-wrap items-center gap-1.5">
         {hot ? <span className={badge('action')}>已到进场价</span>
           : zp.pos === 'past' ? <><span className={badge('warn')}>已穿过进场区</span><span className="text-[12px] text-warning">{`偏离 ${zp.gap!.toFixed(1)}%`}</span></>
             : <><span className={badge('status')}>等进场</span>{fin(zp.gap) && <span className="text-[12px] text-secondary">{gapText(zp.gap)}</span>}</>}
         <Conflict model={model} sym={c.symbol} side={c.side} />
         {earn && <span data-card-earn className={badge('warn')}>{`财报 ${md(earn.date)}`}</span>}
+        <TimingTags c={c} inline />
       </div>
-      <TimingTags c={c} />
       <PriceRuler data-ruler="board" geo={{ stop: c.stop, target: c.target, price, zone: c.entry_zone, side: c.side }}
         lossText={`止损亏 ${usdS(loss === null ? null : -loss)}`} gainText={`目标赚 ${usdS(gain)}`} lossCls="text-bear"
         stopLabel={`止损 ${px(c.stop)}`} targetLabel={`目标 ${px(c.target)}`} />
@@ -310,6 +327,13 @@ export function HoldCards({ view, swing, quotes, quotesAt, model, onOpen }: {
                   {tags.warn.map((t) => <span key={t} className={badge('warn')}>{t}</span>)}
                   {tags.ok.map((t) => <span key={t} className={badge('status', 'neutral')}>{t}</span>)}
                   <Conflict model={model} sym={b.symbol} side={b.side ?? 'long'} />
+                  {/* 持有天数放到标签行右侧 (Todo #20): 脚注只留股数 / 成本 / 现价, 310px 宽卡也不折行 */}
+                  <span data-hold-days className="ml-auto inline-flex items-center gap-1.5 whitespace-nowrap text-[12px] tabular-nums text-secondary">
+                    {`第 ${h.day_n} 天 / 最多 ${h.max_days}`}
+                    <span className="inline-flex gap-[3px]">
+                      {Array.from({ length: Math.max(h.max_days, 0) }, (_, i) => <i key={i} className={`h-[7px] w-[7px] rounded-full border ${i < h.day_n ? 'border-secondary bg-secondary' : 'border-muted'}`} />)}
+                    </span>
+                  </span>
                 </div>
                 {fin(h.stop_now) ? (
                   <PriceRuler data-ruler="hold" geo={{ stop: h.stop_now, target: h.target, price, cost: h.avg, side: b.side ?? 'long' }}
@@ -323,12 +347,6 @@ export function HoldCards({ view, swing, quotes, quotesAt, model, onOpen }: {
                   <span className="whitespace-nowrap">{`${h.qty} 股`}</span>
                   <span className="whitespace-nowrap">{`成本 ${px(h.avg)}`}</span>
                   <span className="whitespace-nowrap">{`${src === 'close' ? '收盘' : '现价'} ${px(price)}`}</span>
-                  <span data-hold-days className="ml-auto inline-flex items-center gap-1.5 whitespace-nowrap">
-                    {`第 ${h.day_n} 天 / 最多 ${h.max_days}`}
-                    <span className="inline-flex gap-[3px]">
-                      {Array.from({ length: Math.max(h.max_days, 0) }, (_, i) => <i key={i} className={`h-[7px] w-[7px] rounded-full border ${i < h.day_n ? 'border-secondary bg-secondary' : 'border-muted'}`} />)}
-                    </span>
-                  </span>
                 </div>
               </div>
             )

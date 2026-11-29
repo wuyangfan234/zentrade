@@ -11,7 +11,7 @@ import { ciScale, FROZEN_UNKNOWN, fPct, fR, isObserve, isReference, REFERENCE_LA
 import { RegimeBar } from './RegimeBar'
 import { LedgerBlock } from './LedgerBlock'
 import { CiBar, CI_MIN_PX } from './CiBar'
-import { BoardCards, FillGrid, GRID, lastRowLayout } from './Cards'
+import { BoardCards, FillGrid, GRID } from './Cards'
 import { ReasonLine, ScoringLoop, challengerReason, ledgerSrc, type ScoreUse } from '@/pages/factors/FactorSlots'
 import { CARDS, LEDGER, REGIME, REGIME_CALM, swingWith } from './__fixtures__/p1'
 
@@ -207,18 +207,20 @@ it('卡 (Todo #18): 防守态多头参考卡单独成组, 文案「参考级 · 
   expect(isReference(CARDS.observe)).toBe(false)
 })
 
-it('末行补齐: 3 张卡 2 列 → 末张横跨 2 列; 4 张卡 2 列 → 不动; 无布局 (jsdom) → 不动', async () => {
+it('末行补齐 (Todo #20 新契约): 3 张卡 2 列 → 末张一列宽居中 (不拉满整行); 4 张卡 2 列 → 每张一列; 无布局 (jsdom) → 不动', async () => {
   const real = window.getComputedStyle
   const spy = vi.spyOn(window, 'getComputedStyle').mockImplementation((el: Element) => (el.hasAttribute('data-grid-fill')
-    ? ({ gridTemplateColumns: '300px 300px 0px' } as CSSStyleDeclaration) : real(el)))
+    ? ({ columnGap: '10px', paddingLeft: '0px', paddingRight: '0px', getPropertyValue: (k: string) => (k === '--card-min' ? '280px' : '') } as unknown as CSSStyleDeclaration) : real(el)))
+  const w = vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockImplementation(() => 610)  // 2 列
   await render(<FillGrid className="grid">{['a', 'b', 'c'].map((k) => <div key={k} data-k={k} />)}</FillGrid>)
-  expect((host.querySelector('[data-k="c"]') as HTMLElement).style.gridColumn).toBe('span 2')
+  expect((host.querySelector('[data-k="c"]') as HTMLElement).style.gridColumn).toBe('2 / span 2')
   expect(host.querySelector('[data-grid-fill]')!.getAttribute('data-grid-cols')).toBe('2')
   await render(<FillGrid className="grid">{['a', 'b', 'c', 'd'].map((k) => <div key={k} data-k={k} />)}</FillGrid>)
-  expect((host.querySelector('[data-k="d"]') as HTMLElement).style.gridColumn).toBe('')
-  spy.mockRestore()
+  expect((host.querySelector('[data-k="d"]') as HTMLElement).style.gridColumn).toBe('span 2')
+  spy.mockRestore(); w.mockRestore()
   await render(<FillGrid className="grid">{['a', 'b', 'c'].map((k) => <div key={k} data-k={k} />)}</FillGrid>)
   expect((host.querySelector('[data-k="c"]') as HTMLElement).style.gridColumn).toBe('')
+  expect((host.querySelector('[data-grid-fill]') as HTMLElement).style.gridTemplateColumns).toBe('')
 })
 
 it('理由: 待定 = 待定 (不写换下), 冷冻 = 换下; 都按不出卡加重', async () => {
@@ -252,27 +254,7 @@ it('样本 n < 30 不写「≥ 30」; n ≥ 30 才写; 理由出处标账本·re
   expect(ledgerSrc({ regime: '防守', month: '2026-11' })).toBe('账本·防守格 2026-11')
 })
 
-it('末行布局: ≤3 列补满; ≥4 列每张最多跨 2 列, 奇数空列第一张加 1, 其余居中对称; 末行满 / 单列不动', () => {
-  expect(lastRowLayout(2, 1)).toEqual({ spans: [2], offset: 0 })
-  expect(lastRowLayout(4, 1)).toEqual({ spans: [2], offset: 1 })
-  expect(lastRowLayout(4, 2)).toEqual({ spans: [2, 2], offset: 0 })
-  expect(lastRowLayout(4, 3)).toEqual({ spans: [2, 1, 1], offset: 0 })
-  // 奇数空列: 第一张加 1 列 → 补满或左右对称 (2026-11-26 第二轮审查: 旧期望 (5,1)→[2]@1 是左 1 右 2 不对称, 已改)
-  expect(lastRowLayout(5, 1)).toEqual({ spans: [3], offset: 1 })
-  expect(lastRowLayout(5, 2)).toEqual({ spans: [3, 2], offset: 0 })
-  expect(lastRowLayout(3, 1)).toEqual({ spans: [3], offset: 0 })
-  expect(lastRowLayout(3, 2)).toEqual({ spans: [2, 1], offset: 0 })
-  expect(lastRowLayout(7, 1)).toEqual({ spans: [3], offset: 2 })
-  // 不变式: 所有 cols ≤ 8 / rem 组合, 左右空列相等 (末行补满或居中)
-  for (let c = 2; c <= 8; c += 1) for (let r = 1; r < c; r += 1) {
-    const { spans, offset } = lastRowLayout(c, r)
-    const used = spans.reduce((a, b) => a + b, 0)
-    expect(c - used - offset).toBe(offset)
-    if (c <= 3) expect(used).toBe(c)
-  }
-  expect(lastRowLayout(3, 0)).toEqual({ spans: [], offset: 0 })
-  expect(lastRowLayout(1, 0)).toEqual({ spans: [], offset: 0 })
-})
+// 末行布局 (lastRowLayout) 的契约 2026-11-29 (Todo #20) 改为「同宽居中、不拉满整行」, 守门测试见 layout20.test.tsx
 
 it('槽位 3 闭环: 因子 → 引用策略 + 近期表现; 写明不在策略账本', async () => {
   const uses = [{ id: 'rs20', label: '相对强度 20 日', n: 2, share: 0.6, sign: 1, inLib: true, ics: [0.03, 0.02], dirIcs: [0.03, 0.02], dirMean: 0.025, flag: null,

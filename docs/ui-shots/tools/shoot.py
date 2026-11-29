@@ -21,9 +21,9 @@ VIEWS = {'desktop': {'width': 1440, 'height': 900}, 'mobile': {'width': 390, 'he
 }
 # 末行补齐分支必须真跑到: (场景, 视口) → 今日机会网格期望的 (列数, 末行张数)
 GRID_EXPECT = {('four', 'wide'): (3, 1), ('seven', 'wide'): (5, 2), ('full', 'wide'): (3, 2)}
-# 机会页容器 max-w-[1440px], 真实布局下今日机会网格最多 3 列; 5 列只能在页面加载前注入 CSS 把卡最小宽度收窄到 180px 来模拟,
-# 仅用于让 FillGrid 的 (5 列, 末行 2 张) 分支在真浏览器里跑一遍, 不代表线上会出现 5 列
-FORCE_CSS = {'seven': '[data-board-grid]{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))!important}'}
+# 机会页容器 max-w-[1440px], 真实布局下今日机会网格最多 3 列; 5 列只能在页面加载前注入 CSS 把卡最小宽度 (--card-min) 收窄到 180px 来模拟,
+# 仅用于让 FillGrid 的 (5 列, 末行 2 张) 分支在真浏览器里跑一遍, 不代表线上会出现 5 列 (Todo #20 起列数由 FillGrid 按 --card-min 自算)
+FORCE_CSS = {'seven': '[data-board-grid]{--card-min:180px!important}'}
 ONLY = set(filter(None, os.environ.get('ONLY', '').split(',')))  # 只跑这些场景 (调试用)
 SCOPE = '[data-regime-bar],[data-ledger],[data-board],[data-slot="board"]'
 
@@ -84,7 +84,7 @@ COUNT_JS = r"""() => {
   for (const r of q('[data-loop-rule]')) {
     const c = r.querySelector('[data-loop-count]'); eq(`闭环 ${r.getAttribute('data-loop-rule')}`, Number(c.getAttribute('data-loop-count')), r.querySelectorAll('[data-loop-card]').length)
   }
-  // 末行不偏到一侧: 末行左右空白相差 ≤ 2px (补齐或居中), 且任何卡不超过 2 个列宽 (宽屏不拉满整行)
+  // 末行不偏到一侧: 末行左右空白相差 ≤ 2px (居中对称); Todo #20 起任何卡不超过一列宽 (末行与上排同宽, 不拉满整行)
   for (const g of q('[data-grid-fill]')) {
     const kids = [...g.children]; if (!kids.length) continue
     const cs = getComputedStyle(g), gr = g.getBoundingClientRect()
@@ -94,9 +94,10 @@ COUNT_JS = r"""() => {
     const lg = Math.min(...row.map(r => r.left)) - L, rg = Rr - Math.max(...row.map(r => r.right))
     const name = g.getAttributeNames().filter(a => a.startsWith('data-') && a !== 'data-grid-fill')[0]
     if (Math.abs(lg - rg) > 2) bad.push(`末行偏一侧 ${name}: 左 ${Math.round(lg)} 右 ${Math.round(rg)}`)
-    const col = Math.min(...rects.map(r => r.width)), gap = parseFloat(cs.columnGap) || 0
-    const ncol = Number(g.getAttribute('data-grid-cols') || 0), maxSpan = ncol <= 3 ? ncol : 3  // ≤3 列补满; ≥4 列最多 2 列 + 奇数补 1
-    for (const r of rects) if (r.width > col * maxSpan + gap * (maxSpan - 1) + 2) bad.push(`卡跨超过 ${maxSpan} 列 ${name}: ${Math.round(r.width)}px`)
+    const gap = parseFloat(cs.columnGap) || 0, ncol = Number(g.getAttribute('data-grid-cols') || 0)
+    const col = ncol > 0 ? (Rr - L - gap * (ncol - 1)) / ncol : Rr - L
+    for (const r of rects) if (r.width > col + 2) bad.push(`卡宽超过一列 ${name}: ${Math.round(r.width)}px > ${Math.round(col)}px`)
+    if (ncol >= 2) for (const r of rects) if (r.width >= Rr - L - 2) bad.push(`单卡拉满整行 ${name}`)
   }
   for (const f of q('[data-loop-factor]')) {
     const c = f.querySelector('[data-loop-count]'); eq(`打分闭环 ${f.getAttribute('data-loop-factor')}`, Number(c.getAttribute('data-loop-count')), f.querySelectorAll('[data-loop-strategy]').length)

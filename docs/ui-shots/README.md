@@ -55,8 +55,8 @@
 | 10 卡片网格右缘留白 (1920 宽, 2 张卡) | [10-grid-before.png](compare/10-grid-before.png) 2 张卡占 3 列, 右侧空一列 | [10-grid-after.png](compare/10-grid-after.png) `auto-fit` 收掉空列 |
 | 10 多行末行 (1920 宽, 3 列 5 张) | — | [10-grid-wide-5cards-after.png](compare/10-grid-wide-5cards-after.png) 末行两张跨 2 + 1 列补满 |
 
-末行规则: 3 列及以下直接补满 (不设跨度上限); 4 列及以上每张最多跨 2 列, 剩余空列为奇数时第一张再加 1 列, 其余空列左右平分居中 ——
-末行永远补满或左右对称, 不会出现「右侧空一整列」。
+末行规则 (Todo #10 原版, 已被 Todo #20 取代, 见下「Todo #20」): 3 列及以下直接补满; 4 列及以上每张最多跨 2 列。
+现行: 末行 / 不足一行的卡与上排同宽、整体居中 (左右空白相等), 任何卡不超过一列宽、不拉满整行。
 | 11 95% 区间条区分度 | [11-12-ci-reason-before.png](compare/11-12-ci-reason-before.png) 固定 −0.15~+0.25 全幅, 虚线 0, 无端点数 | [11-12-ci-reason-after.png](compare/11-12-ci-reason-after.png) 刻度按数据收紧 (全表同一把), 0 基准实线贯穿, 跨 0 负段琥珀斜纹, 端点标数值, 最小宽 8px |
 | 12 淘汰理由警示度 | 同上 (原页面无理由列) | 同上: 换下 / 待定·不出卡 行浅琥珀底 + 加粗, 触发条件 (如「超额 −0.11R ≤ 0」「区间上限 −0.01R < 0」) 高亮 + 下划线 |
 
@@ -64,8 +64,36 @@
 
 [check.json](check.json) (17 张, 含宽屏、末行补齐分支与区间兼容场景): JS 报错 / 横向溢出 / 新组件文字截断 / 文字重叠 /
 对比度 (WCAG AA) / 计数断言 (账本总数与各档、今日机会、观察级、槽位 1 闭环今日卡数、槽位 3 闭环引用策略数 = 实际行/卡数;
-网格末行左右空白相差 ≤ 2px, 单卡跨度不超过规则上限 (≤3 列时为列数, ≥4 列时为 3), 末行补齐场景的实际 (列数, 末行张数) 等于期望; 同表 0 基准对齐) / 两页 regime 指纹一致 —— 全部 0。
+网格末行左右空白相差 ≤ 2px, 任何卡不超过一列宽且 ≥ 2 列时不拉满整行 (Todo #20), 末行补齐场景的实际 (列数, 末行张数) 等于期望; 同表 0 基准对齐) / 两页 regime 指纹一致 —— 全部 0。
 
 复跑: 前端起 Vite dev (`BACKEND_PORT` 指向不存在的端口即可), 然后
 `node docs/ui-shots/tools/dump-scenes.mjs <scenes.json>` (在 frontend 目录) →
 `PW_CHROMIUM=<chrome-headless-shell 路径> python3 docs/ui-shots/tools/shoot.py http://127.0.0.1:<端口> <scenes.json> <输出目录>`。
+
+## Todo #20 机会页: 策略账本行高 + 卡片高度 / 宽度 (桌面与手机同步)
+
+离线 mock 真渲染 (同上夹具 + 「最挤卡」场景: 每张卡加财报 + 模型反向 + T1 / 观察级), 暗色为主, 亮色各一张。
+几何由 [tools/probe20.py](tools/probe20.py) 用 `getBoundingClientRect` 量出, 原始数据 [compare/20-geometry.json](compare/20-geometry.json)。
+
+| 区块 | 修前 | 修后 |
+|---|---|---|
+| 1440 整页 (暗) | [20-1440-dark-before.png](compare/20-1440-dark-before.png) | [20-1440-dark-after.png](compare/20-1440-dark-after.png) |
+| 1440 机会卡区 (暗) | [20-board-1440-dark-before.png](compare/20-board-1440-dark-before.png) 末张 ORCL 拉满整行 | [20-board-1440-dark-after.png](compare/20-board-1440-dark-after.png) 同宽居中 · 亮色 [20-board-1440-light-after.png](compare/20-board-1440-light-after.png) |
+| 1440 账本区 (暗, 带区间) | [20-ledger-1440-dark-before.png](compare/20-ledger-1440-dark-before.png) | [20-ledger-1440-dark-after.png](compare/20-ledger-1440-dark-after.png) · 亮色 [20-ledger-1440-light-after.png](compare/20-ledger-1440-light-after.png) |
+| 1920 · 3 列 4 张 (末行 1 张) | [20-board-1920-four-dark-before.png](compare/20-board-1920-four-dark-before.png) 末张拉满整行 | [20-board-1920-four-dark-after.png](compare/20-board-1920-four-dark-after.png) 落在中间一列 |
+| 1920 · 只有 1 张 | [20-board-1920-one-dark-before.png](compare/20-board-1920-one-dark-before.png) 一张 1014px 宽矮条 | [20-board-1920-one-dark-after.png](compare/20-board-1920-one-dark-after.png) 一列宽居中 |
+| 390 机会卡 | [20-board-390-dark-before.png](compare/20-board-390-dark-before.png) | [20-board-390-dark-after.png](compare/20-board-390-dark-after.png) · 亮色 [20-board-390-light-after.png](compare/20-board-390-light-after.png) |
+| 390 账本 | [20-ledger-390-dark-before.png](compare/20-ledger-390-dark-before.png) 表宽 640px 横向滚动 | [20-ledger-390-dark-after.png](compare/20-ledger-390-dark-after.png) 两行式不横滚 · 亮色 [20-ledger-390-light-after.png](compare/20-ledger-390-light-after.png) |
+
+| 实测 (px) | 修前 | 修后 |
+|---|---|---|
+| 账本数据行 (桌面) | 34 | 26 |
+| 账本分组头 | 24 | 20 |
+| 账本表头 | 42.5 (标题 + 刻度两行) | 24.5 (单行; 刻度移到表底 20.5) |
+| 账本 390 横向可滚 (scrollWidth − clientWidth) | 284 | 0 (两行式, 每条 58) |
+| 机会卡高 (常规 / 最挤) | 213 / 213 | 183 / 209 |
+| 持仓卡高 | 186 (下限硬撑) | 159 (内容自然高, 下限 150) |
+| 同排高差 | 0 | 0 |
+| 1280 / 1440 / 1920 列数 × 卡宽 | 2 × 310 / 2 × 390 / 3 × 331 | 不变 |
+| 末行 / 不足一行的单卡宽 (1440 / 1920) | 790 / 1014 (拉满) | 390 / 331 (与上排同宽居中) |
+| 390 `documentElement.scrollWidth − clientWidth` | 0 | 0 |
