@@ -35,7 +35,7 @@ export function PriceRuler({ geo, lossText, gainText, lossCls, stopLabel, target
   const xc = fin(geo.cost) ? pos(geo.cost) : null
   const xp = fin(geo.price) ? pos(geo.price) : null
   return (
-    <div {...rest} data-ruler-off={off ?? undefined} className="my-1.5 select-none tabular-nums">
+    <div {...rest} data-ruler-off={off ?? undefined} className="my-1 select-none tabular-nums">
       <div className="flex items-baseline justify-between gap-2 text-[12px] font-semibold leading-4">
         <span data-ruler-loss className={`whitespace-nowrap ${lossCls}`}>{lossText}</span>
         <span data-ruler-gain className="whitespace-nowrap text-bull dark:text-red-400">{gainText}</span>

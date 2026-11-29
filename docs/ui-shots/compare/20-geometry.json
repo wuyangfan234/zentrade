@@ -1,0 +1,3693 @@
+{
+ "before": {
+  "before-full-1280-dark": {
+   "docOverflowX": 0,
+   "ledger": {
+    "rowH": [
+     34,
+     34.5,
+     34.5,
+     34.5,
+     34.5,
+     34,
+     34
+    ],
+    "groupH": [
+     24.5,
+     24,
+     24,
+     24,
+     24
+    ],
+    "headH": 42.5,
+    "footH": null,
+    "legendH": 32.5,
+    "blockH": 501.5,
+    "scrollX": 0,
+    "zeroSpread": 0,
+    "trunc": []
+   },
+   "grids": [
+    {
+     "name": "data-board-grid",
+     "cols": 2,
+     "contentW": 630,
+     "rows": [
+      {
+       "n": 2,
+       "h": [
+        213,
+        213
+       ],
+       "w": [
+        310,
+        310
+       ],
+       "left": 0,
+       "right": 0
+      },
+      {
+       "n": 2,
+       "h": [
+        213,
+        213
+       ],
+       "w": [
+        310,
+        310
+       ],
+       "left": 0,
+       "right": 0
+      },
+      {
+       "n": 1,
+       "h": [
+        213
+       ],
+       "w": [
+        630
+       ],
+       "left": 0,
+       "right": 0
+      }
+     ],
+     "bad": [
+      "state-wrap:NVDA",
+      "state-wrap:AMD",
+      "state-wrap:AVGO",
+      "state-wrap:MU",
+      "state-wrap:ORCL"
+     ]
+    },
+    {
+     "name": "data-observe-grid",
+     "cols": 2,
+     "contentW": 630,
+     "rows": [
+      {
+       "n": 2,
+       "h": [
+        269,
+        269
+       ],
+       "w": [
+        310,
+        310
+       ],
+       "left": 0,
+       "right": 0
+      }
+     ],
+     "bad": [
+      "foot-wrap:TSLA",
+      "state-wrap:TSLA",
+      "foot-wrap:META",
+      "state-wrap:META"
+     ]
+    },
+    {
+     "name": "data-hold-grid",
+     "cols": 1,
+     "contentW": 630,
+     "rows": [
+      {
+       "n": 1,
+       "h": [
+        186
+       ],
+       "w": [
+        630
+       ],
+       "left": 0,
+       "right": 0
+      }
+     ],
+     "bad": []
+    }
+   ],
+   "errs": []
+  },
+  "before-full-1440-dark": {
+   "docOverflowX": 0,
+   "ledger": {
+    "rowH": [
+     34,
+     34.5,
+     34.5,
+     34.5,
+     34.5,
+     34,
+     34
+    ],
+    "groupH": [
+     24.5,
+     24,
+     24,
+     24,
+     24
+    ],
+    "headH": 42.5,
+    "footH": null,
+    "legendH": 32.5,
+    "blockH": 501.5,
+    "scrollX": 0,
+    "zeroSpread": 0,
+    "trunc": []
+   },
+   "grids": [
+    {
+     "name": "data-board-grid",
+     "cols": 2,
+     "contentW": 790,
+     "rows": [
+      {
+       "n": 2,
+       "h": [
+        213,
+        213
+       ],
+       "w": [
+        390,
+        390
+       ],
+       "left": 0,
+       "right": 0
+      },
+      {
+       "n": 2,
+       "h": [
+        213,
+        213
+       ],
+       "w": [
+        390,
+        390
+       ],
+       "left": 0,
+       "right": 0
+      },
+      {
+       "n": 1,
+       "h": [
+        213
+       ],
+       "w": [
+        790
+       ],
+       "left": 0,
+       "right": 0
+      }
+     ],
+     "bad": [
+      "state-wrap:NVDA",
+      "state-wrap:AMD",
+      "state-wrap:AVGO",
+      "state-wrap:MU",
+      "state-wrap:ORCL"
+     ]
+    },
+    {
+     "name": "data-observe-grid",
+     "cols": 2,
+     "contentW": 790,
+     "rows": [
+      {
+       "n": 2,
+       "h": [
+        247,
+        247
+       ],
+       "w": [
+        390,
+        390
+       ],
+       "left": 0,
+       "right": 0
+      }
+     ],
+     "bad": [
+      "foot-wrap:TSLA",
+      "state-wrap:TSLA",
+      "foot-wrap:META",
+      "state-wrap:META"
+     ]
+    },
+    {
+     "name": "data-hold-grid",
+     "cols": 1,
+     "contentW": 790,
+     "rows": [
+      {
+       "n": 1,
+       "h": [
+        186
+       ],
+       "w": [
+        790
+       ],
+       "left": 0,
+       "right": 0
+      }
+     ],
+     "bad": []
+    }
+   ],
+   "errs": []
+  },
+  "before-full-1920-dark": {
+   "docOverflowX": 0,
+   "ledger": {
+    "rowH": [
+     34,
+     34.5,
+     34.5,
+     34.5,
+     34.5,
+     34,
+     34
+    ],
+    "groupH": [
+     24.5,
+     24,
+     24,
+     24,
+     24
+    ],
+    "headH": 42.5,
+    "footH": null,
+    "legendH": 32.5,
+    "blockH": 479.5,
+    "scrollX": 0,
+    "zeroSpread": 0,
+    "trunc": []
+   },
+   "grids": [
+    {
+     "name": "data-board-grid",
+     "cols": 3,
+     "contentW": 1014,
+     "rows": [
+      {
+       "n": 3,
+       "h": [
+        213,
+        213,
+        213
+       ],
+       "w": [
+        331.3,
+        331.3,
+        331.3
+       ],
+       "left": 0,
+       "right": 0
+      },
+      {
+       "n": 2,
+       "h": [
+        213,
+        213
+       ],
+       "w": [
+        672.7,
+        331.3
+       ],
+       "left": 0,
+       "right": 0
+      }
+     ],
+     "bad": [
+      "state-wrap:NVDA",
+      "state-wrap:AMD",
+      "state-wrap:AVGO",
+      "state-wrap:MU",
+      "state-wrap:ORCL"
+     ]
+    },
+    {
+     "name": "data-observe-grid",
+     "cols": 2,
+     "contentW": 1014,
+     "rows": [
+      {
+       "n": 2,
+       "h": [
+        219,
+        219
+       ],
+       "w": [
+        502,
+        502
+       ],
+       "left": 0,
+       "right": 0
+      }
+     ],
+     "bad": [
+      "foot-wrap:TSLA",
+      "state-wrap:TSLA",
+      "foot-wrap:META",
+      "state-wrap:META"
+     ]
+    },
+    {
+     "name": "data-hold-grid",
+     "cols": 1,
+     "contentW": 1014,
+     "rows": [
+      {
+       "n": 1,
+       "h": [
+        186
+       ],
+       "w": [
+        1014
+       ],
+       "left": 0,
+       "right": 0
+      }
+     ],
+     "bad": []
+    }
+   ],
+   "errs": []
+  },
+  "before-full-390-dark": {
+   "docOverflowX": 0,
+   "ledger": {
+    "rowH": [
+     34,
+     34.5,
+     34.5,
+     34.5,
+     34.5,
+     34,
+     34
+    ],
+    "groupH": [
+     24.5,
+     24,
+     24,
+     24,
+     24
+    ],
+    "headH": 42.5,
+    "footH": null,
+    "legendH": 53,
+    "blockH": 566,
+    "scrollX": 284,
+    "zeroSpread": 0,
+    "trunc": []
+   },
+   "grids": [
+    {
+     "name": "data-board-grid",
+     "cols": 1,
+     "contentW": 332,
+     "rows": [
+      {
+       "n": 1,
+       "h": [
+        213
+       ],
+       "w": [
+        332
+       ],
+       "left": 0,
+       "right": 0
+      },
+      {
+       "n": 1,
+       "h": [
+        213
+       ],
+       "w": [
+        332
+       ],
+       "left": 0,
+       "right": 0
+      },
+      {
+       "n": 1,
+       "h": [
+        213
+       ],
+       "w": [
+        332
+       ],
+       "left": 0,
+       "right": 0
+      },
+      {
+       "n": 1,
+       "h": [
+        213
+       ],
+       "w": [
+        332
+       ],
+       "left": 0,
+       "right": 0
+      },
+      {
+       "n": 1,
+       "h": [
+        213
+       ],
+       "w": [
+        332
+       ],
+       "left": 0,
+       "right": 0
+      }
+     ],
+     "bad": [
+      "state-wrap:NVDA",
+      "state-wrap:AMD",
+      "state-wrap:AVGO",
+      "state-wrap:MU",
+      "state-wrap:ORCL"
+     ]
+    },
+    {
+     "name": "data-observe-grid",
+     "cols": 1,
+     "contentW": 332,
+     "rows": [
+      {
+       "n": 1,
+       "h": [
+        247
+       ],
+       "w": [
+        332
+       ],
+       "left": 0,
+       "right": 0
+      },
+      {
+       "n": 1,
+       "h": [
+        247
+       ],
+       "w": [
+        332
+       ],
+       "left": 0,
+       "right": 0
+      }
+     ],
+     "bad": [
+      "foot-wrap:TSLA",
+      "state-wrap:TSLA",
+      "foot-wrap:META",
+      "state-wrap:META"
+     ]
+    },
+    {
+     "name": "data-hold-grid",
+     "cols": 1,
+     "contentW": 332,
+     "rows": [
+      {
+       "n": 1,
+       "h": [
+        186
+       ],
+       "w": [
+        332
+       ],
+       "left": 0,
+       "right": 0
+      }
+     ],
+     "bad": [
+      "foot-wrap:null"
+     ]
+    }
+   ],
+   "errs": []
+  },
+  "before-full-1440-light": {
+   "docOverflowX": 0,
+   "ledger": {
+    "rowH": [
+     34,
+     34.5,
+     34.5,
+     34.5,
+     34.5,
+     34,
+     34
+    ],
+    "groupH": [
+     24.5,
+     24,
+     24,
+     24,
+     24
+    ],
+    "headH": 42.5,
+    "footH": null,
+    "legendH": 32.5,
+    "blockH": 501.5,
+    "scrollX": 0,
+    "zeroSpread": 0,
+    "trunc": []
+   },
+   "grids": [
+    {
+     "name": "data-board-grid",
+     "cols": 2,
+     "contentW": 790,
+     "rows": [
+      {
+       "n": 2,
+       "h": [
+        213,
+        213
+       ],
+       "w": [
+        390,
+        390
+       ],
+       "left": 0,
+       "right": 0
+      },
+      {
+       "n": 2,
+       "h": [
+        213,
+        213
+       ],
+       "w": [
+        390,
+        390
+       ],
+       "left": 0,
+       "right": 0
+      },
+      {
+       "n": 1,
+       "h": [
+        213
+       ],
+       "w": [
+        790
+       ],
+       "left": 0,
+       "right": 0
+      }
+     ],
+     "bad": [
+      "state-wrap:NVDA",
+      "state-wrap:AMD",
+      "state-wrap:AVGO",
+      "state-wrap:MU",
+      "state-wrap:ORCL"
+     ]
+    },
+    {
+     "name": "data-observe-grid",
+     "cols": 2,
+     "contentW": 790,
+     "rows": [
+      {
+       "n": 2,
+       "h": [
+        247,
+        247
+       ],
+       "w": [
+        390,
+        390
+       ],
+       "left": 0,
+       "right": 0
+      }
+     ],
+     "bad": [
+      "foot-wrap:TSLA",
+      "state-wrap:TSLA",
+      "foot-wrap:META",
+      "state-wrap:META"
+     ]
+    },
+    {
+     "name": "data-hold-grid",
+     "cols": 1,
+     "contentW": 790,
+     "rows": [
+      {
+       "n": 1,
+       "h": [
+        186
+       ],
+       "w": [
+        790
+       ],
+       "left": 0,
+       "right": 0
+      }
+     ],
+     "bad": []
+    }
+   ],
+   "errs": []
+  },
+  "before-full-390-light": {
+   "docOverflowX": 0,
+   "ledger": {
+    "rowH": [
+     34,
+     34.5,
+     34.5,
+     34.5,
+     34.5,
+     34,
+     34
+    ],
+    "groupH": [
+     24.5,
+     24,
+     24,
+     24,
+     24
+    ],
+    "headH": 42.5,
+    "footH": null,
+    "legendH": 53,
+    "blockH": 566,
+    "scrollX": 284,
+    "zeroSpread": 0,
+    "trunc": []
+   },
+   "grids": [
+    {
+     "name": "data-board-grid",
+     "cols": 1,
+     "contentW": 332,
+     "rows": [
+      {
+       "n": 1,
+       "h": [
+        213
+       ],
+       "w": [
+        332
+       ],
+       "left": 0,
+       "right": 0
+      },
+      {
+       "n": 1,
+       "h": [
+        213
+       ],
+       "w": [
+        332
+       ],
+       "left": 0,
+       "right": 0
+      },
+      {
+       "n": 1,
+       "h": [
+        213
+       ],
+       "w": [
+        332
+       ],
+       "left": 0,
+       "right": 0
+      },
+      {
+       "n": 1,
+       "h": [
+        213
+       ],
+       "w": [
+        332
+       ],
+       "left": 0,
+       "right": 0
+      },
+      {
+       "n": 1,
+       "h": [
+        213
+       ],
+       "w": [
+        332
+       ],
+       "left": 0,
+       "right": 0
+      }
+     ],
+     "bad": [
+      "state-wrap:NVDA",
+      "state-wrap:AMD",
+      "state-wrap:AVGO",
+      "state-wrap:MU",
+      "state-wrap:ORCL"
+     ]
+    },
+    {
+     "name": "data-observe-grid",
+     "cols": 1,
+     "contentW": 332,
+     "rows": [
+      {
+       "n": 1,
+       "h": [
+        247
+       ],
+       "w": [
+        332
+       ],
+       "left": 0,
+       "right": 0
+      },
+      {
+       "n": 1,
+       "h": [
+        247
+       ],
+       "w": [
+        332
+       ],
+       "left": 0,
+       "right": 0
+      }
+     ],
+     "bad": [
+      "foot-wrap:TSLA",
+      "state-wrap:TSLA",
+      "foot-wrap:META",
+      "state-wrap:META"
+     ]
+    },
+    {
+     "name": "data-hold-grid",
+     "cols": 1,
+     "contentW": 332,
+     "rows": [
+      {
+       "n": 1,
+       "h": [
+        186
+       ],
+       "w": [
+        332
+       ],
+       "left": 0,
+       "right": 0
+      }
+     ],
+     "bad": [
+      "foot-wrap:null"
+     ]
+    }
+   ],
+   "errs": []
+  },
+  "before-crowd-1280-dark": {
+   "docOverflowX": 0,
+   "ledger": {
+    "rowH": [
+     34,
+     34.5,
+     34.5,
+     34.5,
+     34.5,
+     34,
+     34
+    ],
+    "groupH": [
+     24.5,
+     24,
+     24,
+     24,
+     24
+    ],
+    "headH": 42.5,
+    "footH": null,
+    "legendH": 32.5,
+    "blockH": 501.5,
+    "scrollX": 0,
+    "zeroSpread": 0,
+    "trunc": []
+   },
+   "grids": [
+    {
+     "name": "data-board-grid",
+     "cols": 2,
+     "contentW": 630,
+     "rows": [
+      {
+       "n": 2,
+       "h": [
+        213,
+        213
+       ],
+       "w": [
+        310,
+        310
+       ],
+       "left": 0,
+       "right": 0
+      },
+      {
+       "n": 2,
+       "h": [
+        213,
+        213
+       ],
+       "w": [
+        310,
+        310
+       ],
+       "left": 0,
+       "right": 0
+      },
+      {
+       "n": 1,
+       "h": [
+        213
+       ],
+       "w": [
+        630
+       ],
+       "left": 0,
+       "right": 0
+      }
+     ],
+     "bad": [
+      "state-wrap:NVDA",
+      "state-wrap:AMD",
+      "state-wrap:AVGO",
+      "state-wrap:MU",
+      "state-wrap:ORCL"
+     ]
+    },
+    {
+     "name": "data-observe-grid",
+     "cols": 2,
+     "contentW": 630,
+     "rows": [
+      {
+       "n": 2,
+       "h": [
+        269,
+        269
+       ],
+       "w": [
+        310,
+        310
+       ],
+       "left": 0,
+       "right": 0
+      }
+     ],
+     "bad": [
+      "foot-wrap:TSLA",
+      "state-wrap:TSLA",
+      "foot-wrap:META",
+      "state-wrap:META"
+     ]
+    },
+    {
+     "name": "data-hold-grid",
+     "cols": 1,
+     "contentW": 630,
+     "rows": [
+      {
+       "n": 1,
+       "h": [
+        186
+       ],
+       "w": [
+        630
+       ],
+       "left": 0,
+       "right": 0
+      }
+     ],
+     "bad": []
+    }
+   ],
+   "errs": []
+  },
+  "before-crowd-1440-dark": {
+   "docOverflowX": 0,
+   "ledger": {
+    "rowH": [
+     34,
+     34.5,
+     34.5,
+     34.5,
+     34.5,
+     34,
+     34
+    ],
+    "groupH": [
+     24.5,
+     24,
+     24,
+     24,
+     24
+    ],
+    "headH": 42.5,
+    "footH": null,
+    "legendH": 32.5,
+    "blockH": 501.5,
+    "scrollX": 0,
+    "zeroSpread": 0,
+    "trunc": []
+   },
+   "grids": [
+    {
+     "name": "data-board-grid",
+     "cols": 2,
+     "contentW": 790,
+     "rows": [
+      {
+       "n": 2,
+       "h": [
+        213,
+        213
+       ],
+       "w": [
+        390,
+        390
+       ],
+       "left": 0,
+       "right": 0
+      },
+      {
+       "n": 2,
+       "h": [
+        213,
+        213
+       ],
+       "w": [
+        390,
+        390
+       ],
+       "left": 0,
+       "right": 0
+      },
+      {
+       "n": 1,
+       "h": [
+        213
+       ],
+       "w": [
+        790
+       ],
+       "left": 0,
+       "right": 0
+      }
+     ],
+     "bad": [
+      "state-wrap:NVDA",
+      "state-wrap:AMD",
+      "state-wrap:AVGO",
+      "state-wrap:MU",
+      "state-wrap:ORCL"
+     ]
+    },
+    {
+     "name": "data-observe-grid",
+     "cols": 2,
+     "contentW": 790,
+     "rows": [
+      {
+       "n": 2,
+       "h": [
+        247,
+        247
+       ],
+       "w": [
+        390,
+        390
+       ],
+       "left": 0,
+       "right": 0
+      }
+     ],
+     "bad": [
+      "foot-wrap:TSLA",
+      "state-wrap:TSLA",
+      "foot-wrap:META",
+      "state-wrap:META"
+     ]
+    },
+    {
+     "name": "data-hold-grid",
+     "cols": 1,
+     "contentW": 790,
+     "rows": [
+      {
+       "n": 1,
+       "h": [
+        186
+       ],
+       "w": [
+        790
+       ],
+       "left": 0,
+       "right": 0
+      }
+     ],
+     "bad": []
+    }
+   ],
+   "errs": []
+  },
+  "before-crowd-1920-dark": {
+   "docOverflowX": 0,
+   "ledger": {
+    "rowH": [
+     34,
+     34.5,
+     34.5,
+     34.5,
+     34.5,
+     34,
+     34
+    ],
+    "groupH": [
+     24.5,
+     24,
+     24,
+     24,
+     24
+    ],
+    "headH": 42.5,
+    "footH": null,
+    "legendH": 32.5,
+    "blockH": 479.5,
+    "scrollX": 0,
+    "zeroSpread": 0,
+    "trunc": []
+   },
+   "grids": [
+    {
+     "name": "data-board-grid",
+     "cols": 3,
+     "contentW": 1014,
+     "rows": [
+      {
+       "n": 3,
+       "h": [
+        213,
+        213,
+        213
+       ],
+       "w": [
+        331.3,
+        331.3,
+        331.3
+       ],
+       "left": 0,
+       "right": 0
+      },
+      {
+       "n": 2,
+       "h": [
+        213,
+        213
+       ],
+       "w": [
+        672.7,
+        331.3
+       ],
+       "left": 0,
+       "right": 0
+      }
+     ],
+     "bad": [
+      "state-wrap:NVDA",
+      "state-wrap:AMD",
+      "state-wrap:AVGO",
+      "state-wrap:MU",
+      "state-wrap:ORCL"
+     ]
+    },
+    {
+     "name": "data-observe-grid",
+     "cols": 2,
+     "contentW": 1014,
+     "rows": [
+      {
+       "n": 2,
+       "h": [
+        219,
+        219
+       ],
+       "w": [
+        502,
+        502
+       ],
+       "left": 0,
+       "right": 0
+      }
+     ],
+     "bad": [
+      "foot-wrap:TSLA",
+      "state-wrap:TSLA",
+      "foot-wrap:META",
+      "state-wrap:META"
+     ]
+    },
+    {
+     "name": "data-hold-grid",
+     "cols": 1,
+     "contentW": 1014,
+     "rows": [
+      {
+       "n": 1,
+       "h": [
+        186
+       ],
+       "w": [
+        1014
+       ],
+       "left": 0,
+       "right": 0
+      }
+     ],
+     "bad": []
+    }
+   ],
+   "errs": []
+  },
+  "before-crowd-390-dark": {
+   "docOverflowX": 0,
+   "ledger": {
+    "rowH": [
+     34,
+     34.5,
+     34.5,
+     34.5,
+     34.5,
+     34,
+     34
+    ],
+    "groupH": [
+     24.5,
+     24,
+     24,
+     24,
+     24
+    ],
+    "headH": 42.5,
+    "footH": null,
+    "legendH": 53,
+    "blockH": 566,
+    "scrollX": 284,
+    "zeroSpread": 0,
+    "trunc": []
+   },
+   "grids": [
+    {
+     "name": "data-board-grid",
+     "cols": 1,
+     "contentW": 332,
+     "rows": [
+      {
+       "n": 1,
+       "h": [
+        213
+       ],
+       "w": [
+        332
+       ],
+       "left": 0,
+       "right": 0
+      },
+      {
+       "n": 1,
+       "h": [
+        213
+       ],
+       "w": [
+        332
+       ],
+       "left": 0,
+       "right": 0
+      },
+      {
+       "n": 1,
+       "h": [
+        213
+       ],
+       "w": [
+        332
+       ],
+       "left": 0,
+       "right": 0
+      },
+      {
+       "n": 1,
+       "h": [
+        213
+       ],
+       "w": [
+        332
+       ],
+       "left": 0,
+       "right": 0
+      },
+      {
+       "n": 1,
+       "h": [
+        213
+       ],
+       "w": [
+        332
+       ],
+       "left": 0,
+       "right": 0
+      }
+     ],
+     "bad": [
+      "state-wrap:NVDA",
+      "state-wrap:AMD",
+      "state-wrap:AVGO",
+      "state-wrap:MU",
+      "state-wrap:ORCL"
+     ]
+    },
+    {
+     "name": "data-observe-grid",
+     "cols": 1,
+     "contentW": 332,
+     "rows": [
+      {
+       "n": 1,
+       "h": [
+        247
+       ],
+       "w": [
+        332
+       ],
+       "left": 0,
+       "right": 0
+      },
+      {
+       "n": 1,
+       "h": [
+        247
+       ],
+       "w": [
+        332
+       ],
+       "left": 0,
+       "right": 0
+      }
+     ],
+     "bad": [
+      "foot-wrap:TSLA",
+      "state-wrap:TSLA",
+      "foot-wrap:META",
+      "state-wrap:META"
+     ]
+    },
+    {
+     "name": "data-hold-grid",
+     "cols": 1,
+     "contentW": 332,
+     "rows": [
+      {
+       "n": 1,
+       "h": [
+        186
+       ],
+       "w": [
+        332
+       ],
+       "left": 0,
+       "right": 0
+      }
+     ],
+     "bad": [
+      "foot-wrap:null"
+     ]
+    }
+   ],
+   "errs": []
+  },
+  "before-two-1440-dark": {
+   "docOverflowX": 0,
+   "ledger": {
+    "rowH": [
+     34,
+     34.5,
+     34.5,
+     34.5,
+     34.5,
+     34,
+     34
+    ],
+    "groupH": [
+     24.5,
+     24,
+     24,
+     24,
+     24
+    ],
+    "headH": 42.5,
+    "footH": null,
+    "legendH": 32.5,
+    "blockH": 501.5,
+    "scrollX": 0,
+    "zeroSpread": 0,
+    "trunc": []
+   },
+   "grids": [
+    {
+     "name": "data-board-grid",
+     "cols": 2,
+     "contentW": 790,
+     "rows": [
+      {
+       "n": 2,
+       "h": [
+        213,
+        213
+       ],
+       "w": [
+        390,
+        390
+       ],
+       "left": 0,
+       "right": 0
+      }
+     ],
+     "bad": [
+      "state-wrap:NVDA",
+      "state-wrap:AMD"
+     ]
+    },
+    {
+     "name": "data-hold-grid",
+     "cols": 1,
+     "contentW": 790,
+     "rows": [
+      {
+       "n": 1,
+       "h": [
+        186
+       ],
+       "w": [
+        790
+       ],
+       "left": 0,
+       "right": 0
+      }
+     ],
+     "bad": []
+    }
+   ],
+   "errs": []
+  },
+  "before-two-1920-dark": {
+   "docOverflowX": 0,
+   "ledger": {
+    "rowH": [
+     34,
+     34.5,
+     34.5,
+     34.5,
+     34.5,
+     34,
+     34
+    ],
+    "groupH": [
+     24.5,
+     24,
+     24,
+     24,
+     24
+    ],
+    "headH": 42.5,
+    "footH": null,
+    "legendH": 32.5,
+    "blockH": 479.5,
+    "scrollX": 0,
+    "zeroSpread": 0,
+    "trunc": []
+   },
+   "grids": [
+    {
+     "name": "data-board-grid",
+     "cols": 2,
+     "contentW": 1014,
+     "rows": [
+      {
+       "n": 2,
+       "h": [
+        213,
+        213
+       ],
+       "w": [
+        502,
+        502
+       ],
+       "left": 0,
+       "right": 0
+      }
+     ],
+     "bad": [
+      "state-wrap:NVDA",
+      "state-wrap:AMD"
+     ]
+    },
+    {
+     "name": "data-hold-grid",
+     "cols": 1,
+     "contentW": 1014,
+     "rows": [
+      {
+       "n": 1,
+       "h": [
+        186
+       ],
+       "w": [
+        1014
+       ],
+       "left": 0,
+       "right": 0
+      }
+     ],
+     "bad": []
+    }
+   ],
+   "errs": []
+  },
+  "before-sparse-1440-dark": {
+   "docOverflowX": 0,
+   "ledger": {
+    "rowH": [
+     34
+    ],
+    "groupH": [
+     24.5
+    ],
+    "headH": 42.5,
+    "footH": null,
+    "legendH": 32.5,
+    "blockH": 176.5,
+    "scrollX": 0,
+    "zeroSpread": 0,
+    "trunc": []
+   },
+   "grids": [
+    {
+     "name": "data-board-grid",
+     "cols": 1,
+     "contentW": 790,
+     "rows": [
+      {
+       "n": 1,
+       "h": [
+        213
+       ],
+       "w": [
+        790
+       ],
+       "left": 0,
+       "right": 0
+      }
+     ],
+     "bad": [
+      "state-wrap:AAPL"
+     ]
+    },
+    {
+     "name": "data-hold-grid",
+     "cols": 1,
+     "contentW": 790,
+     "rows": [
+      {
+       "n": 1,
+       "h": [
+        186
+       ],
+       "w": [
+        790
+       ],
+       "left": 0,
+       "right": 0
+      }
+     ],
+     "bad": []
+    }
+   ],
+   "errs": []
+  },
+  "before-sparse-1920-dark": {
+   "docOverflowX": 0,
+   "ledger": {
+    "rowH": [
+     34
+    ],
+    "groupH": [
+     24.5
+    ],
+    "headH": 42.5,
+    "footH": null,
+    "legendH": 32.5,
+    "blockH": 176.5,
+    "scrollX": 0,
+    "zeroSpread": 0,
+    "trunc": []
+   },
+   "grids": [
+    {
+     "name": "data-board-grid",
+     "cols": 1,
+     "contentW": 1014,
+     "rows": [
+      {
+       "n": 1,
+       "h": [
+        213
+       ],
+       "w": [
+        1014
+       ],
+       "left": 0,
+       "right": 0
+      }
+     ],
+     "bad": [
+      "state-wrap:AAPL"
+     ]
+    },
+    {
+     "name": "data-hold-grid",
+     "cols": 1,
+     "contentW": 1014,
+     "rows": [
+      {
+       "n": 1,
+       "h": [
+        186
+       ],
+       "w": [
+        1014
+       ],
+       "left": 0,
+       "right": 0
+      }
+     ],
+     "bad": []
+    }
+   ],
+   "errs": []
+  },
+  "before-four-1920-dark": {
+   "docOverflowX": 0,
+   "ledger": {
+    "rowH": [
+     34,
+     34.5,
+     34.5,
+     34.5,
+     34.5,
+     34,
+     34
+    ],
+    "groupH": [
+     24.5,
+     24,
+     24,
+     24,
+     24
+    ],
+    "headH": 42.5,
+    "footH": null,
+    "legendH": 32.5,
+    "blockH": 479.5,
+    "scrollX": 0,
+    "zeroSpread": 0,
+    "trunc": []
+   },
+   "grids": [
+    {
+     "name": "data-board-grid",
+     "cols": 3,
+     "contentW": 1014,
+     "rows": [
+      {
+       "n": 3,
+       "h": [
+        213,
+        213,
+        213
+       ],
+       "w": [
+        331.3,
+        331.3,
+        331.3
+       ],
+       "left": 0,
+       "right": 0
+      },
+      {
+       "n": 1,
+       "h": [
+        213
+       ],
+       "w": [
+        1014
+       ],
+       "left": 0,
+       "right": 0
+      }
+     ],
+     "bad": [
+      "state-wrap:NVDA",
+      "state-wrap:AVGO",
+      "state-wrap:MU",
+      "state-wrap:ORCL"
+     ]
+    },
+    {
+     "name": "data-hold-grid",
+     "cols": 1,
+     "contentW": 1014,
+     "rows": [
+      {
+       "n": 1,
+       "h": [
+        186
+       ],
+       "w": [
+        1014
+       ],
+       "left": 0,
+       "right": 0
+      }
+     ],
+     "bad": []
+    }
+   ],
+   "errs": []
+  },
+  "before-ci-1440-dark": {
+   "docOverflowX": 0,
+   "ledger": {
+    "rowH": [
+     34.5,
+     34.5,
+     34,
+     34,
+     34
+    ],
+    "groupH": [
+     24.5,
+     24,
+     24,
+     24
+    ],
+    "headH": 42.5,
+    "footH": null,
+    "legendH": 32.5,
+    "blockH": 386.5,
+    "scrollX": 0,
+    "zeroSpread": 0,
+    "trunc": []
+   },
+   "grids": [
+    {
+     "name": "data-hold-grid",
+     "cols": 1,
+     "contentW": 790,
+     "rows": [
+      {
+       "n": 1,
+       "h": [
+        186
+       ],
+       "w": [
+        790
+       ],
+       "left": 0,
+       "right": 0
+      }
+     ],
+     "bad": []
+    }
+   ],
+   "errs": []
+  },
+  "before-ci-390-dark": {
+   "docOverflowX": 0,
+   "ledger": {
+    "rowH": [
+     34.5,
+     34.5,
+     34,
+     34,
+     34
+    ],
+    "groupH": [
+     24.5,
+     24,
+     24,
+     24
+    ],
+    "headH": 42.5,
+    "footH": null,
+    "legendH": 53,
+    "blockH": 473,
+    "scrollX": 284,
+    "zeroSpread": 0,
+    "trunc": []
+   },
+   "grids": [
+    {
+     "name": "data-hold-grid",
+     "cols": 1,
+     "contentW": 332,
+     "rows": [
+      {
+       "n": 1,
+       "h": [
+        186
+       ],
+       "w": [
+        332
+       ],
+       "left": 0,
+       "right": 0
+      }
+     ],
+     "bad": [
+      "foot-wrap:null"
+     ]
+    }
+   ],
+   "errs": []
+  },
+  "before-ci-1440-light": {
+   "docOverflowX": 0,
+   "ledger": {
+    "rowH": [
+     34.5,
+     34.5,
+     34,
+     34,
+     34
+    ],
+    "groupH": [
+     24.5,
+     24,
+     24,
+     24
+    ],
+    "headH": 42.5,
+    "footH": null,
+    "legendH": 32.5,
+    "blockH": 386.5,
+    "scrollX": 0,
+    "zeroSpread": 0,
+    "trunc": []
+   },
+   "grids": [
+    {
+     "name": "data-hold-grid",
+     "cols": 1,
+     "contentW": 790,
+     "rows": [
+      {
+       "n": 1,
+       "h": [
+        186
+       ],
+       "w": [
+        790
+       ],
+       "left": 0,
+       "right": 0
+      }
+     ],
+     "bad": []
+    }
+   ],
+   "errs": []
+  },
+  "before-ci-390-light": {
+   "docOverflowX": 0,
+   "ledger": {
+    "rowH": [
+     34.5,
+     34.5,
+     34,
+     34,
+     34
+    ],
+    "groupH": [
+     24.5,
+     24,
+     24,
+     24
+    ],
+    "headH": 42.5,
+    "footH": null,
+    "legendH": 53,
+    "blockH": 473,
+    "scrollX": 284,
+    "zeroSpread": 0,
+    "trunc": []
+   },
+   "grids": [
+    {
+     "name": "data-hold-grid",
+     "cols": 1,
+     "contentW": 332,
+     "rows": [
+      {
+       "n": 1,
+       "h": [
+        186
+       ],
+       "w": [
+        332
+       ],
+       "left": 0,
+       "right": 0
+      }
+     ],
+     "bad": [
+      "foot-wrap:null"
+     ]
+    }
+   ],
+   "errs": []
+  }
+ },
+ "after": {
+  "after-full-1280-dark": {
+   "docOverflowX": 0,
+   "ledger": {
+    "rowH": [
+     26,
+     26.5,
+     26.5,
+     26.5,
+     26.5,
+     26,
+     26.5
+    ],
+    "groupH": [
+     20.5,
+     20,
+     20,
+     20,
+     20
+    ],
+    "headH": 24.5,
+    "footH": 20.5,
+    "legendH": 28,
+    "blockH": 424,
+    "scrollX": 0,
+    "zeroSpread": 0,
+    "trunc": []
+   },
+   "grids": [
+    {
+     "name": "data-board-grid",
+     "cols": 2,
+     "contentW": 630,
+     "rows": [
+      {
+       "n": 2,
+       "h": [
+        183,
+        183
+       ],
+       "w": [
+        310,
+        310
+       ],
+       "left": 0,
+       "right": 0
+      },
+      {
+       "n": 2,
+       "h": [
+        183,
+        183
+       ],
+       "w": [
+        310,
+        310
+       ],
+       "left": 0,
+       "right": 0
+      },
+      {
+       "n": 1,
+       "h": [
+        183
+       ],
+       "w": [
+        310
+       ],
+       "left": 160,
+       "right": 160
+      }
+     ],
+     "bad": []
+    },
+    {
+     "name": "data-observe-grid",
+     "cols": 2,
+     "contentW": 630,
+     "rows": [
+      {
+       "n": 2,
+       "h": [
+        241,
+        241
+       ],
+       "w": [
+        310,
+        310
+       ],
+       "left": 0,
+       "right": 0
+      }
+     ],
+     "bad": [
+      "state-wrap:META"
+     ]
+    },
+    {
+     "name": "data-hold-grid",
+     "cols": 2,
+     "contentW": 630,
+     "rows": [
+      {
+       "n": 1,
+       "h": [
+        159
+       ],
+       "w": [
+        310
+       ],
+       "left": 160,
+       "right": 160
+      }
+     ],
+     "bad": []
+    }
+   ],
+   "errs": []
+  },
+  "after-full-1440-dark": {
+   "docOverflowX": 0,
+   "ledger": {
+    "rowH": [
+     26,
+     26.5,
+     26.5,
+     26.5,
+     26.5,
+     26,
+     26.5
+    ],
+    "groupH": [
+     20.5,
+     20,
+     20,
+     20,
+     20
+    ],
+    "headH": 24.5,
+    "footH": 20.5,
+    "legendH": 28,
+    "blockH": 424,
+    "scrollX": 0,
+    "zeroSpread": 0,
+    "trunc": []
+   },
+   "grids": [
+    {
+     "name": "data-board-grid",
+     "cols": 2,
+     "contentW": 790,
+     "rows": [
+      {
+       "n": 2,
+       "h": [
+        183,
+        183
+       ],
+       "w": [
+        390,
+        390
+       ],
+       "left": 0,
+       "right": 0
+      },
+      {
+       "n": 2,
+       "h": [
+        183,
+        183
+       ],
+       "w": [
+        390,
+        390
+       ],
+       "left": 0,
+       "right": 0
+      },
+      {
+       "n": 1,
+       "h": [
+        183
+       ],
+       "w": [
+        390
+       ],
+       "left": 200,
+       "right": 200
+      }
+     ],
+     "bad": []
+    },
+    {
+     "name": "data-observe-grid",
+     "cols": 2,
+     "contentW": 790,
+     "rows": [
+      {
+       "n": 2,
+       "h": [
+        217,
+        217
+       ],
+       "w": [
+        390,
+        390
+       ],
+       "left": 0,
+       "right": 0
+      }
+     ],
+     "bad": [
+      "state-wrap:META"
+     ]
+    },
+    {
+     "name": "data-hold-grid",
+     "cols": 2,
+     "contentW": 790,
+     "rows": [
+      {
+       "n": 1,
+       "h": [
+        159
+       ],
+       "w": [
+        390
+       ],
+       "left": 200,
+       "right": 200
+      }
+     ],
+     "bad": []
+    }
+   ],
+   "errs": []
+  },
+  "after-full-1920-dark": {
+   "docOverflowX": 0,
+   "ledger": {
+    "rowH": [
+     26,
+     26.5,
+     26.5,
+     26.5,
+     26.5,
+     26,
+     26.5
+    ],
+    "groupH": [
+     20.5,
+     20,
+     20,
+     20,
+     20
+    ],
+    "headH": 24.5,
+    "footH": 20.5,
+    "legendH": 28,
+    "blockH": 402,
+    "scrollX": 0,
+    "zeroSpread": 0,
+    "trunc": []
+   },
+   "grids": [
+    {
+     "name": "data-board-grid",
+     "cols": 3,
+     "contentW": 1014,
+     "rows": [
+      {
+       "n": 3,
+       "h": [
+        183,
+        183,
+        183
+       ],
+       "w": [
+        331.3,
+        331.3,
+        331.3
+       ],
+       "left": 0,
+       "right": 0
+      },
+      {
+       "n": 2,
+       "h": [
+        183,
+        183
+       ],
+       "w": [
+        331.3,
+        331.3
+       ],
+       "left": 170.7,
+       "right": 170.7
+      }
+     ],
+     "bad": []
+    },
+    {
+     "name": "data-observe-grid",
+     "cols": 3,
+     "contentW": 1014,
+     "rows": [
+      {
+       "n": 2,
+       "h": [
+        217,
+        217
+       ],
+       "w": [
+        331.3,
+        331.3
+       ],
+       "left": 170.7,
+       "right": 170.7
+      }
+     ],
+     "bad": [
+      "state-wrap:META"
+     ]
+    },
+    {
+     "name": "data-hold-grid",
+     "cols": 3,
+     "contentW": 1014,
+     "rows": [
+      {
+       "n": 1,
+       "h": [
+        159
+       ],
+       "w": [
+        331.3
+       ],
+       "left": 341.3,
+       "right": 341.3
+      }
+     ],
+     "bad": []
+    }
+   ],
+   "errs": []
+  },
+  "after-full-390-dark": {
+   "docOverflowX": 0,
+   "ledger": {
+    "rowH": [
+     58,
+     59,
+     58,
+     59,
+     58,
+     58,
+     58
+    ],
+    "groupH": [
+     20,
+     20,
+     20,
+     20,
+     20
+    ],
+    "headH": 25,
+    "footH": 21,
+    "legendH": 48,
+    "blockH": 712,
+    "scrollX": 0,
+    "zeroSpread": 0,
+    "trunc": []
+   },
+   "grids": [
+    {
+     "name": "data-board-grid",
+     "cols": 1,
+     "contentW": 332,
+     "rows": [
+      {
+       "n": 1,
+       "h": [
+        183
+       ],
+       "w": [
+        332
+       ],
+       "left": 0,
+       "right": 0
+      },
+      {
+       "n": 1,
+       "h": [
+        183
+       ],
+       "w": [
+        332
+       ],
+       "left": 0,
+       "right": 0
+      },
+      {
+       "n": 1,
+       "h": [
+        183
+       ],
+       "w": [
+        332
+       ],
+       "left": 0,
+       "right": 0
+      },
+      {
+       "n": 1,
+       "h": [
+        183
+       ],
+       "w": [
+        332
+       ],
+       "left": 0,
+       "right": 0
+      },
+      {
+       "n": 1,
+       "h": [
+        183
+       ],
+       "w": [
+        332
+       ],
+       "left": 0,
+       "right": 0
+      }
+     ],
+     "bad": []
+    },
+    {
+     "name": "data-observe-grid",
+     "cols": 1,
+     "contentW": 332,
+     "rows": [
+      {
+       "n": 1,
+       "h": [
+        217
+       ],
+       "w": [
+        332
+       ],
+       "left": 0,
+       "right": 0
+      },
+      {
+       "n": 1,
+       "h": [
+        217
+       ],
+       "w": [
+        332
+       ],
+       "left": 0,
+       "right": 0
+      }
+     ],
+     "bad": [
+      "state-wrap:META"
+     ]
+    },
+    {
+     "name": "data-hold-grid",
+     "cols": 1,
+     "contentW": 332,
+     "rows": [
+      {
+       "n": 1,
+       "h": [
+        159
+       ],
+       "w": [
+        332
+       ],
+       "left": 0,
+       "right": 0
+      }
+     ],
+     "bad": []
+    }
+   ],
+   "errs": []
+  },
+  "after-full-1440-light": {
+   "docOverflowX": 0,
+   "ledger": {
+    "rowH": [
+     26,
+     26.5,
+     26.5,
+     26.5,
+     26.5,
+     26,
+     26.5
+    ],
+    "groupH": [
+     20.5,
+     20,
+     20,
+     20,
+     20
+    ],
+    "headH": 24.5,
+    "footH": 20.5,
+    "legendH": 28,
+    "blockH": 424,
+    "scrollX": 0,
+    "zeroSpread": 0,
+    "trunc": []
+   },
+   "grids": [
+    {
+     "name": "data-board-grid",
+     "cols": 2,
+     "contentW": 790,
+     "rows": [
+      {
+       "n": 2,
+       "h": [
+        183,
+        183
+       ],
+       "w": [
+        390,
+        390
+       ],
+       "left": 0,
+       "right": 0
+      },
+      {
+       "n": 2,
+       "h": [
+        183,
+        183
+       ],
+       "w": [
+        390,
+        390
+       ],
+       "left": 0,
+       "right": 0
+      },
+      {
+       "n": 1,
+       "h": [
+        183
+       ],
+       "w": [
+        390
+       ],
+       "left": 200,
+       "right": 200
+      }
+     ],
+     "bad": []
+    },
+    {
+     "name": "data-observe-grid",
+     "cols": 2,
+     "contentW": 790,
+     "rows": [
+      {
+       "n": 2,
+       "h": [
+        217,
+        217
+       ],
+       "w": [
+        390,
+        390
+       ],
+       "left": 0,
+       "right": 0
+      }
+     ],
+     "bad": [
+      "state-wrap:META"
+     ]
+    },
+    {
+     "name": "data-hold-grid",
+     "cols": 2,
+     "contentW": 790,
+     "rows": [
+      {
+       "n": 1,
+       "h": [
+        159
+       ],
+       "w": [
+        390
+       ],
+       "left": 200,
+       "right": 200
+      }
+     ],
+     "bad": []
+    }
+   ],
+   "errs": []
+  },
+  "after-full-390-light": {
+   "docOverflowX": 0,
+   "ledger": {
+    "rowH": [
+     58,
+     59,
+     58,
+     59,
+     58,
+     58,
+     58
+    ],
+    "groupH": [
+     20,
+     20,
+     20,
+     20,
+     20
+    ],
+    "headH": 25,
+    "footH": 21,
+    "legendH": 48,
+    "blockH": 712,
+    "scrollX": 0,
+    "zeroSpread": 0,
+    "trunc": []
+   },
+   "grids": [
+    {
+     "name": "data-board-grid",
+     "cols": 1,
+     "contentW": 332,
+     "rows": [
+      {
+       "n": 1,
+       "h": [
+        183
+       ],
+       "w": [
+        332
+       ],
+       "left": 0,
+       "right": 0
+      },
+      {
+       "n": 1,
+       "h": [
+        183
+       ],
+       "w": [
+        332
+       ],
+       "left": 0,
+       "right": 0
+      },
+      {
+       "n": 1,
+       "h": [
+        183
+       ],
+       "w": [
+        332
+       ],
+       "left": 0,
+       "right": 0
+      },
+      {
+       "n": 1,
+       "h": [
+        183
+       ],
+       "w": [
+        332
+       ],
+       "left": 0,
+       "right": 0
+      },
+      {
+       "n": 1,
+       "h": [
+        183
+       ],
+       "w": [
+        332
+       ],
+       "left": 0,
+       "right": 0
+      }
+     ],
+     "bad": []
+    },
+    {
+     "name": "data-observe-grid",
+     "cols": 1,
+     "contentW": 332,
+     "rows": [
+      {
+       "n": 1,
+       "h": [
+        217
+       ],
+       "w": [
+        332
+       ],
+       "left": 0,
+       "right": 0
+      },
+      {
+       "n": 1,
+       "h": [
+        217
+       ],
+       "w": [
+        332
+       ],
+       "left": 0,
+       "right": 0
+      }
+     ],
+     "bad": [
+      "state-wrap:META"
+     ]
+    },
+    {
+     "name": "data-hold-grid",
+     "cols": 1,
+     "contentW": 332,
+     "rows": [
+      {
+       "n": 1,
+       "h": [
+        159
+       ],
+       "w": [
+        332
+       ],
+       "left": 0,
+       "right": 0
+      }
+     ],
+     "bad": []
+    }
+   ],
+   "errs": []
+  },
+  "after-crowd-1280-dark": {
+   "docOverflowX": 0,
+   "ledger": {
+    "rowH": [
+     26,
+     26.5,
+     26.5,
+     26.5,
+     26.5,
+     26,
+     26.5
+    ],
+    "groupH": [
+     20.5,
+     20,
+     20,
+     20,
+     20
+    ],
+    "headH": 24.5,
+    "footH": 20.5,
+    "legendH": 28,
+    "blockH": 424,
+    "scrollX": 0,
+    "zeroSpread": 0,
+    "trunc": []
+   },
+   "grids": [
+    {
+     "name": "data-board-grid",
+     "cols": 2,
+     "contentW": 630,
+     "rows": [
+      {
+       "n": 2,
+       "h": [
+        209,
+        209
+       ],
+       "w": [
+        310,
+        310
+       ],
+       "left": 0,
+       "right": 0
+      },
+      {
+       "n": 2,
+       "h": [
+        209,
+        209
+       ],
+       "w": [
+        310,
+        310
+       ],
+       "left": 0,
+       "right": 0
+      },
+      {
+       "n": 1,
+       "h": [
+        209
+       ],
+       "w": [
+        310
+       ],
+       "left": 160,
+       "right": 160
+      }
+     ],
+     "bad": [
+      "state-wrap:NVDA",
+      "state-wrap:AMD",
+      "state-wrap:AVGO",
+      "state-wrap:MU",
+      "state-wrap:ORCL"
+     ]
+    },
+    {
+     "name": "data-observe-grid",
+     "cols": 2,
+     "contentW": 630,
+     "rows": [
+      {
+       "n": 2,
+       "h": [
+        245,
+        245
+       ],
+       "w": [
+        310,
+        310
+       ],
+       "left": 0,
+       "right": 0
+      }
+     ],
+     "bad": [
+      "state-wrap:TSLA",
+      "state-wrap:META"
+     ]
+    },
+    {
+     "name": "data-hold-grid",
+     "cols": 2,
+     "contentW": 630,
+     "rows": [
+      {
+       "n": 1,
+       "h": [
+        159
+       ],
+       "w": [
+        310
+       ],
+       "left": 160,
+       "right": 160
+      }
+     ],
+     "bad": []
+    }
+   ],
+   "errs": []
+  },
+  "after-crowd-1440-dark": {
+   "docOverflowX": 0,
+   "ledger": {
+    "rowH": [
+     26,
+     26.5,
+     26.5,
+     26.5,
+     26.5,
+     26,
+     26.5
+    ],
+    "groupH": [
+     20.5,
+     20,
+     20,
+     20,
+     20
+    ],
+    "headH": 24.5,
+    "footH": 20.5,
+    "legendH": 28,
+    "blockH": 424,
+    "scrollX": 0,
+    "zeroSpread": 0,
+    "trunc": []
+   },
+   "grids": [
+    {
+     "name": "data-board-grid",
+     "cols": 2,
+     "contentW": 790,
+     "rows": [
+      {
+       "n": 2,
+       "h": [
+        183,
+        183
+       ],
+       "w": [
+        390,
+        390
+       ],
+       "left": 0,
+       "right": 0
+      },
+      {
+       "n": 2,
+       "h": [
+        183,
+        183
+       ],
+       "w": [
+        390,
+        390
+       ],
+       "left": 0,
+       "right": 0
+      },
+      {
+       "n": 1,
+       "h": [
+        183
+       ],
+       "w": [
+        390
+       ],
+       "left": 200,
+       "right": 200
+      }
+     ],
+     "bad": []
+    },
+    {
+     "name": "data-observe-grid",
+     "cols": 2,
+     "contentW": 790,
+     "rows": [
+      {
+       "n": 2,
+       "h": [
+        217,
+        217
+       ],
+       "w": [
+        390,
+        390
+       ],
+       "left": 0,
+       "right": 0
+      }
+     ],
+     "bad": [
+      "state-wrap:TSLA",
+      "state-wrap:META"
+     ]
+    },
+    {
+     "name": "data-hold-grid",
+     "cols": 2,
+     "contentW": 790,
+     "rows": [
+      {
+       "n": 1,
+       "h": [
+        159
+       ],
+       "w": [
+        390
+       ],
+       "left": 200,
+       "right": 200
+      }
+     ],
+     "bad": []
+    }
+   ],
+   "errs": []
+  },
+  "after-crowd-1920-dark": {
+   "docOverflowX": 0,
+   "ledger": {
+    "rowH": [
+     26,
+     26.5,
+     26.5,
+     26.5,
+     26.5,
+     26,
+     26.5
+    ],
+    "groupH": [
+     20.5,
+     20,
+     20,
+     20,
+     20
+    ],
+    "headH": 24.5,
+    "footH": 20.5,
+    "legendH": 28,
+    "blockH": 402,
+    "scrollX": 0,
+    "zeroSpread": 0,
+    "trunc": []
+   },
+   "grids": [
+    {
+     "name": "data-board-grid",
+     "cols": 3,
+     "contentW": 1014,
+     "rows": [
+      {
+       "n": 3,
+       "h": [
+        209,
+        209,
+        209
+       ],
+       "w": [
+        331.3,
+        331.3,
+        331.3
+       ],
+       "left": 0,
+       "right": 0
+      },
+      {
+       "n": 2,
+       "h": [
+        209,
+        209
+       ],
+       "w": [
+        331.3,
+        331.3
+       ],
+       "left": 170.7,
+       "right": 170.7
+      }
+     ],
+     "bad": [
+      "state-wrap:NVDA",
+      "state-wrap:AMD",
+      "state-wrap:AVGO",
+      "state-wrap:MU",
+      "state-wrap:ORCL"
+     ]
+    },
+    {
+     "name": "data-observe-grid",
+     "cols": 3,
+     "contentW": 1014,
+     "rows": [
+      {
+       "n": 2,
+       "h": [
+        245,
+        245
+       ],
+       "w": [
+        331.3,
+        331.3
+       ],
+       "left": 170.7,
+       "right": 170.7
+      }
+     ],
+     "bad": [
+      "state-wrap:TSLA",
+      "state-wrap:META"
+     ]
+    },
+    {
+     "name": "data-hold-grid",
+     "cols": 3,
+     "contentW": 1014,
+     "rows": [
+      {
+       "n": 1,
+       "h": [
+        159
+       ],
+       "w": [
+        331.3
+       ],
+       "left": 341.3,
+       "right": 341.3
+      }
+     ],
+     "bad": []
+    }
+   ],
+   "errs": []
+  },
+  "after-crowd-390-dark": {
+   "docOverflowX": 0,
+   "ledger": {
+    "rowH": [
+     58,
+     59,
+     58,
+     59,
+     58,
+     58,
+     58
+    ],
+    "groupH": [
+     20,
+     20,
+     20,
+     20,
+     20
+    ],
+    "headH": 25,
+    "footH": 21,
+    "legendH": 48,
+    "blockH": 712,
+    "scrollX": 0,
+    "zeroSpread": 0,
+    "trunc": []
+   },
+   "grids": [
+    {
+     "name": "data-board-grid",
+     "cols": 1,
+     "contentW": 332,
+     "rows": [
+      {
+       "n": 1,
+       "h": [
+        209
+       ],
+       "w": [
+        332
+       ],
+       "left": 0,
+       "right": 0
+      },
+      {
+       "n": 1,
+       "h": [
+        209
+       ],
+       "w": [
+        332
+       ],
+       "left": 0,
+       "right": 0
+      },
+      {
+       "n": 1,
+       "h": [
+        209
+       ],
+       "w": [
+        332
+       ],
+       "left": 0,
+       "right": 0
+      },
+      {
+       "n": 1,
+       "h": [
+        209
+       ],
+       "w": [
+        332
+       ],
+       "left": 0,
+       "right": 0
+      },
+      {
+       "n": 1,
+       "h": [
+        209
+       ],
+       "w": [
+        332
+       ],
+       "left": 0,
+       "right": 0
+      }
+     ],
+     "bad": [
+      "state-wrap:NVDA",
+      "state-wrap:AMD",
+      "state-wrap:AVGO",
+      "state-wrap:MU",
+      "state-wrap:ORCL"
+     ]
+    },
+    {
+     "name": "data-observe-grid",
+     "cols": 1,
+     "contentW": 332,
+     "rows": [
+      {
+       "n": 1,
+       "h": [
+        245
+       ],
+       "w": [
+        332
+       ],
+       "left": 0,
+       "right": 0
+      },
+      {
+       "n": 1,
+       "h": [
+        245
+       ],
+       "w": [
+        332
+       ],
+       "left": 0,
+       "right": 0
+      }
+     ],
+     "bad": [
+      "state-wrap:TSLA",
+      "state-wrap:META"
+     ]
+    },
+    {
+     "name": "data-hold-grid",
+     "cols": 1,
+     "contentW": 332,
+     "rows": [
+      {
+       "n": 1,
+       "h": [
+        159
+       ],
+       "w": [
+        332
+       ],
+       "left": 0,
+       "right": 0
+      }
+     ],
+     "bad": []
+    }
+   ],
+   "errs": []
+  },
+  "after-two-1440-dark": {
+   "docOverflowX": 0,
+   "ledger": {
+    "rowH": [
+     26,
+     26.5,
+     26.5,
+     26.5,
+     26.5,
+     26,
+     26.5
+    ],
+    "groupH": [
+     20.5,
+     20,
+     20,
+     20,
+     20
+    ],
+    "headH": 24.5,
+    "footH": 20.5,
+    "legendH": 28,
+    "blockH": 424,
+    "scrollX": 0,
+    "zeroSpread": 0,
+    "trunc": []
+   },
+   "grids": [
+    {
+     "name": "data-board-grid",
+     "cols": 2,
+     "contentW": 790,
+     "rows": [
+      {
+       "n": 2,
+       "h": [
+        183,
+        183
+       ],
+       "w": [
+        390,
+        390
+       ],
+       "left": 0,
+       "right": 0
+      }
+     ],
+     "bad": []
+    },
+    {
+     "name": "data-hold-grid",
+     "cols": 2,
+     "contentW": 790,
+     "rows": [
+      {
+       "n": 1,
+       "h": [
+        159
+       ],
+       "w": [
+        390
+       ],
+       "left": 200,
+       "right": 200
+      }
+     ],
+     "bad": []
+    }
+   ],
+   "errs": []
+  },
+  "after-two-1920-dark": {
+   "docOverflowX": 0,
+   "ledger": {
+    "rowH": [
+     26,
+     26.5,
+     26.5,
+     26.5,
+     26.5,
+     26,
+     26.5
+    ],
+    "groupH": [
+     20.5,
+     20,
+     20,
+     20,
+     20
+    ],
+    "headH": 24.5,
+    "footH": 20.5,
+    "legendH": 28,
+    "blockH": 402,
+    "scrollX": 0,
+    "zeroSpread": 0,
+    "trunc": []
+   },
+   "grids": [
+    {
+     "name": "data-board-grid",
+     "cols": 3,
+     "contentW": 1014,
+     "rows": [
+      {
+       "n": 2,
+       "h": [
+        183,
+        183
+       ],
+       "w": [
+        331.3,
+        331.3
+       ],
+       "left": 170.7,
+       "right": 170.7
+      }
+     ],
+     "bad": []
+    },
+    {
+     "name": "data-hold-grid",
+     "cols": 3,
+     "contentW": 1014,
+     "rows": [
+      {
+       "n": 1,
+       "h": [
+        159
+       ],
+       "w": [
+        331.3
+       ],
+       "left": 341.3,
+       "right": 341.3
+      }
+     ],
+     "bad": []
+    }
+   ],
+   "errs": []
+  },
+  "after-sparse-1440-dark": {
+   "docOverflowX": 0,
+   "ledger": {
+    "rowH": [
+     26.5
+    ],
+    "groupH": [
+     20.5
+    ],
+    "headH": 24.5,
+    "footH": 20.5,
+    "legendH": 28,
+    "blockH": 163,
+    "scrollX": 0,
+    "zeroSpread": 0,
+    "trunc": []
+   },
+   "grids": [
+    {
+     "name": "data-board-grid",
+     "cols": 2,
+     "contentW": 790,
+     "rows": [
+      {
+       "n": 1,
+       "h": [
+        183
+       ],
+       "w": [
+        390
+       ],
+       "left": 200,
+       "right": 200
+      }
+     ],
+     "bad": []
+    },
+    {
+     "name": "data-hold-grid",
+     "cols": 2,
+     "contentW": 790,
+     "rows": [
+      {
+       "n": 1,
+       "h": [
+        159
+       ],
+       "w": [
+        390
+       ],
+       "left": 200,
+       "right": 200
+      }
+     ],
+     "bad": []
+    }
+   ],
+   "errs": []
+  },
+  "after-sparse-1920-dark": {
+   "docOverflowX": 0,
+   "ledger": {
+    "rowH": [
+     26.5
+    ],
+    "groupH": [
+     20.5
+    ],
+    "headH": 24.5,
+    "footH": 20.5,
+    "legendH": 28,
+    "blockH": 163,
+    "scrollX": 0,
+    "zeroSpread": 0,
+    "trunc": []
+   },
+   "grids": [
+    {
+     "name": "data-board-grid",
+     "cols": 3,
+     "contentW": 1014,
+     "rows": [
+      {
+       "n": 1,
+       "h": [
+        183
+       ],
+       "w": [
+        331.3
+       ],
+       "left": 341.3,
+       "right": 341.3
+      }
+     ],
+     "bad": []
+    },
+    {
+     "name": "data-hold-grid",
+     "cols": 3,
+     "contentW": 1014,
+     "rows": [
+      {
+       "n": 1,
+       "h": [
+        159
+       ],
+       "w": [
+        331.3
+       ],
+       "left": 341.3,
+       "right": 341.3
+      }
+     ],
+     "bad": []
+    }
+   ],
+   "errs": []
+  },
+  "after-four-1920-dark": {
+   "docOverflowX": 0,
+   "ledger": {
+    "rowH": [
+     26,
+     26.5,
+     26.5,
+     26.5,
+     26.5,
+     26,
+     26.5
+    ],
+    "groupH": [
+     20.5,
+     20,
+     20,
+     20,
+     20
+    ],
+    "headH": 24.5,
+    "footH": 20.5,
+    "legendH": 28,
+    "blockH": 402,
+    "scrollX": 0,
+    "zeroSpread": 0,
+    "trunc": []
+   },
+   "grids": [
+    {
+     "name": "data-board-grid",
+     "cols": 3,
+     "contentW": 1014,
+     "rows": [
+      {
+       "n": 3,
+       "h": [
+        183,
+        183,
+        183
+       ],
+       "w": [
+        331.3,
+        331.3,
+        331.3
+       ],
+       "left": 0,
+       "right": 0
+      },
+      {
+       "n": 1,
+       "h": [
+        183
+       ],
+       "w": [
+        331.3
+       ],
+       "left": 341.3,
+       "right": 341.3
+      }
+     ],
+     "bad": []
+    },
+    {
+     "name": "data-hold-grid",
+     "cols": 3,
+     "contentW": 1014,
+     "rows": [
+      {
+       "n": 1,
+       "h": [
+        159
+       ],
+       "w": [
+        331.3
+       ],
+       "left": 341.3,
+       "right": 341.3
+      }
+     ],
+     "bad": []
+    }
+   ],
+   "errs": []
+  },
+  "after-ci-1440-dark": {
+   "docOverflowX": 0,
+   "ledger": {
+    "rowH": [
+     26.5,
+     26.5,
+     26,
+     26,
+     26.5
+    ],
+    "groupH": [
+     20.5,
+     20,
+     20,
+     20
+    ],
+    "headH": 24.5,
+    "footH": 20.5,
+    "legendH": 28,
+    "blockH": 329,
+    "scrollX": 0,
+    "zeroSpread": 0,
+    "trunc": []
+   },
+   "grids": [
+    {
+     "name": "data-hold-grid",
+     "cols": 2,
+     "contentW": 790,
+     "rows": [
+      {
+       "n": 1,
+       "h": [
+        159
+       ],
+       "w": [
+        390
+       ],
+       "left": 200,
+       "right": 200
+      }
+     ],
+     "bad": []
+    }
+   ],
+   "errs": []
+  },
+  "after-ci-390-dark": {
+   "docOverflowX": 0,
+   "ledger": {
+    "rowH": [
+     59,
+     58,
+     58,
+     58,
+     58
+    ],
+    "groupH": [
+     20,
+     20,
+     20,
+     20
+    ],
+    "headH": 25,
+    "footH": 21,
+    "legendH": 48,
+    "blockH": 575,
+    "scrollX": 0,
+    "zeroSpread": 0,
+    "trunc": []
+   },
+   "grids": [
+    {
+     "name": "data-hold-grid",
+     "cols": 1,
+     "contentW": 332,
+     "rows": [
+      {
+       "n": 1,
+       "h": [
+        159
+       ],
+       "w": [
+        332
+       ],
+       "left": 0,
+       "right": 0
+      }
+     ],
+     "bad": []
+    }
+   ],
+   "errs": []
+  },
+  "after-ci-1440-light": {
+   "docOverflowX": 0,
+   "ledger": {
+    "rowH": [
+     26.5,
+     26.5,
+     26,
+     26,
+     26.5
+    ],
+    "groupH": [
+     20.5,
+     20,
+     20,
+     20
+    ],
+    "headH": 24.5,
+    "footH": 20.5,
+    "legendH": 28,
+    "blockH": 329,
+    "scrollX": 0,
+    "zeroSpread": 0,
+    "trunc": []
+   },
+   "grids": [
+    {
+     "name": "data-hold-grid",
+     "cols": 2,
+     "contentW": 790,
+     "rows": [
+      {
+       "n": 1,
+       "h": [
+        159
+       ],
+       "w": [
+        390
+       ],
+       "left": 200,
+       "right": 200
+      }
+     ],
+     "bad": []
+    }
+   ],
+   "errs": []
+  },
+  "after-ci-390-light": {
+   "docOverflowX": 0,
+   "ledger": {
+    "rowH": [
+     59,
+     58,
+     58,
+     58,
+     58
+    ],
+    "groupH": [
+     20,
+     20,
+     20,
+     20
+    ],
+    "headH": 25,
+    "footH": 21,
+    "legendH": 48,
+    "blockH": 575,
+    "scrollX": 0,
+    "zeroSpread": 0,
+    "trunc": []
+   },
+   "grids": [
+    {
+     "name": "data-hold-grid",
+     "cols": 1,
+     "contentW": 332,
+     "rows": [
+      {
+       "n": 1,
+       "h": [
+        159
+       ],
+       "w": [
+        332
+       ],
+       "left": 0,
+       "right": 0
+      }
+     ],
+     "bad": []
+    }
+   ],
+   "errs": []
+  }
+ }
+}

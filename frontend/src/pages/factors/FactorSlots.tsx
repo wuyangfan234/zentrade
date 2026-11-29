@@ -458,7 +458,7 @@ function BoardLoop({ champs, tierOf, cards, catalog }: { champs: BoardRow[]; tie
               <span data-loop-count={hit.length} className="ml-auto font-semibold tabular-nums text-foreground">{`今日卡 ${hit.length}`}</span>
             </div>
             {hit.length > 0 && (
-              <FillGrid data-loop-cards={r.id} className={GRID.replace('px-3 pb-3', 'px-2.5 pb-2.5').replace('280px', '150px').replace('auto-rows-fr ', '')}>
+              <FillGrid data-loop-cards={r.id} className={GRID.replace('px-3 pb-3', 'px-2.5 pb-2.5').replace('[--card-min:280px]', '[--card-min:150px]').replace('auto-rows-fr ', '')}>
                 {hit.map(c => (
                   <div key={c.card_id ?? `${c.symbol}${c.side}`} data-loop-card={c.symbol}
                     className={`flex min-w-0 flex-wrap items-center gap-x-1.5 rounded-card border px-2 py-1.5 text-[12px] ${isObserve(c) ? 'border-dashed border-secondary/70' : 'border-border'}`}>

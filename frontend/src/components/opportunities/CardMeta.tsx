@@ -8,10 +8,12 @@ import { anchorText, fR, gateText, isObserve, isReference, REFERENCE_HINT, REFER
 
 export const OBSERVE_HINT = '观察级不进纸面下单簿'
 
-export function TimingTags({ c }: { c: SwingBoardCard }) {
+/** inline = 嵌进卡片状态行 (display: contents, 标签直接参与外层 flex 排布, 不单独占一行) */
+export function TimingTags({ c, inline = false }: { c: SwingBoardCard; inline?: boolean }) {
   const obs = isObserve(c)
+  const Box = inline ? 'span' : 'div'
   return (
-    <div data-card-timing={c.timing_tier ?? ''} className="mt-1 flex min-h-[22px] flex-wrap items-center gap-1.5">
+    <Box data-card-timing={c.timing_tier ?? ''} className={inline ? 'contents' : 'mt-1 flex min-h-[22px] flex-wrap items-center gap-1.5'}>
       {c.timing_tier === 'T1' ? <>
         <span data-timing="T1" className={badge('warn')} title={c.t1 ? `${c.t1.from ?? ''} → ${c.t1.to ?? ''} · 有效至 ${c.t1.valid_until ?? '—'}` : undefined}>⚡ 盘中切换</span>
         <span data-anchor="" className="whitespace-nowrap text-[12px] tabular-nums text-secondary">{anchorText(c.t1)}</span>
@@ -19,7 +21,7 @@ export function TimingTags({ c }: { c: SwingBoardCard }) {
       {isReference(c) ? <span data-reference-badge="" className={badge('limit')} title={REFERENCE_HINT}>{REFERENCE_LABEL}</span>
         : obs && <span data-observe-badge="" className={badge('limit')}>{c.timing_tier === 'T1' ? '观察级·不进纸面下单' : '观察级'}</span>}
       {c.headwind && <span data-headwind="" className={badge('warn')} title="盘中切换后这个方向上限为 0 · 未成交卡排到后面">逆风</span>}
-    </div>
+    </Box>
   )
 }
 
