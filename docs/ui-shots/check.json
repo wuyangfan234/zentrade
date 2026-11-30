@@ -138,6 +138,7 @@
   }
  },
  "fp_mismatch": [],
+ "selftest": [],
  "detail": {
   "opp-full-desktop": {
    "js_errors": [],
@@ -147,9 +148,28 @@
    "contrast": [],
    "count_bad": [],
    "cards": 7,
-   "ledger_rows": 7,
    "reason_rows": 0,
    "fp": "防守|2026-11-25T11:00:00-05:00|intraday",
+   "scan": [
+    {
+     "name": "data-board-grid",
+     "width": 814,
+     "cols": 7,
+     "rows": 5,
+     "heights": [
+      53
+     ]
+    },
+    {
+     "name": "data-observe-grid",
+     "width": 814,
+     "cols": 7,
+     "rows": 2,
+     "heights": [
+      53
+     ]
+    }
+   ],
    "mock_404": [
     "/api/settings/update-check"
    ]
@@ -162,9 +182,28 @@
    "contrast": [],
    "count_bad": [],
    "cards": 7,
-   "ledger_rows": 7,
    "reason_rows": 0,
    "fp": "防守|2026-11-25T11:00:00-05:00|intraday",
+   "scan": [
+    {
+     "name": "data-board-grid",
+     "width": 356,
+     "cols": 3,
+     "rows": 5,
+     "heights": [
+      121
+     ]
+    },
+    {
+     "name": "data-observe-grid",
+     "width": 356,
+     "cols": 3,
+     "rows": 2,
+     "heights": [
+      121
+     ]
+    }
+   ],
    "mock_404": [
     "/api/settings/update-check"
    ]
@@ -177,9 +216,28 @@
    "contrast": [],
    "count_bad": [],
    "cards": 7,
-   "ledger_rows": 7,
    "reason_rows": 0,
    "fp": "防守|2026-11-25T11:00:00-05:00|intraday",
+   "scan": [
+    {
+     "name": "data-board-grid",
+     "width": 1038,
+     "cols": 7,
+     "rows": 5,
+     "heights": [
+      53
+     ]
+    },
+    {
+     "name": "data-observe-grid",
+     "width": 1038,
+     "cols": 7,
+     "rows": 2,
+     "heights": [
+      53
+     ]
+    }
+   ],
    "mock_404": [
     "/api/settings/update-check"
    ]
@@ -192,9 +250,19 @@
    "contrast": [],
    "count_bad": [],
    "cards": 2,
-   "ledger_rows": 7,
    "reason_rows": 0,
    "fp": "防守|2026-11-25T11:00:00-05:00|intraday",
+   "scan": [
+    {
+     "name": "data-board-grid",
+     "width": 814,
+     "cols": 7,
+     "rows": 2,
+     "heights": [
+      53
+     ]
+    }
+   ],
    "mock_404": [
     "/api/settings/update-check"
    ]
@@ -207,9 +275,19 @@
    "contrast": [],
    "count_bad": [],
    "cards": 2,
-   "ledger_rows": 7,
    "reason_rows": 0,
    "fp": "防守|2026-11-25T11:00:00-05:00|intraday",
+   "scan": [
+    {
+     "name": "data-board-grid",
+     "width": 1038,
+     "cols": 7,
+     "rows": 2,
+     "heights": [
+      53
+     ]
+    }
+   ],
    "mock_404": [
     "/api/settings/update-check"
    ]
@@ -222,9 +300,19 @@
    "contrast": [],
    "count_bad": [],
    "cards": 4,
-   "ledger_rows": 7,
    "reason_rows": 0,
    "fp": "防守|2026-11-25T11:00:00-05:00|intraday",
+   "scan": [
+    {
+     "name": "data-board-grid",
+     "width": 1038,
+     "cols": 7,
+     "rows": 4,
+     "heights": [
+      53
+     ]
+    }
+   ],
    "mock_404": [
     "/api/settings/update-check"
    ]
@@ -237,9 +325,19 @@
    "contrast": [],
    "count_bad": [],
    "cards": 7,
-   "ledger_rows": 7,
    "reason_rows": 0,
    "fp": "防守|2026-11-25T11:00:00-05:00|intraday",
+   "scan": [
+    {
+     "name": "data-board-grid",
+     "width": 1038,
+     "cols": 7,
+     "rows": 7,
+     "heights": [
+      53
+     ]
+    }
+   ],
    "mock_404": [
     "/api/settings/update-check"
    ]
@@ -252,9 +350,19 @@
    "contrast": [],
    "count_bad": [],
    "cards": 1,
-   "ledger_rows": 1,
    "reason_rows": 0,
    "fp": "进攻|2026-11-24|snapshot",
+   "scan": [
+    {
+     "name": "data-board-grid",
+     "width": 814,
+     "cols": 7,
+     "rows": 1,
+     "heights": [
+      53
+     ]
+    }
+   ],
    "mock_404": [
     "/api/settings/update-check"
    ]
@@ -267,9 +375,9 @@
    "contrast": [],
    "count_bad": [],
    "cards": 0,
-   "ledger_rows": 1,
    "reason_rows": 0,
    "fp": "进攻|2026-11-24|snapshot",
+   "scan": [],
    "mock_404": [
     "/api/settings/update-check"
    ]
@@ -282,9 +390,19 @@
    "contrast": [],
    "count_bad": [],
    "cards": 2,
-   "ledger_rows": 0,
    "reason_rows": 0,
    "fp": "none",
+   "scan": [
+    {
+     "name": "data-observe-grid",
+     "width": 814,
+     "cols": 7,
+     "rows": 2,
+     "heights": [
+      53
+     ]
+    }
+   ],
    "mock_404": [
     "/api/settings/update-check"
    ]
@@ -297,9 +415,19 @@
    "contrast": [],
    "count_bad": [],
    "cards": 2,
-   "ledger_rows": 0,
    "reason_rows": 0,
    "fp": "none",
+   "scan": [
+    {
+     "name": "data-observe-grid",
+     "width": 356,
+     "cols": 3,
+     "rows": 2,
+     "heights": [
+      121
+     ]
+    }
+   ],
    "mock_404": [
     "/api/settings/update-check"
    ]
@@ -312,9 +440,9 @@
    "contrast": [],
    "count_bad": [],
    "cards": 0,
-   "ledger_rows": 5,
    "reason_rows": 0,
    "fp": "进攻|2026-11-24|snapshot",
+   "scan": [],
    "mock_404": [
     "/api/settings/update-check"
    ]
@@ -327,9 +455,9 @@
    "contrast": [],
    "count_bad": [],
    "cards": 0,
-   "ledger_rows": 0,
    "reason_rows": 7,
    "fp": "防守|2026-11-25T11:00:00-05:00|intraday",
+   "scan": [],
    "mock_404": [
     "/api/settings/update-check"
    ]
@@ -342,9 +470,9 @@
    "contrast": [],
    "count_bad": [],
    "cards": 0,
-   "ledger_rows": 0,
    "reason_rows": 7,
    "fp": "防守|2026-11-25T11:00:00-05:00|intraday",
+   "scan": [],
    "mock_404": [
     "/api/settings/update-check"
    ]
@@ -357,9 +485,9 @@
    "contrast": [],
    "count_bad": [],
    "cards": 0,
-   "ledger_rows": 0,
    "reason_rows": 1,
    "fp": "进攻|2026-11-24|snapshot",
+   "scan": [],
    "mock_404": [
     "/api/settings/update-check"
    ]
@@ -372,9 +500,9 @@
    "contrast": [],
    "count_bad": [],
    "cards": 0,
-   "ledger_rows": 0,
    "reason_rows": 7,
    "fp": "none",
+   "scan": [],
    "mock_404": [
     "/api/settings/update-check"
    ]
@@ -387,9 +515,9 @@
    "contrast": [],
    "count_bad": [],
    "cards": 0,
-   "ledger_rows": 0,
    "reason_rows": 7,
    "fp": "none",
+   "scan": [],
    "mock_404": [
     "/api/settings/update-check"
    ]

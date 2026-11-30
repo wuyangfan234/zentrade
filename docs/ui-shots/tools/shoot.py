@@ -19,11 +19,9 @@ OUT.mkdir(parents=True, exist_ok=True)
 D = json.loads(SCENES.read_text(encoding='utf-8'))
 VIEWS = {'desktop': {'width': 1440, 'height': 900}, 'mobile': {'width': 390, 'height': 844}, 'wide': {'width': 1920, 'height': 1080},
 }
-# 末行补齐分支必须真跑到: (场景, 视口) → 今日机会网格期望的 (列数, 末行张数)
-GRID_EXPECT = {('four', 'wide'): (3, 1), ('seven', 'wide'): (5, 2), ('full', 'wide'): (3, 2)}
-# 机会页容器 max-w-[1440px], 真实布局下今日机会网格最多 3 列; 5 列只能在页面加载前注入 CSS 把卡最小宽度 (--card-min) 收窄到 180px 来模拟,
-# 仅用于让 FillGrid 的 (5 列, 末行 2 张) 分支在真浏览器里跑一遍, 不代表线上会出现 5 列 (Todo #20 起列数由 FillGrid 按 --card-min 自算)
-FORCE_CSS = {'seven': '[data-board-grid]{--card-min:180px!important}'}
+# Todo #30: 机会页自 Todo #25 起是扫描行 (.opp-scan > .opp-row), 不再走 FillGrid; 原「末行 (列, 张数)」期望与 --card-min 强制 5 列已删,
+# 换成 COUNT_JS 里对扫描行的真实检查: 列表 = opp-scan 且无 data-grid-fill / data-grid-cols, 每行列轨数与行高按容器宽档位核对, 行内文字不溢出所在格。
+# FillGrid 现只在因子页 (FactorSlots); 整轮至少要量到一个因子页 [data-grid-fill]、且所有有卡的机会页场景都量到扫描行, 否则记 coverage 问题 (防检查空转)。
 ONLY = set(filter(None, os.environ.get('ONLY', '').split(',')))  # 只跑这些场景 (调试用)
 # Todo #29: 机会页不再渲染策略账本表, [data-ledger] 移出检查范围; COUNT_JS 反向断言机会页不得出现 [data-ledger]
 SCOPE = '[data-regime-bar],[data-board],[data-slot="board"]'
@@ -32,7 +30,28 @@ CHECK_JS = r"""(scopeSel) => {
   const de = document.documentElement
   const res = { overflowX: Math.max(0, de.scrollWidth - de.clientWidth), trunc: [], overlap: [], contrast: [] }
   const scopes = [...document.querySelectorAll(scopeSel)]
-  const vis = (el) => { const r = el.getBoundingClientRect(); const cs = getComputedStyle(el); return r.width > 0 && r.height > 0 && cs.visibility !== 'hidden' && cs.display !== 'none' }
+  // Todo #30: 只量「屏上真看得见」的文字。sr-only (absolute + 1×1 + overflow hidden / clip rect(0…)) 及其子孙 (含 display: contents 透出的)
+  // 只给读屏, 不算截断 / 重叠; 其余元素取「自身盒 ∩ 所有 overflow ≠ visible 的祖先」= 可见矩形, 宽或高 ≤ 1px 视为不可见。
+  // 真截断 (省略号 / 被格子裁) 与真重叠 (两段可见文字的可见矩形相交) 照报 —— 每次运行先用 SELFTEST_JS 注入探针验证这一点。
+  const ZERO_CLIP = /rect\(0(px)?,? 0(px)?,? 0(px)?,? 0(px)?\)/
+  const srOnly = (el, cs) => (cs.position === 'absolute' || cs.position === 'fixed') && (ZERO_CLIP.test(cs.clip) || /inset\(50%\)/.test(cs.clipPath)
+    || (el.clientWidth <= 1 && el.clientHeight <= 1 && cs.overflowX !== 'visible'))
+  const shown = (el) => {
+    const cs0 = getComputedStyle(el)
+    if (cs0.visibility === 'hidden' || cs0.display === 'none' || srOnly(el, cs0)) return null
+    const r = el.getBoundingClientRect(); let L = r.left, T = r.top, R = r.right, B = r.bottom
+    for (let e = el.parentElement; e && e !== document.body && e !== document.documentElement; e = e.parentElement) {
+      const cs = getComputedStyle(e)
+      if (cs.display === 'contents') continue
+      if (srOnly(e, cs)) return null
+      if (cs.overflowX !== 'visible' || cs.overflowY !== 'visible') {
+        const p = e.getBoundingClientRect()
+        if (cs.overflowX !== 'visible') { L = Math.max(L, p.left); R = Math.min(R, p.right) }
+        if (cs.overflowY !== 'visible') { T = Math.max(T, p.top); B = Math.min(B, p.bottom) }
+      }
+    }
+    return R - L > 1 && B - T > 1 ? { left: L, top: T, right: R, bottom: B } : null
+  }
   const ownText = (el) => [...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())
   const parse = (c) => { const m = c.match(/rgba?\(([^)]+)\)/); if (!m) return null; const p = m[1].split(/[ ,/]+/).filter(Boolean).map(Number); return [p[0], p[1], p[2], p.length > 3 ? p[3] : 1] }
   const lum = ([r, g, b]) => { const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4) }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b) }
@@ -44,7 +63,11 @@ CHECK_JS = r"""(scopeSel) => {
     return base
   }
   for (const sc of scopes) {
-    const leaves = [...sc.querySelectorAll('*')].filter(el => !(el instanceof SVGElement) && ownText(el) && vis(el))
+    const leaves = [], boxes = new Map()
+    for (const el of sc.querySelectorAll('*')) {
+      if (el instanceof SVGElement || !ownText(el)) continue
+      const b = shown(el); if (b) { leaves.push(el); boxes.set(el, b) }
+    }
     for (const el of leaves) {
       const cs = getComputedStyle(el)
       if ((cs.overflow === 'hidden' || cs.textOverflow === 'ellipsis' || cs.overflowX === 'hidden') && el.scrollWidth > el.clientWidth + 1)
@@ -56,7 +79,7 @@ CHECK_JS = r"""(scopeSel) => {
       const need = (size >= 24 || (bold && size >= 18.66)) ? 3 : 4.5
       if (ratio < need) res.contrast.push(`${el.textContent.trim().slice(0, 30)} ${ratio.toFixed(2)}<${need}`)
     }
-    const rects = leaves.map(el => ({ el, r: el.getBoundingClientRect() }))
+    const rects = leaves.map(el => ({ el, r: boxes.get(el) }))
     for (let i = 0; i < rects.length; i++) for (let j = i + 1; j < rects.length; j++) {
       const a = rects[i], b = rects[j]
       if (a.el.contains(b.el) || b.el.contains(a.el)) continue
@@ -103,11 +126,80 @@ COUNT_JS = r"""() => {
     const xs = [...t.querySelectorAll('[data-ci-zero]')].map(l => Math.round(l.getBoundingClientRect().left))
     if (xs.length > 1 && Math.max(...xs) - Math.min(...xs) > 1) bad.push(`0 基准未对齐: ${xs.join(',')}`)
   }
+  // Todo #30 扫描行结构 (替代旧 GRID_EXPECT): 列表是 opp-scan 而非 FillGrid; 每行列轨数 / 行高按 .opp-scan 内容宽的档位
+  //   (< 480: 3 列 4 行轨 = 121px; 480–760: 3 列 3 行轨 = 97px; ≥ 760: 7 列 2 行轨 = 53px, 均含 6+6 内边距与 1px 上边线);
+  //   每行占满列表宽; 行内可见文字的盒不越出所在格子 (含 .oc-rl 的两条 18px 行轨)。
+  const scan = []
+  for (const g of q('[data-board-grid], [data-observe-grid]')) {
+    const gname = g.hasAttribute('data-board-grid') ? 'data-board-grid' : 'data-observe-grid'
+    if (!g.classList.contains('opp-scan')) bad.push(`${gname} 不是扫描行列表 (缺 opp-scan)`)
+    if (g.hasAttribute('data-grid-fill') || g.hasAttribute('data-grid-cols')) bad.push(`${gname} 仍挂着 FillGrid 属性`)
+    const cw = g.clientWidth - parseFloat(getComputedStyle(g).paddingLeft) - parseFloat(getComputedStyle(g).paddingRight)
+    const [wantCols, wantRows, wantH] = cw >= 760 ? [7, 2, 53] : cw >= 480 ? [3, 3, 97] : [3, 4, 121]
+    const rows = [...g.querySelectorAll(':scope > [data-board-card]')]
+    const gr = g.getBoundingClientRect()
+    const hs = []
+    for (const r of rows) {
+      const cs = getComputedStyle(r), rr = r.getBoundingClientRect(), sym = r.getAttribute('data-board-card')
+      if (!r.classList.contains('opp-row') || cs.display !== 'grid') { bad.push(`${sym} 不是 .opp-row 网格行`); continue }
+      const cols = cs.gridTemplateColumns.trim().split(/\s+/).length, trs = cs.gridTemplateRows.trim().split(/\s+/).length
+      if (cols !== wantCols || trs !== wantRows) bad.push(`${sym} 列/行轨 ${cols}×${trs} ≠ 容器宽 ${Math.round(cw)} 档位 ${wantCols}×${wantRows}`)
+      if (Math.abs(rr.height - wantH) > 0.5) bad.push(`${sym} 行高 ${rr.height.toFixed(1)} ≠ ${wantH}`)
+      if (Math.abs(rr.width - gr.width) > 1.5) bad.push(`${sym} 行宽 ${Math.round(rr.width)} ≠ 列表宽 ${Math.round(gr.width)}`)
+      hs.push(Math.round(rr.height * 10) / 10)
+      for (const cell of r.querySelectorAll('.oc, .oc-rl > div')) {
+        const cb = cell.getBoundingClientRect(); if (cb.height < 1) continue
+        for (const t of cell.querySelectorAll('*')) {
+          const tcs = getComputedStyle(t)
+          if (!/^inline/.test(tcs.display) && tcs.display !== 'block' && tcs.display !== 'flex') continue
+          if (![...t.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())) continue
+          // sr-only 等脱离文档流的读屏文字 (自身或格内任一祖先 absolute / fixed) 不占格, 不量
+          let out = false
+          for (let e = t; e && e !== cell; e = e.parentElement) { const p = getComputedStyle(e).position; if (p === 'absolute' || p === 'fixed') { out = true; break } }
+          if (out) continue
+          const tb = t.getBoundingClientRect(); if (tb.height < 1) continue
+          if (tb.top < cb.top - 0.5 || tb.bottom > cb.bottom + 0.5)
+            bad.push(`${sym} 行盒越出格子: 「${t.textContent.trim().slice(0, 16)}」 ${tb.top.toFixed(1)}–${tb.bottom.toFixed(1)} 超出 ${cb.top.toFixed(1)}–${cb.bottom.toFixed(1)}`)
+        }
+      }
+    }
+    scan.push({ name: gname, width: Math.round(cw), cols: wantCols, rows: rows.length, heights: [...new Set(hs)] })
+  }
   const grids = q('[data-grid-fill]').map(g => ({ name: g.getAttributeNames().filter(a => a.startsWith('data-') && a !== 'data-grid-fill' && a !== 'data-grid-cols' && a !== 'data-in-zone')[0],
     cols: Number(g.getAttribute('data-grid-cols') || 0), n: g.children.length }))
-  return { grids, bad, fp: document.querySelector('[data-regime-bar]')?.getAttribute('data-regime-fp') ?? null,
+  return { grids, scan, bad, fp: document.querySelector('[data-regime-bar]')?.getAttribute('data-regime-fp') ?? null,
     cards: q('[data-board-card]').length, reasons: q('[data-reason-row]').length, observe: q('[data-observe] ').length }
 }"""
+
+# 判据自检 (Todo #30): 每次运行在第一个场景里注入探针 —— 真截断 1 处、真重叠 1 对、sr-only 长文字 (含 display: contents 子节点) 若干,
+# 要求 CHECK_JS 报出前两者且不报 sr-only; 任一不满足 → selftest 计入问题数 (判据被改瞎 / 放宽到永远通过时会失败)
+SELFTEST_JS = r"""() => {
+  const box = document.createElement('div')
+  box.setAttribute('data-shoot-probe', '')
+  box.style.cssText = 'position:fixed;left:0;top:0;width:320px;height:80px;background:#fff;color:#000;z-index:99999;font:12px/20px sans-serif'
+  box.innerHTML = '<span style="position:absolute;left:0;top:0;display:block;width:40px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis">PROBE-TRUNC 被截断的长文字</span>'
+    + '<span style="position:absolute;left:100px;top:0">PROBE-A 重叠</span><span style="position:absolute;left:110px;top:6px">PROBE-B 重叠</span>'
+    + '<span class="sr-only">PROBE-SR 读屏长文字 不该算截断</span>'
+    + '<span class="sr-only"><span class="contents"><span>PROBE-SR2 透出</span></span><span>PROBE-SR3 并排</span></span>'
+    + '<span style="position:absolute;left:200px;top:40px;width:60px;height:20px;overflow:hidden"><span style="position:relative;top:30px">PROBE-CLIP 被裁到格外</span></span>'
+  document.body.appendChild(box)
+}"""
+
+
+def selftest(page):
+    page.evaluate(SELFTEST_JS)
+    r = page.evaluate(CHECK_JS, '[data-shoot-probe]')
+    page.evaluate("document.querySelector('[data-shoot-probe]').remove()")
+    bad = []
+    if not any(t.startswith('PROBE-TRUNC') for t in r['trunc']):
+        bad.append(f'真截断没被抓到: trunc={r["trunc"]}')
+    if not any('PROBE-A' in o and 'PROBE-B' in o for o in r['overlap']):
+        bad.append(f'真重叠没被抓到: overlap={r["overlap"]}')
+    leak = [x for x in r['trunc'] + r['overlap'] if 'PROBE-SR' in x or 'PROBE-CLIP' in x]
+    if leak:
+        bad.append(f'不可见文字被误报: {leak}')
+    print('SELFTEST', 'ok' if not bad else bad, 'trunc', r['trunc'], 'overlap', r['overlap'])
+    return bad
 
 
 def payload(path, scene):
@@ -144,7 +236,8 @@ PERIPHERAL = {
 
 
 def run():
-    results, fps = {}, {}
+    results, fps, selftest_bad = {}, {}, None
+    seen = {'scan_rows': 0, 'fill_grids': 0}
     plan = [('opp', s) for s in ('full', 'two', 'four', 'seven', 'sparse', 'empty', 'anomaly', 'ci')] + [('factor', s) for s in ('full', 'sparse', 'anomaly')]
     with sync_playwright() as p:
         exe = os.environ.get('PW_CHROMIUM')  # 本机 playwright 包与已缓存浏览器版本不一致时显式指定
@@ -180,8 +273,6 @@ def run():
                     return handle
                 handle = make((kind, sc), misses)
                 page.route('**/api/**', handle)
-                if kind == 'opp' and sc in FORCE_CSS:
-                    page.add_init_script("document.addEventListener('DOMContentLoaded',()=>{const st=document.createElement('style');st.textContent=%s;document.head.appendChild(st)})" % json.dumps(FORCE_CSS[sc]))
                 page.goto(BASE + ('/' if kind == 'opp' else '/factors'), wait_until='domcontentloaded')
                 sel = '[data-board]' if kind == 'opp' else '[data-slot="board"]'
                 try:
@@ -208,30 +299,37 @@ def run():
                     page.locator('[data-slot="board"]').screenshot(path=str(OUT / f'{PREFIX}detail-ci-reason.png'))
                 if kind == 'opp' and sc in ('two', 'full', 'four', 'seven') and vname in ('desktop', 'wide'):
                     page.locator('[data-board]').screenshot(path=str(OUT / f'{PREFIX}detail-grid-{sc}-{vname}.png'))
+                if selftest_bad is None:
+                    selftest_bad = selftest(page)
                 chk = page.evaluate(CHECK_JS, SCOPE)
                 cnt = page.evaluate(COUNT_JS)
-                want = GRID_EXPECT.get((sc, vname)) if kind == 'opp' else None
-                if want:
-                    bg = [g for g in cnt['grids'] if g['name'] == 'data-board-grid']
-                    got = (bg[0]['cols'], bg[0]['n'] % bg[0]['cols'] if bg[0]['cols'] else -1) if bg else None
-                    print('GRID', sc, vname, 'want', want, 'got', got)
-                    if got != want:
-                        cnt['bad'].append(f'末行分支未跑到: 期望 (列, 末行) = {want} 实际 {got}')
+                print('SCAN' if kind == 'opp' else 'GRID', name, cnt['scan'] if kind == 'opp' else cnt['grids'])
+                if kind == 'opp' and cnt['cards'] and not cnt['scan']:
+                    cnt['bad'].append('机会页有卡但没有量到扫描行列表 (扫描行检查空转)')
+                if kind == 'opp':
+                    seen['scan_rows'] += sum(g['rows'] for g in cnt['scan'])
+                else:
+                    seen['fill_grids'] += len(cnt['grids'])
                 fps.setdefault(sc, {})[kind] = cnt['fp']
                 # 404 的接口只允许是本页用不到的外围接口 (由页面自己的「读取失败」兜住, 不算 JS 报错)
                 errs = [e for e in errs if 'Failed to load resource' not in e]
                 results[name] = {'js_errors': errs, 'overflowX': chk['overflowX'], 'trunc': chk['trunc'], 'overlap': chk['overlap'],
                                  'contrast': chk['contrast'], 'count_bad': cnt['bad'], 'cards': cnt['cards'],
-                                 'reason_rows': cnt['reasons'], 'fp': cnt['fp'], 'mock_404': sorted(set(misses))}
+                                 'reason_rows': cnt['reasons'], 'fp': cnt['fp'], 'scan': cnt['scan'], 'mock_404': sorted(set(misses))}
                 ctx.close()
         br.close()
     fp_bad = [f'{sc}: 机会页 {v.get("opp")} ≠ 因子页 {v.get("factor")}' for sc, v in fps.items() if 'opp' in v and 'factor' in v and v['opp'] != v['factor']]
     summary = {k: {m: (len(v[m]) if isinstance(v[m], list) else v[m]) for m in ('js_errors', 'overflowX', 'trunc', 'overlap', 'contrast', 'count_bad')} for k, v in results.items()}
-    total = sum(sum(x.values()) for x in summary.values()) + len(fp_bad)
-    (OUT / f'{PREFIX}check.json').write_text(json.dumps({'summary': summary, 'fp_mismatch': fp_bad, 'detail': results}, ensure_ascii=False, indent=1), encoding='utf-8')
+    selftest_bad = selftest_bad or []
+    if not ONLY:
+        selftest_bad += [f'覆盖不足: 整轮 {k} = 0 (对应检查空转)' for k, v in seen.items() if not v]
+    print('coverage', seen)
+    total = sum(sum(x.values()) for x in summary.values()) + len(fp_bad) + len(selftest_bad)
+    (OUT / f'{PREFIX}check.json').write_text(json.dumps({'summary': summary, 'fp_mismatch': fp_bad, 'selftest': selftest_bad, 'detail': results}, ensure_ascii=False, indent=1), encoding='utf-8')
     for k, v in summary.items():
         print(k, v, 'cards', results[k]['cards'], 'reasons', results[k]['reason_rows'], 'fp', results[k]['fp'])
     print('fp_mismatch', fp_bad)
+    print('selftest', selftest_bad or 'ok')
     print('TOTAL_ISSUES', total)
     return 0 if total == 0 else 1
 

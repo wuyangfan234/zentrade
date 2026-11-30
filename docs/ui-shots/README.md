@@ -44,7 +44,7 @@
   [机会页桌面](states/opp-anomaly-desktop.png) · [机会页手机](states/opp-anomaly-mobile.png) ·
   [因子页桌面](states/factor-anomaly-desktop.png) · [因子页手机](states/factor-anomaly-mobile.png)
 - 宽屏 1920 满卡: [states/opp-full-wide.png](states/opp-full-wide.png)
-- 末行补齐分支 (自检断言网格实际 (列数, 末行张数) 等于期望, 确认分支真跑到):
+- 末行补齐分支 (Todo #10 时的卡片网格截图, 存档; 机会页自 Todo #25 起改为扫描行, 对应断言已在 Todo #30 换成扫描行结构检查, 见「自检结果」):
   - 3 列 4 张 (末行剩 1, 1920 宽): [states/grid-3col-4cards.png](states/grid-3col-4cards.png) 末行一张跨满 3 列
   - 5 列 7 张 (末行剩 2): [states/grid-5col-7cards.png](states/grid-5col-7cards.png) 末行两张跨 3 + 2 列补满。
     机会页容器最大宽 1440px, 真实布局下今日机会网格最多 3 列; 这张是在页面加载前注入 CSS 把卡最小宽度收窄到 180px 模拟出的 5 列,
@@ -71,9 +71,23 @@
 
 ## 自检结果
 
-[check.json](check.json) (17 张, 含宽屏、末行补齐分支与区间兼容场景): JS 报错 / 横向溢出 / 新组件文字截断 / 文字重叠 /
-对比度 (WCAG AA) / 计数断言 (账本总数与各档、今日机会、观察级、槽位 1 闭环今日卡数、槽位 3 闭环引用策略数 = 实际行/卡数;
-网格末行左右空白相差 ≤ 2px, 任何卡不超过一列宽且 ≥ 2 列时不拉满整行 (Todo #20), 末行补齐场景的实际 (列数, 末行张数) 等于期望; 同表 0 基准对齐) / 两页 regime 指纹一致 —— 全部 0。
+[check.json](check.json) (17 张, 含宽屏与区间兼容场景; Todo #30 用现行代码真跑重新生成): JS 报错 / 横向溢出 / 新组件文字截断 / 文字重叠 /
+对比度 (WCAG AA) / 计数断言 (今日机会、观察级、槽位 1 闭环今日卡数、槽位 3 闭环引用策略数 = 实际行/卡数; 机会页不得出现 `[data-ledger]` (Todo #29);
+扫描行结构 (Todo #30, 见下); 因子页 FillGrid 末行左右空白相差 ≤ 2px、任何卡不超过一列宽且 ≥ 2 列时不拉满整行 (Todo #20); 同表 0 基准对齐) / 两页 regime 指纹一致 / 判据自检 —— 全部 0。
+
+**Todo #30 自检口径修正** (修前同一脚本在 main 8e972ea 上报 75 项: 截断 41 / 重叠 31 / 计数 3):
+
+- **截断与重叠只量屏上看得见的文字**: sr-only (absolute + 1×1 + overflow hidden 或 `clip: rect(0…)`) 及其全部子孙不计;
+  其余文字取「自身盒 ∩ 所有 overflow ≠ visible 的祖先」作可见矩形, 截断看是否被裁、重叠用可见矩形求交。修前 41 项截断全是 `进场 …` 读屏文字的 1×1 盒, 桌面 12 项重叠是 `+N` 读屏文字里 display: contents 子节点的几何盒。
+- **判据自检**: 每轮第一个场景注入探针 (真截断 1 处、真重叠 1 对、sr-only 长文字与 display: contents 子节点、被祖先裁到格外的文字), 必须报出前两者且不报后两者, 否则计入问题数。
+  另外实测: 把 `.oc-rl` 行高改回 20px → 手机报 14 项重叠 + 28 项「行盒越出格子」; 给目标价标签注入 30px 宽省略 → 每个机会页场景报 7 项截断。
+- **扫描行结构替代旧「末行 (列, 张数)」期望**: 机会页自 Todo #25 起是扫描行, 不再有 FillGrid, 原 `GRID_EXPECT` 与强制 5 列的 `--card-min` 注入已删。
+  现在逐行核对: 列表是 `opp-scan` 且不挂 `data-grid-fill` / `data-grid-cols`; 每行列轨 × 行轨与行高按 `.opp-scan` 内容宽档位 (< 480: 3×4 = 121px; 480–760: 3×3 = 97px; ≥ 760: 7×2 = 53px); 行宽 = 列表宽; 行内文字的行盒不越出所在格子。
+  整轮至少量到一个扫描行和一个因子页 `[data-grid-fill]`, 否则记「覆盖不足」(防检查空转)。
+- **真缺陷两处**: 手机价格尺格行轨 18px, 文字行盒 `leading-5` 20px, 每行向下溢出 2px (`止损 184.44 × 止损亏 −$116` 等 14 项)。现在 `.oc-rl` 的 line-height 跟着行轨走 (18px; ≥ 760 为 20px), 行高不变 (53 / 121px)。
+  `+N` 的读屏文字里, Chip 节点外面套的是 `display: contents` 包装, 子节点的几何盒会伸到 1×1 框外 (手机 `锚定 591.37 · 实时报价 11:02` 宽 165px)。实测 elementFromPoint 打不到它, 屏上本来就看不见。
+  现在包装层改成普通行内 span, 并给 `[data-fact-rest]` 加 `clip-path: inset(50%)`, 整棵子树都不绘制; 节点与 `data-*` 钩子保留, 读屏内容不变。
+  没有改成纯文本: 现有测试靠这些钩子做正反断言 (如参考级卡「不得有 `[data-observe-badge]`」), 去掉节点会让反向断言变成永远通过。
 
 复跑: 前端起 Vite dev (`BACKEND_PORT` 指向不存在的端口即可), 然后
 `node docs/ui-shots/tools/dump-scenes.mjs <scenes.json>` (在 frontend 目录) →

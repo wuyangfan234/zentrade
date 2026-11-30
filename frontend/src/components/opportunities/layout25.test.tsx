@@ -54,6 +54,14 @@ it('扫描行契约: 列表不是卡片网格 (无 auto-rows-fr / min-h 硬撑 /
   for (const b of [phone, mid, wide]) expect(b).not.toMatch(/max-content|auto\b/)
   const oc = block(css, '.opp-row .oc')
   for (const k of ['overflow: hidden', 'white-space: nowrap', 'height: 100%']) expect(oc).toContain(k)
+  // Todo #30: 价格尺格的行盒 = 行轨 (手机 18+18 = 36 预算, ≥ 760 20+20); 行盒比行轨高会每行向下溢出 (曾 leading-5 20px vs 18px 轨 → 2px 重叠)
+  const rl = block(css, '.opp-row .oc-rl')
+  expect(rl).toContain('grid-template-rows: 18px 18px')
+  expect(rl).toContain('line-height: 18px')
+  const rlWide = block(css.slice(css.indexOf('@container (min-width: 760px)')), '  .opp-row .oc-rl')
+  expect(rlWide).toContain('grid-template-rows: 20px 20px')
+  expect(rlWide).toContain('line-height: 20px')
+  expect(block(css, '[data-fact-rest]')).toContain('clip-path: inset(50%)')   // 读屏文字整棵子树不绘制 (Todo #30)
 })
 
 it('详略一致: 可选事实再多, 每行的格子结构都一样; 提示槽只露一条, 其余进 +N (DOM 里在, 悬停看全)', async () => {
