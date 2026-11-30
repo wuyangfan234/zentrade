@@ -25,7 +25,8 @@ GRID_EXPECT = {('four', 'wide'): (3, 1), ('seven', 'wide'): (5, 2), ('full', 'wi
 # 仅用于让 FillGrid 的 (5 列, 末行 2 张) 分支在真浏览器里跑一遍, 不代表线上会出现 5 列 (Todo #20 起列数由 FillGrid 按 --card-min 自算)
 FORCE_CSS = {'seven': '[data-board-grid]{--card-min:180px!important}'}
 ONLY = set(filter(None, os.environ.get('ONLY', '').split(',')))  # 只跑这些场景 (调试用)
-SCOPE = '[data-regime-bar],[data-ledger],[data-board],[data-slot="board"]'
+# Todo #29: 机会页不再渲染策略账本表, [data-ledger] 移出检查范围; COUNT_JS 反向断言机会页不得出现 [data-ledger]
+SCOPE = '[data-regime-bar],[data-board],[data-slot="board"]'
 
 CHECK_JS = r"""(scopeSel) => {
   const de = document.documentElement
@@ -70,13 +71,8 @@ COUNT_JS = r"""() => {
   const q = (s) => [...document.querySelectorAll(s)]
   const bad = []
   const eq = (name, a, b) => { if (a !== b) bad.push(`${name}: 页面 ${a} ≠ 实际 ${b}`) }
-  const lc = document.querySelector('[data-ledger-count]')
-  if (lc) eq('账本计数', Number(lc.textContent), q('[data-ledger-row]').length)
-  for (const g of q('[data-ledger-group]')) {
-    const t = g.getAttribute('data-ledger-group'), n = g.querySelectorAll('[data-ledger-row]').length
-    const chip = document.querySelector(`[data-ledger-tier-count="${t}"]`)
-    if (chip) eq(`账本 ${t}`, Number(chip.textContent.trim().split(' ').pop()), n)
-  }
+  // Todo #29 守门: 机会页只展示交易机会, 策略账本 (档位 / 理由 / 区间) 只在因子页「机会板 · 做多策略」槽位
+  if (document.querySelector('[data-opp-grid]') && document.querySelector('[data-ledger]')) bad.push('机会页出现策略账本表 [data-ledger] (Todo #29 已移除)')
   const oc = document.querySelector('[data-observe-count]')
   if (oc) eq('观察级计数', Number(oc.getAttribute('data-observe-count')), q('[data-observe-grid] [data-board-card]').length)
   const bs = document.querySelector('[data-board] h2 + span')
@@ -110,7 +106,7 @@ COUNT_JS = r"""() => {
   const grids = q('[data-grid-fill]').map(g => ({ name: g.getAttributeNames().filter(a => a.startsWith('data-') && a !== 'data-grid-fill' && a !== 'data-grid-cols' && a !== 'data-in-zone')[0],
     cols: Number(g.getAttribute('data-grid-cols') || 0), n: g.children.length }))
   return { grids, bad, fp: document.querySelector('[data-regime-bar]')?.getAttribute('data-regime-fp') ?? null,
-    cards: q('[data-board-card]').length, ledger: q('[data-ledger-row]').length, reasons: q('[data-reason-row]').length, observe: q('[data-observe] ').length }
+    cards: q('[data-board-card]').length, reasons: q('[data-reason-row]').length, observe: q('[data-observe] ').length }
 }"""
 
 
@@ -210,8 +206,6 @@ def run():
                 # 细节对照的局部截图
                 if kind == 'factor' and sc == 'full' and vname == 'desktop':
                     page.locator('[data-slot="board"]').screenshot(path=str(OUT / f'{PREFIX}detail-ci-reason.png'))
-                if kind == 'opp' and sc == 'ci' and vname == 'desktop':
-                    page.locator('[data-ledger]').screenshot(path=str(OUT / f'{PREFIX}detail-ledger-ci.png'))
                 if kind == 'opp' and sc in ('two', 'full', 'four', 'seven') and vname in ('desktop', 'wide'):
                     page.locator('[data-board]').screenshot(path=str(OUT / f'{PREFIX}detail-grid-{sc}-{vname}.png'))
                 chk = page.evaluate(CHECK_JS, SCOPE)
@@ -227,7 +221,7 @@ def run():
                 # 404 的接口只允许是本页用不到的外围接口 (由页面自己的「读取失败」兜住, 不算 JS 报错)
                 errs = [e for e in errs if 'Failed to load resource' not in e]
                 results[name] = {'js_errors': errs, 'overflowX': chk['overflowX'], 'trunc': chk['trunc'], 'overlap': chk['overlap'],
-                                 'contrast': chk['contrast'], 'count_bad': cnt['bad'], 'cards': cnt['cards'], 'ledger_rows': cnt['ledger'],
+                                 'contrast': chk['contrast'], 'count_bad': cnt['bad'], 'cards': cnt['cards'],
                                  'reason_rows': cnt['reasons'], 'fp': cnt['fp'], 'mock_404': sorted(set(misses))}
                 ctx.close()
         br.close()
@@ -236,7 +230,7 @@ def run():
     total = sum(sum(x.values()) for x in summary.values()) + len(fp_bad)
     (OUT / f'{PREFIX}check.json').write_text(json.dumps({'summary': summary, 'fp_mismatch': fp_bad, 'detail': results}, ensure_ascii=False, indent=1), encoding='utf-8')
     for k, v in summary.items():
-        print(k, v, 'cards', results[k]['cards'], 'ledger', results[k]['ledger_rows'], 'reasons', results[k]['reason_rows'], 'fp', results[k]['fp'])
+        print(k, v, 'cards', results[k]['cards'], 'reasons', results[k]['reason_rows'], 'fp', results[k]['fp'])
     print('fp_mismatch', fp_bad)
     print('TOTAL_ISSUES', total)
     return 0 if total == 0 else 1

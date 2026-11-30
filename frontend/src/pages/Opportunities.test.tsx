@@ -20,6 +20,7 @@ vi.mock('@/components/StockPreviewDialog', () => ({
   StockPreviewDialog: (p: { symbol: string; navList: { symbol: string }[] }) => <div data-preview={p.symbol} data-nav={p.navList.map((x) => x.symbol).join(',')} />,
 }))
 import { Opportunities } from './Opportunities'
+import { LEDGER, REGIME } from '@/components/opportunities/__fixtures__/p1'
 
 const card = (symbol: string, over: Partial<SwingBoardCard> = {}): SwingBoardCard => ({
   contract: 'swing-desk-tight-v1', symbol, side: 'long', score: 1, hit_count: 1, strategies: [{ id: 'macd_golden', name: 'MACD 金叉放量' }],
@@ -194,6 +195,20 @@ it('休市 / 盘后不取报价, 价格尺用页面价', async () => {
   await render()
   expect(mocks.oppQuotes).not.toHaveBeenCalled()
   expect(host.querySelector('[data-board-card="BABA"] [data-ruler-price]')).not.toBeNull()
+})
+
+it('机会页只展示交易机会 (Todo #29): 机会板带账本切片时也不渲染策略账本表; 今日机会 / 持仓主区照常', async () => {
+  const sw = page().swing!
+  mocks.oppPage.mockResolvedValue(page({ swing: { ...sw, meta: { ...(sw.meta ?? {}), regime: REGIME, ledger: LEDGER } } }))
+  await render()
+  expect(host.querySelector('[data-ledger]')).toBeNull()
+  expect(host.querySelector('[data-ledger-row]')).toBeNull()
+  expect(host.textContent).not.toContain('策略账本')
+  expect(host.querySelector('[data-opp-main] [data-board]')).not.toBeNull()
+  expect(text('[data-board]')).toContain('今日机会')
+  expect(host.querySelector('[data-opp-main] [data-holdings]')).not.toBeNull()
+  expect(text('[data-holdings]')).toContain('我的持仓')
+  expect(host.querySelector('[data-board-card="BABA"]')).not.toBeNull()
 })
 
 it('B 版面: 状态行 → 大盘方向 → 今日机会 → 持仓 → 账户 → 模型打分 → 盘中异动; 泳道 / 名额条 / 主题压力表 / 旧大盘条已退役', async () => {
