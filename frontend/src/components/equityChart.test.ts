@@ -1,6 +1,6 @@
 // 净值图几何纯函数。jsdom 无布局: 这里锁「产生几何的契约」, 实际像素以真浏览器渲染为准。
 import { describe, expect, it } from 'vitest'
-import { buildGeom, fmtTick, niceTicks, pickTimeLabels, placeTooltip, textW, windowDrawdown } from './equityChart'
+import { baseLabelY, buildGeom, fmtTick, niceTicks, pickTimeLabels, placeTooltip, textW, TIME_LABEL_DY, windowDrawdown } from './equityChart'
 
 describe('niceTicks', () => {
   it('取 1/2/2.5/5 × 10^k 的整刻度, 3–5 档, 全落在值域内', () => {
@@ -141,5 +141,33 @@ describe('buildGeom', () => {
     const g = buildGeom([{ date: '2026-10-06', nav: 95_000 }, { date: '2026-10-07', nav: 96_000 }], 100_000, 600, 240)
     expect(g.baseY).toBeGreaterThan(g.plot.t)
     for (const [, y] of g.xy) expect(y).toBeGreaterThan(g.baseY)
+  })
+})
+
+describe('baseLabelY', () => {
+  // 11px 字盒 = [y − 11, y + 3] (真浏览器量得); 时间轴文字 y = plot.b + TIME_LABEL_DY
+  const box = (y: number) => [y - 11, y + 3] as const
+  it('基线叫法文字与时间轴文字至少留 4px; 下方放不下时翻到基线上方', () => {
+    // 手机档 (H=180): 盈利且本金贴近底部 = 线上实测场景 (原 y = baseY + 13 时间距 0px)
+    const nav = [{ date: '2026-10-06', nav: 100_000 }, { date: '2026-11-27', nav: 108_000 }]
+    const g = buildGeom(nav, 100_000, 324, 180)
+    const y = baseLabelY(g.baseY, g.plot, true)
+    expect(box(g.baseY + 13)[1]).toBeGreaterThan(box(g.plot.b + TIME_LABEL_DY)[0] - 4)
+    expect(y).toBe(g.baseY - 5)
+    // 扫一遍基线高度: 无论偏好哪侧, 字盒都不贴时间轴、不出图、不压基线
+    for (let baseY = g.plot.t; baseY <= g.plot.b; baseY += 1) {
+      for (const prefer of [true, false]) {
+        const ly = baseLabelY(baseY, g.plot, prefer)
+        const [top, bottom] = box(ly)
+        expect(box(g.plot.b + TIME_LABEL_DY)[0] - bottom).toBeGreaterThanOrEqual(4)
+        expect(top).toBeGreaterThanOrEqual(0)
+        expect(bottom < baseY || top > baseY).toBe(true)
+      }
+    }
+  })
+  it('空间够时守原侧: 最新点在基线上方 → 文字放基线下方', () => {
+    const g = buildGeom([{ date: '2026-10-06', nav: 95_000 }, { date: '2026-10-07', nav: 110_000 }], 100_000, 1054, 240)
+    expect(baseLabelY(g.baseY, g.plot, true)).toBe(g.baseY + 13)
+    expect(baseLabelY(g.baseY, g.plot, false)).toBe(g.baseY - 5)
   })
 })

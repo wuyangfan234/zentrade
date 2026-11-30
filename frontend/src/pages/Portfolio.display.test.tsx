@@ -162,6 +162,11 @@ it('20 / 60 window toggle slices client-side; drawdown is computed inside the wi
   mocks.portfolioOverview.mockResolvedValue({ cash: 0, nav: nav[44].nav, open_risk: 0, positions: [], events: [], nav_daily: nav })
   await render()
   const range = () => container.querySelector('[data-equity-range]')?.textContent ?? ''
+  // 默认选中长窗口但只有 45 个点: 该档叫「全部」, 不再出现「60 日」选中却写 45 天
+  const long = container.querySelector('[data-window="60"]') as HTMLButtonElement
+  expect(long.getAttribute('aria-pressed')).toBe('true')
+  expect(long.textContent).toBe('全部')
+  expect(container.querySelector('[data-equity-window]')?.textContent).not.toContain('60 日')
   expect(range()).toContain('近 45 个交易日')
   expect(container.querySelectorAll('[data-equity-point]')).toHaveLength(45)
   const ddAll = container.querySelector('[data-equity-dd]')?.textContent ?? ''
@@ -169,6 +174,8 @@ it('20 / 60 window toggle slices client-side; drawdown is computed inside the wi
   const btn = container.querySelector('[data-window="20"]') as HTMLButtonElement
   await act(async () => { btn.click() })
   expect(range()).toContain('近 20 个交易日')
+  // 数据够 20 日的那一档照常叫「20 日」
+  expect(btn.textContent).toBe('20 日')
   expect(container.querySelectorAll('[data-equity-point]')).toHaveLength(20)
   expect(btn.getAttribute('aria-pressed')).toBe('true')
   const dd20 = container.querySelector('[data-equity-dd]')?.textContent ?? ''
