@@ -942,12 +942,13 @@ export function Portfolio() {
                 <span data-equity-range className="tabular-nums text-muted">
                   {`近 ${pts.length} 个交易日 · ${d(pts[0].date)} → ${d(pts[pts.length - 1].date)}`}
                 </span>
+                {/* 数据不足某档窗口时该档改叫「全部」(切片退回全量), 选中的胶囊与「近 N 个交易日」不互相打架 */}
                 {navDaily.length > NAV_WINDOWS[0] && (
                   <div data-equity-window className="flex overflow-hidden rounded-btn border border-border">
                     {NAV_WINDOWS.map((n) => (
                       <button key={n} type="button" data-window={n} aria-pressed={navWindow === n} onClick={() => setNavWindow(n)}
                         className={cn('h-6 px-2 tabular-nums', navWindow === n ? 'bg-elevated font-medium text-foreground' : 'text-secondary hover:text-foreground')}>
-                        {`${n} 日`}
+                        {n > navDaily.length ? '全部' : `${n} 日`}
                       </button>
                     ))}
                   </div>

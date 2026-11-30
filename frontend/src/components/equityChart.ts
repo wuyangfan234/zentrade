@@ -157,6 +157,26 @@ export function placeTooltip(
   return { x: best.x, y: best.y, covered: best.covered }
 }
 
+// 11px 文字在 SVG 里相对 y (基线) 的上下沿: 真浏览器量得字盒 = [y − 11, y + 3]
+const ASC_11 = 11
+const DESC_11 = 3
+// 时间轴文字的 y = plot.b + 16 (EquityCurve 与此处共用)
+export const TIME_LABEL_DY = 16
+
+/**
+ * 基线叫法文字 (「本金」/「窗口起点」) 的 y。默认放在最新点的另一侧;
+ * 放下方时字盒下沿与时间轴文字上沿至少留 gap, 留不出就翻到基线上方; 上方出图才退回下方。
+ * 不压缩图高、不藏时间轴。
+ */
+export function baseLabelY(baseY: number, plot: Plot, preferBelow: boolean, gap = 4): number {
+  const below = baseY + 13
+  const above = baseY - 5
+  const belowFits = below + DESC_11 + gap <= plot.b + TIME_LABEL_DY - ASC_11
+  const aboveFits = above - ASC_11 >= 0
+  if (preferBelow) return belowFits || !aboveFits ? below : above
+  return aboveFits || !belowFits ? above : below
+}
+
 export interface ChartGeom {
   W: number
   H: number

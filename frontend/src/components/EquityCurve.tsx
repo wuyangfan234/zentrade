@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { buildGeom, placeTooltip, windowDrawdown, type EquityPoint } from './equityChart'
+import { baseLabelY, buildGeom, placeTooltip, TIME_LABEL_DY, windowDrawdown, type EquityPoint } from './equityChart'
 
 export type { EquityPoint } from './equityChart'
 
@@ -107,8 +107,8 @@ export function EquityCurve({ points, base }: { points: EquityPoint[]; base: Equ
   const busyYs = [baseClamped, g.xy[shown][1]]
   const tickHidden = (y: number) => busyYs.some(b => Math.abs(b - y) < 14)
   const xLabelHidden = (x: number) => hv != null && Math.abs(g.xy[hv][0] - x) < 40
-  // 基线文字放在最新点的另一侧, 避免压住收尾一段曲线
-  const baseLabelBelow = points[last].nav >= base.value
+  // 基线文字放在最新点的另一侧, 避免压住收尾一段曲线; 下方贴住时间轴时翻到上方 (手机图矮时常见)
+  const baseWordY = baseLabelY(g.baseY, plot, points[last].nav >= base.value)
   const pickIndex = (clientX: number, el: SVGSVGElement) => {
     const r = el.getBoundingClientRect()
     if (!(r.width > 0)) return null
@@ -189,7 +189,7 @@ export function EquityCurve({ points, base }: { points: EquityPoint[]; base: Equ
               <text
                 data-equity-label
                 x={l.x}
-                y={plot.b + 16}
+                y={plot.b + TIME_LABEL_DY}
                 textAnchor="middle"
                 fontSize={11}
                 fill={AXIS_TEXT}
@@ -220,7 +220,7 @@ export function EquityCurve({ points, base }: { points: EquityPoint[]; base: Equ
           />
           <rect x={plot.r + 2} y={g.baseY - 9} width={g.axisW - 4} height={18} rx={3} fill="hsl(var(--elevated))" stroke={AXIS_TEXT} strokeOpacity={0.5} strokeDasharray="3 2" />
           <text data-equity-baseline-label fontSize={11} fill={AXIS_TEXT} className="tabular-nums">
-            <tspan x={plot.r - 10} y={g.baseY + (baseLabelBelow ? 13 : -5)} textAnchor="end">{`${baseWord} `}</tspan>
+            <tspan x={plot.r - 10} y={baseWordY} textAnchor="end">{`${baseWord} `}</tspan>
             <tspan x={plot.r + 8} y={g.baseY + 4} fill="hsl(var(--fg-primary))">{fmtUsd(base.value)}</tspan>
           </text>
 
