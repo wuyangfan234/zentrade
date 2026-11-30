@@ -1,13 +1,15 @@
-/** 机会页 B 方案 (2026-11-15): 今日机会卡 + 持仓卡, 每张配一把价格尺 (左亏右赚)。
+/** 机会页 B 方案 (2026-11-15): 今日机会 + 持仓, 每票配一把价格尺 (左亏右赚)。
+ * 2026-11-29 Todo #25: 卡片墙改成固定槽位的扫描行 (一票一行, 列对齐, 同组行高相同, 可选事实进「提示」槽 / 悬停, 归因是浮层)。
+ *   GRID / FillGrid 现在只有因子页闭环命中卡在用 (FactorSlots.tsx), 机会页不再用; 旧卡片常量 CARD / CARD_MIN_H / CARD_FOOT 已删。
  * 今日机会 = 机会板策略命中且后端裁决可进场的卡 (唯一进入模拟下单链的来源); 后端裁决不做的卡折成一行写原因。
  * 持仓 = 台账为准 (数量 / 成本 / 当前止损 / 第几天 / 退出动作); 现价跟报价推送刷新, 浮动盈亏按现价重算。
  * 模型打分只作「模型反向」提示, 不改方向、不合成分数。只展示: 交易环 / 准入 / 下单簿 / 台账不变。 */
 import { useEffect, useLayoutEffect, useRef, type HTMLAttributes, type ReactNode } from 'react'
 import type { LsRankPayload, OppCardCtx, OppQuote, OppRadarView, RadarBlip, SwingBoardCard, SwingBoardsPayload } from '@/lib/api'
 import { cardVerdict, dayTag, gapText, md, SIDE_ARROW, setupKind, usdS, zonePos } from '@/components/opportunities/terms'
-import { PriceRuler, RulerLegend } from '@/components/opportunities/PriceRuler'
+import { RulerBar, RulerLegend, rulerGeo, type RulerGeo } from '@/components/opportunities/PriceRuler'
 import { badge } from '@/components/ui/badge'
-import { AttrToggle, ObserveOrderButton, TimingTags } from '@/components/opportunities/CardMeta'
+import { AttrToggle, Chip, FactSlot, ObserveOrderButton, timingFacts, type Fact } from '@/components/opportunities/CardMeta'
 import { isObserve, isReference, REFERENCE_HINT, REFERENCE_LABEL } from '@/components/opportunities/p1'
 
 const fin = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v)
@@ -31,16 +33,6 @@ export function modelSides(d: LsRankPayload | null | undefined): ModelSide {
   return m
 }
 
-function Side({ side }: { side: string }) {
-  return <span data-side-label className="whitespace-nowrap text-[13px] font-semibold text-foreground">{SIDE_ARROW[side] ?? side}</span>
-}
-
-function Conflict({ model, sym, side }: { model: ModelSide; sym: string; side: string }) {
-  const m = model.get(sym)
-  if (!m || m === side) return null
-  return <span data-model-conflict className={badge('warn')} title={`模型打分 ${m === 'long' ? '看涨' : '看跌'} · 仅参考 · 不改策略方向`}>模型反向</span>
-}
-
 export function Section({ title, count, tags, meta, children, hero, ...rest }: { title: string; count?: number; tags?: ReactNode; meta?: ReactNode; children: ReactNode; hero?: boolean }
   & Record<`data-${string}`, string | undefined>) {
   return (
@@ -56,15 +48,10 @@ export function Section({ title, count, tags, meta, children, hero, ...rest }: {
   )
 }
 
-/** 同一网格的卡等高 (auto-rows-fr: 不只同一行, 换行后的各行也一样高); 卡内最后一行贴底, 多出的高度留在价格尺下方。
+/** 卡片网格 (现只给因子页闭环命中卡用; 因子页用 GRID.replace 去掉 auto-rows-fr、把 --card-min 改成 150px)。
  * 2026-11-26 用户指定细节: auto-fit (不是 auto-fill) —— 卡少于一行时空列收掉, 不会 2 张卡占 3 列右侧空一整列。
- * 2026-11-29 (Todo #20): 卡最小宽度走 CSS 变量 --card-min (同类网格改变量即可, 如因子页 150px); 卡高 = 内容自然高 + CARD_MIN_H 下限,
- *   不再用 186px 硬撑。FillGrid 有布局时按 --card-min 自算列数, 用「半列」轨道把末行 / 不足一行的卡按同宽居中 (见 lastRowLayout)。 */
+ * 2026-11-29 (Todo #20): 卡最小宽度走 CSS 变量 --card-min (同类网格改变量即可, 如因子页 150px)。FillGrid 有布局时按 --card-min 自算列数, 用「半列」轨道把末行 / 不足一行的卡按同宽居中 (见 lastRowLayout)。 */
 export const GRID = 'grid auto-rows-fr gap-2.5 px-3 pb-3 [--card-min:280px] [grid-template-columns:repeat(auto-fit,minmax(min(100%,var(--card-min)),1fr))]'
-/** 卡高下限 (px): 实测最矮的持仓卡 (无提醒标签) 自然高 = 下限, 机会卡自然高在其上, 同排由 auto-rows-fr 拉齐 */
-export const CARD_MIN_H = 150
-export const CARD = 'flex min-h-[150px] min-w-0 cursor-pointer flex-col rounded-card border px-3 pb-2 pt-2.5 hover:bg-elevated'
-export const CARD_FOOT = 'mt-auto flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px] tabular-nums text-secondary'
 /** 末行 / 不足一行的卡怎么摆 (2026-11-26 用户指定「补满或左右对称, 不留右侧空一整列」; 2026-11-29 Todo #20 改为「与上排同宽、居中」)。
  *  旧做法按剩余列平分加宽: 2 列剩 1 张 / 一行只有 1 张时一张卡拉满整行 (宽矮条), 3 列剩 1 张跨 2 列又压不到列线、卡内大片横向空白。
  *  现做法: 网格按「半列」划分 (cols 列 = 2·cols 条半列轨道, 一张卡跨 2 条 = 一列宽, 与上排同宽), 末行 rem 张卡整体居中:
@@ -132,6 +119,44 @@ export function priceStamp(at: string | null, srcs: string[], asof?: string | nu
 
 // ───────────────────────── 今日机会 ─────────────────────────
 
+/** Todo #25 扫描行: 列表容器 (container query 的容器) 与行。行高由 index.css 的 .opp-row 固定行轨道决定 (宽 2×20px / 窄 20+20+36px),
+ * 不随可选事实、归因展开、标签多少变化; 没有 auto-rows-fr 拉伸, 也没有 min-h 硬撑。 */
+export const SCAN = 'opp-scan'
+/** 每行都带上边线 (含第一行, 兼作与区头的分隔): 行高完全一致, 不出现首行少 1px */
+export const ROW = 'opp-row cursor-pointer border-t border-border/70 tabular-nums hover:bg-elevated'
+/** 形态: 白话类型都是 4 个字; 没映射时退回策略原名 (可能很长) → 在格内省略, 原名在悬停 */
+const KIND_CHIP = 'min-w-0 truncate rounded-[4px] bg-elevated px-1.5 text-[11px] leading-5 text-secondary'
+const open = (sym: string, onOpen: (s: string) => void) => ({
+  onClick: () => onOpen(sym),
+  onKeyDown: (e: { key: string; preventDefault: () => void }) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onOpen(sym) } },
+})
+
+/** 止损 · 价格条 · 目标 一格: 上行 止损价 | 条 | 目标价, 下行 止损盈亏 … 目标盈亏 (做空同样止损在左)。
+ * 条只和价格标签同行 —— 若与金额同列, 四位数金额 (止损亏 −$1,623) 会把条挤到 50px 左右 (实测 1440) */
+function RulerCell({ kind, geo, off, stopLabel, lossText, lossCls, targetLabel, gainText }: {
+  kind: 'board' | 'hold'; geo: RulerGeo; off: string | null; stopLabel: ReactNode; lossText: ReactNode; lossCls: string; targetLabel: ReactNode; gainText: ReactNode
+}) {
+  return (
+    <div data-ruler={kind} data-ruler-off={off ?? undefined} className="oc-rl text-[12px] leading-5">
+      <div>
+        <span data-ruler-stop className="min-w-[72px] shrink-0 text-secondary">{stopLabel}</span>
+        <div className="min-w-0 flex-1"><RulerBar geo={geo} /></div>
+        <span data-ruler-target className="min-w-[72px] shrink-0 text-right text-secondary">{targetLabel}</span>
+      </div>
+      <div className="justify-between">
+        <span data-ruler-loss className={`font-semibold ${lossCls}`}>{lossText}</span>
+        <span data-ruler-gain className="font-semibold text-bull dark:text-red-400">{gainText}</span>
+      </div>
+    </div>
+  )
+}
+
+function conflictFact(model: ModelSide, sym: string, side: string): Fact[] {
+  const m = model.get(sym)
+  if (!m || m === side) return []
+  return [{ key: 'model', text: '模型反向', node: <Chip data-model-conflict="" cls={badge('warn')} text="模型反向" title={`模型打分 ${m === 'long' ? '看涨' : '看跌'} · 仅参考 · 不改策略方向`} /> }]
+}
+
 function BoardCard({ c, q, model, ctx, nav, onOpen, names }: { c: SwingBoardCard; q?: OppQuote; model: ModelSide; ctx?: OppCardCtx; nav: number | null; onOpen: (s: string) => void; names: Map<string, string> }) {
   const price = q?.price ?? c.price ?? null
   const src = q?.src ?? c.price_source ?? null
@@ -146,39 +171,52 @@ function BoardCard({ c, q, model, ctx, nav, onOpen, names }: { c: SwingBoardCard
   const kind = setupKind(c.strategies, c.side)
   const earn = ctx?.earnings
   const obs = isObserve(c)
+  const zone = `进场 ${px(lo)} ~ ${px(hi)}`
+  // 可选事实按优先级进「提示」槽: 财报 > 模型反向 > 逆风 > 时效 > 观察级
+  const facts: Fact[] = [
+    ...(earn ? [{ key: 'earn', text: `财报 ${md(earn.date)}`, node: <Chip data-card-earn="" cls={badge('warn')} text={`财报 ${md(earn.date)}`} /> }] : []),
+    ...conflictFact(model, c.symbol, c.side),
+    ...timingFacts(c),
+  ]
+  const { off } = rulerGeo({ stop: c.stop, target: c.target, price, zone: c.entry_zone, side: c.side })
   return (
-    <div role="button" tabIndex={0} data-board-card={c.symbol} data-zone={zp.pos ?? 'none'} data-observe={obs ? '' : undefined} onClick={() => onOpen(c.symbol)}
-      onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onOpen(c.symbol) } }}
-      className={`${CARD} ${obs ? 'border-dashed border-secondary/70 bg-base/40' : hot ? 'border-accent bg-accent/[0.06] shadow-[inset_0_0_0_1px_hsl(var(--accent))]' : 'border-border'}`}>
-      <div className="flex items-center gap-2">
-        <b className="text-[14px] font-bold text-foreground">{c.symbol}</b>
-        <Side side={c.side} />
-        <span data-card-price className="ml-auto whitespace-nowrap text-[14px] font-semibold tabular-nums text-foreground">
-          {px(price)}
-          {chg !== null && <span className={`ml-1.5 text-[12px] ${sgnPct(chg)}`}>{pc(chg)}</span>}
-          {src && src !== 'live' && SRC_ZH[src] && <span className="ml-1.5 text-[11px] font-medium text-muted">{SRC_ZH[src]}</span>}
+    <div role="button" tabIndex={0} data-board-card={c.symbol} data-zone={zp.pos ?? 'none'} data-observe={obs ? '' : undefined} {...open(c.symbol, onOpen)}
+      className={`${ROW} ${obs ? 'border-dashed bg-base/40' : hot ? 'bg-accent/[0.06] shadow-[inset_3px_0_0_hsl(var(--accent))]' : ''}`}>
+      <span className="oc oc-2 oc-id">
+        <b className="text-[14px] font-bold leading-5 text-foreground">{c.symbol}</b>
+        <span data-side-label className="text-[12px] font-semibold leading-5 text-foreground">{SIDE_ARROW[c.side] ?? c.side}</span>
+      </span>
+      <span className="oc oc-kd">{kind && <span data-card-kind title={c.strategies.map((s) => s.name).join(' · ')} className={KIND_CHIP}>{kind}</span>}</span>
+      <span data-card-price className="oc oc-2 oc-px">
+        <span className="text-[14px] font-semibold text-foreground">{px(price)}</span>
+        <span className="text-[12px]">
+          {chg !== null && <span className={sgnPct(chg)}>{pc(chg)}</span>}
+          {src && src !== 'live' && SRC_ZH[src] && <span className="oc-src ml-1 text-[11px] font-medium text-muted">{SRC_ZH[src]}</span>}
         </span>
-      </div>
-      {/* 状态 + 时效 / 观察级标签合成一行 (放不下才折行): 卡高少一行 (Todo #20) */}
-      <div data-card-state className="mt-1 flex min-h-[22px] flex-wrap items-center gap-1.5">
-        {hot ? <span className={badge('action')}>已到进场价</span>
-          : zp.pos === 'past' ? <><span className={badge('warn')}>已穿过进场区</span><span className="text-[12px] text-warning">{`偏离 ${zp.gap!.toFixed(1)}%`}</span></>
-            : <><span className={badge('status')}>等进场</span>{fin(zp.gap) && <span className="text-[12px] text-secondary">{gapText(zp.gap)}</span>}</>}
-        <Conflict model={model} sym={c.symbol} side={c.side} />
-        {earn && <span data-card-earn className={badge('warn')}>{`财报 ${md(earn.date)}`}</span>}
-        <TimingTags c={c} inline />
-      </div>
-      <PriceRuler data-ruler="board" geo={{ stop: c.stop, target: c.target, price, zone: c.entry_zone, side: c.side }}
-        lossText={`止损亏 ${usdS(loss === null ? null : -loss)}`} gainText={`目标赚 ${usdS(gain)}`} lossCls="text-bear"
-        stopLabel={`止损 ${px(c.stop)}`} targetLabel={`目标 ${px(c.target)}`} />
-      <div data-card-foot className={CARD_FOOT}>
-        {kind && <span data-card-kind title={c.strategies.map((s) => s.name).join(' · ')} className="rounded-[4px] bg-elevated px-1.5 text-[11px] leading-[18px] text-secondary">{kind}</span>}
-        <span className="whitespace-nowrap">{`进场 ${px(lo)} ~ ${px(hi)}`}</span>
-        <span className="whitespace-nowrap">{fin(qty) ? `${qty} 股` : '股数 —'}</span>
-        {fin(qty) && fin(nav) && nav > 0 && <span className="whitespace-nowrap text-muted">{`占资金 ${Math.round((qty * mid) / nav * 100)}%`}</span>}
-        {obs && <span className="ml-auto"><ObserveOrderButton symbol={c.symbol} hint={isReference(c) ? REFERENCE_HINT : undefined} /></span>}
-      </div>
-      <AttrToggle c={c} names={names} />
+      </span>
+      {/* 进场状态 + 提示槽 (display: contents, 两格各进自己的网格区) */}
+      <span data-card-state className="contents">
+        <span className="oc oc-2 oc-st" title={zone}>
+          {hot ? <span className={badge('action')}>已到进场价</span> : zp.pos === 'past' ? <span className={badge('warn')}>已穿过进场区</span> : <span className={badge('status')}>等进场</span>}
+          <span className={`text-[12px] ${zp.pos === 'past' ? 'text-warning' : 'text-secondary'}`}>
+            {hot ? `${px(lo)} ~ ${px(hi)}` : zp.pos === 'past' ? `偏离 ${zp.gap!.toFixed(1)}%` : fin(zp.gap) ? gapText(zp.gap) : ''}
+          </span>
+          {/* 进场区间: 到区时上屏 (上一行), 未到 / 已穿过时在悬停与读屏里 (条上蓝带是位置) —— 不再单占一行脚注 */}
+          {!hot && <span data-card-zone className="sr-only">{zone}</span>}
+        </span>
+        <FactSlot facts={facts} data-card-timing={c.timing_tier ?? ''} />
+      </span>
+      <span className="oc oc-2 oc-sz text-[12px] text-secondary">
+        <span className="text-foreground">{fin(qty) ? `${qty} 股` : '股数 —'}</span>
+        {fin(qty) && fin(nav) && nav > 0 && <span className="text-muted">{`占资金 ${Math.round((qty * mid) / nav * 100)}%`}</span>}
+      </span>
+      <RulerCell kind="board" off={off} geo={{ stop: c.stop, target: c.target, price, zone: c.entry_zone, side: c.side }}
+        stopLabel={`止损 ${px(c.stop)}`} lossText={`止损亏 ${usdS(loss === null ? null : -loss)}`} lossCls="text-bear"
+        targetLabel={`目标 ${px(c.target)}`} gainText={`目标赚 ${usdS(gain)}`} />
+      <span className="oc oc-ac">
+        {obs && <ObserveOrderButton symbol={c.symbol} hint={isReference(c) ? REFERENCE_HINT : undefined} />}
+        <AttrToggle c={c} names={names} />
+      </span>
     </div>
   )
 }
@@ -215,25 +253,25 @@ export function BoardCards({ swing, error, quotes, quotesAt, model, ctx, nav, on
       {error ? <div data-col-error className="px-3 pb-3 text-[13px] text-danger">机会板读取失败</div> : !swing ? <Empty t="—" /> : (
         <>
           {act.length === 0 ? <Empty t="无可进场机会" /> : (
-            <FillGrid data-board-grid="" data-in-zone={inZone} className={GRID}>
+            <div data-board-grid="" data-in-zone={inZone} className={SCAN}>
               {act.map((c) => <BoardCard key={c.card_id ?? `${c.symbol}${c.side}`} c={c} q={quotes[c.symbol]} model={model} ctx={ctx[c.symbol]} nav={nav} onOpen={onOpen} names={names} />)}
-            </FillGrid>
+            </div>
           )}
           {observe.length > 0 && <>
             <div data-observe-head className="flex flex-wrap items-center gap-2 border-t border-dashed border-border px-3 pb-1.5 pt-2 text-[12px] text-secondary">
               <b className="text-foreground">{`观察级 ${observe.length}`}</b><span>只上板 · 不进纸面下单簿</span>
             </div>
-            <FillGrid data-observe-grid="" className={GRID}>
+            <div data-observe-grid="" className={SCAN}>
               {observe.map((c) => <BoardCard key={c.card_id ?? `${c.symbol}${c.side}${c.timing_tier ?? ''}`} c={c} q={quotes[c.symbol]} model={model} ctx={ctx[c.symbol]} nav={nav} onOpen={onOpen} names={names} />)}
-            </FillGrid>
+            </div>
           </>}
           {reference.length > 0 && <>
             <div data-reference-head className="flex flex-wrap items-center gap-2 border-t border-dashed border-border px-3 pb-1.5 pt-2 text-[12px] text-secondary">
               <b className="text-foreground">{`参考级 ${reference.length}`}</b><span>{REFERENCE_LABEL.replace(/^参考级 · /, '')}</span>
             </div>
-            <FillGrid data-reference-grid="" className={GRID}>
+            <div data-reference-grid="" className={SCAN}>
               {reference.map((c) => <BoardCard key={c.card_id ?? `${c.symbol}${c.side}ref`} c={c} q={quotes[c.symbol]} model={model} ctx={ctx[c.symbol]} nav={nav} onOpen={onOpen} names={names} />)}
-            </FillGrid>
+            </div>
           </>}
           {skip.length > 0 && (
             <div data-board-skips className="flex flex-wrap items-center gap-x-4 gap-y-1.5 border-t border-border/70 px-3 py-2 text-[13px]">
@@ -305,53 +343,67 @@ export function HoldCards({ view, swing, quotes, quotesAt, model, onOpen }: {
     <Section data-holdings title="我的持仓" count={rows.length} tags={rows.length > 0 ? <RulerLegend kind="hold" closed={closedPx} /> : undefined}
       meta={rows.length ? <>{'浮动 '}<b data-hold-total className={`font-semibold ${sgnCls(total)}`}>{usdS(total)}</b>{` · ${priceStamp(quotesAt, srcs, asof)}`}</> : ''}>
       {rows.length === 0 ? <Empty t="无持仓" /> : (
-        <FillGrid data-hold-grid="" className={GRID}>
+        <div data-hold-grid="" className={SCAN}>
           {rows.map(({ b, price, src, pnl, tags }) => {
             const h = b.hold
-            const sg = b.side === 'short' ? -1 : 1
+            const side = b.side ?? 'long'
+            const sg = side === 'short' ? -1 : 1
             const stopPnl = fin(h.stop_now) ? sg * (h.stop_now - h.avg) * h.qty : null
             const tgtPnl = fin(h.target) ? sg * (h.target - h.avg) * h.qty : null
-            const kind = setupKind(cardOf.get(b.symbol)?.strategies, b.side ?? 'long')
+            const kind = setupKind(cardOf.get(b.symbol)?.strategies, side)
             const r0 = stopPnl === null ? null : Math.round(stopPnl)
             const lossText = r0 === null ? '止损 —' : r0 < 0 ? `止损亏 ${usdS(stopPnl)}` : r0 === 0 ? '止损亏 $0' : `止损赚 ${usdS(stopPnl)}`
+            // 处理提醒: 第一条 (最急) 占「状态」槽, 其余进「提示」槽 (露一条 + N, 点开看全)。
+            // 「原因 · 动作」型提醒 (移出自选 · 周四开盘平仓) 状态槽只写动作 —— 动作是要做的事, 不能被省略号吃掉。
+            // 提示槽顺序: 其余警示 (已跌破止损 / 近止损 / 财报减仓) → 原因 (移出自选) → 模型反向 → 保本 / 锁盈 → 原止损;
+            //   警示必须先于原因上屏, 否则「已跌破止损」会被收进 +N
+            const all = [...tags.warn.map((t) => ({ t, warn: true })), ...tags.ok.map((t) => ({ t, warn: false }))]
+            const [lead, ...restTags] = all
+            const leadParts = lead ? lead.t.split(' · ') : []
+            const leadAct = leadParts[leadParts.length - 1] ?? ''
+            const days = `第 ${h.day_n} 天 / 最多 ${h.max_days}`
+            const tagChip = (t: string, warn: boolean, key = t) => ({ key, text: t, node: <Chip cls={warn ? badge('warn') : badge('status', 'neutral')} text={t} /> })
+            const facts: Fact[] = [
+              ...restTags.filter((x) => x.warn).map(({ t }) => tagChip(t, true)),
+              ...leadParts.slice(0, -1).map((t) => tagChip(t, !!lead?.warn, `why:${t}`)),
+              ...conflictFact(model, b.symbol, side),
+              ...restTags.filter((x) => !x.warn).map(({ t }) => tagChip(t, false)),
+              ...(h.stop_moved && fin(h.stop_initial) ? [{ key: 'stop0', text: `原止损 ${px(h.stop_initial)}`, node: <span data-stop-initial className="text-[12px] text-muted">{`原止损 ${px(h.stop_initial)}`}</span> }] : []),
+            ]
             return (
-              <div key={b.symbol} role="button" tabIndex={0} data-hold={b.symbol} data-urgent={tags.warn.length ? '' : undefined} onClick={() => onOpen(b.symbol)}
-                onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onOpen(b.symbol) } }}
-                className={`${CARD} ${tags.warn.length ? 'border-warning/50' : 'border-border'}`}>
-                <div className="flex items-center gap-2">
-                  <b className="text-[14px] font-bold text-foreground">{b.symbol}</b>
-                  <Side side={b.side ?? 'long'} />
-                  <b data-hold-pnl className={`ml-auto whitespace-nowrap text-[18px] font-semibold tabular-nums ${sgnCls(pnl)}`}>{usdS(pnl)}</b>
-                </div>
-                <div data-hold-tags className="mt-1 flex min-h-[22px] flex-wrap items-center gap-1.5">
-                  {tags.warn.map((t) => <span key={t} className={badge('warn')}>{t}</span>)}
-                  {tags.ok.map((t) => <span key={t} className={badge('status', 'neutral')}>{t}</span>)}
-                  <Conflict model={model} sym={b.symbol} side={b.side ?? 'long'} />
-                  {/* 持有天数放到标签行右侧 (Todo #20): 脚注只留股数 / 成本 / 现价, 310px 宽卡也不折行 */}
-                  <span data-hold-days className="ml-auto inline-flex items-center gap-1.5 whitespace-nowrap text-[12px] tabular-nums text-secondary">
-                    {`第 ${h.day_n} 天 / 最多 ${h.max_days}`}
-                    <span className="inline-flex gap-[3px]">
-                      {Array.from({ length: Math.max(h.max_days, 0) }, (_, i) => <i key={i} className={`h-[7px] w-[7px] rounded-full border ${i < h.day_n ? 'border-secondary bg-secondary' : 'border-muted'}`} />)}
-                    </span>
+              <div key={b.symbol} role="button" tabIndex={0} data-hold={b.symbol} data-urgent={tags.warn.length ? '' : undefined} {...open(b.symbol, onOpen)}
+                className={`${ROW} ${tags.warn.length ? 'shadow-[inset_3px_0_0_hsl(var(--warning))]' : ''}`}>
+                <span className="oc oc-2 oc-id">
+                  <b className="text-[14px] font-bold leading-5 text-foreground">{b.symbol}</b>
+                  <span data-side-label className="text-[12px] font-semibold leading-5 text-foreground">{SIDE_ARROW[side] ?? side}</span>
+                </span>
+                <span className="oc oc-kd">{kind && <span title={kind} className={KIND_CHIP}>{kind}</span>}</span>
+                <span className="oc oc-2 oc-px">
+                  <b data-hold-pnl className={`text-[14px] font-semibold ${sgnCls(pnl)}`}>{usdS(pnl)}</b>
+                  <span className="text-[12px] text-secondary">{`${src === 'close' ? '收盘' : '现价'} ${px(price)}`}</span>
+                </span>
+                <span data-hold-tags className="contents">
+                  <span className="oc oc-2 oc-st" title={[...all.map((x) => x.t), days].join(' · ')}>
+                    {lead ? <Chip cls={lead.warn ? badge('warn') : badge('status', 'neutral')} text={leadAct} title={lead.t} /> : <span className={badge('status', 'neutral')}>持有中</span>}
+                    <span data-hold-days className="text-[12px] text-secondary">{days}</span>
                   </span>
-                </div>
+                  <FactSlot facts={facts} />
+                </span>
+                <span className="oc oc-2 oc-sz text-[12px] text-secondary">
+                  <span className="text-foreground">{`${h.qty} 股`}</span>
+                  <span>{`成本 ${px(h.avg)}`}</span>
+                </span>
                 {fin(h.stop_now) ? (
-                  <PriceRuler data-ruler="hold" geo={{ stop: h.stop_now, target: h.target, price, cost: h.avg, side: b.side ?? 'long' }}
-                    lossText={lossText} lossCls={r0 !== null && r0 < 0 ? 'text-bear' : 'text-muted'}
-                    gainText={tgtPnl === null ? '目标 —' : `目标赚 ${usdS(tgtPnl)}`}
-                    stopLabel={<>{`止损 ${px(h.stop_now)}`}{h.stop_moved && <span data-stop-initial className="text-muted">{` · 原 ${px(h.stop_initial)}`}</span>}</>}
-                    targetLabel={`目标 ${px(h.target)}`} />
-                ) : <div className="my-2 text-[12px] text-muted">止损 —</div>}
-                <div data-card-foot className={CARD_FOOT}>
-                  {kind && <span className="rounded-[4px] bg-elevated px-1.5 text-[11px] leading-[18px] text-secondary">{kind}</span>}
-                  <span className="whitespace-nowrap">{`${h.qty} 股`}</span>
-                  <span className="whitespace-nowrap">{`成本 ${px(h.avg)}`}</span>
-                  <span className="whitespace-nowrap">{`${src === 'close' ? '收盘' : '现价'} ${px(price)}`}</span>
-                </div>
+                  <RulerCell kind="hold" off={rulerGeo({ stop: h.stop_now, target: h.target, price, cost: h.avg, side }).off}
+                    geo={{ stop: h.stop_now, target: h.target, price, cost: h.avg, side }}
+                    stopLabel={`止损 ${px(h.stop_now)}`} lossText={lossText} lossCls={r0 !== null && r0 < 0 ? 'text-bear' : 'text-muted'}
+                    targetLabel={`目标 ${px(h.target)}`} gainText={tgtPnl === null ? '目标 —' : `目标赚 ${usdS(tgtPnl)}`} />
+                ) : <div className="oc-rl text-[12px] leading-5 text-muted"><div>止损 —</div></div>}
+                <span className="oc oc-ac" />
               </div>
             )
           })}
-        </FillGrid>
+        </div>
       )}
     </Section>
   )

@@ -74,6 +74,63 @@ html.dark {
   .scroll-y-visible { scrollbar-width: thin; scrollbar-color: hsl(var(--fg-muted) / 0.55) transparent; }
 }
 
+/* 机会页扫描行 (Todo #25): 今日机会 / 持仓一票一行, 槽位固定 → 同组行高相同, 不靠网格拉伸, 也没有拉齐留下的空白。
+ * 模板按「容器宽」切 (container query), 不按视口: 同一视口下主栏宽随右栏变 (1280 主栏约 650, 1440 约 810)。三档都用定宽轨道,
+ * 同一档里各行的列在同一横坐标 (每行是独立网格, 用 max-content 会让各行列线错开):
+ *  - 容器 ≥ 760px: 两行 7 列 (代码 60 | 现价 76 | 进场状态 108 | 止损·价格条·目标 弹性 | 股数 72 | 形态/提示 100 | 操作 40);
+ *  - 480–760px (1280 主栏 / 平板): 三行 (代码 形态 现价 / 进场状态 提示 股数 / 止损·价格条·目标 操作);
+ *  - 更窄 (手机): 四行 (代码 现价 / 进场状态 股数 / 形态 76 | 提示 弹性 | 操作 120 / 止损·价格条·目标 通栏)。
+ *  止损价 / 目标价标签至少 72px: 同一档里各行价格条的两端在同一横坐标 (5 位价 23.10 与 6 位价 184.44 不再错位)。
+ * 每个格子 nowrap + overflow hidden: 可选事实再多也只占「提示」一格 (多出的收进 +N, 悬停看全), 不会把行撑高。 */
+.opp-scan { container-type: inline-size; }
+.opp-row {
+  display: grid; align-items: center; column-gap: 8px; row-gap: 4px; padding: 6px 12px;
+  grid-template-columns: 76px minmax(0, 1fr) 120px;
+  grid-template-rows: 20px 20px 20px 36px;
+  grid-template-areas: "id id px" "st st sz" "kd fx ac" "rl rl rl";
+}
+.opp-row .oc { display: flex; align-items: center; gap: 6px; min-width: 0; height: 100%; overflow: hidden; white-space: nowrap; }
+.opp-row .oc-id { grid-area: id; }
+.opp-row .oc-kd { grid-area: kd; }
+.opp-row .oc-px { grid-area: px; justify-content: flex-end; }
+.opp-row .oc-st { grid-area: st; }
+.opp-row .oc-fx { grid-area: fx; }
+.opp-row .oc-sz { grid-area: sz; justify-content: flex-end; }
+.opp-row .oc-ac { grid-area: ac; justify-content: flex-end; overflow: visible; }
+/* 现价来源小字 (快照 / 盘前) 只在宽模板逐行写; 窄模板看区头时点 (「现价 HH:MM ET · 盘前」) */
+.opp-row .oc-src { display: none; }
+/* 价格尺格: 上行 止损价 | 价格条 | 目标价, 下行 止损盈亏 … 目标盈亏 (做空也是止损在左、目标在右)。
+ * 条只与价格标签同行, 不与金额同列: 金额 (−$1,623) 再长也不吃条宽 */
+.opp-row .oc-rl { grid-area: rl; display: grid; grid-template-rows: 18px 18px; min-width: 0; overflow: hidden; }
+.opp-row .oc-rl > div { display: flex; align-items: center; gap: 8px; min-width: 0; white-space: nowrap; }
+@container (min-width: 480px) {
+  .opp-row {
+    grid-template-columns: minmax(0, 1fr) 100px 120px;
+    grid-template-rows: 20px 20px 36px;
+    grid-template-areas: "id kd px" "st fx sz" "rl rl ac";
+  }
+}
+@container (min-width: 760px) {
+  .opp-row {
+    grid-template-columns: 60px 76px 108px minmax(0, 1fr) 72px 100px 40px;
+    grid-template-rows: 20px 20px; row-gap: 0;
+    grid-template-areas: "id px st rl sz kd ac" "id px st rl sz fx ac";
+  }
+  .opp-row .oc-2 { flex-direction: column; align-items: flex-start; justify-content: center; gap: 0; }
+  .opp-row .oc-px.oc-2, .opp-row .oc-sz.oc-2 { align-items: flex-end; }
+  .opp-row .oc-2 > * { line-height: 20px; max-width: 100%; overflow: hidden; }
+  /* 操作列: 归因 永远在第二行 (同一基线), 观察级的「下单」在第一行 */
+  .opp-row .oc-ac { flex-direction: column; align-items: flex-end; justify-content: flex-end; gap: 0; }
+  .opp-row .oc-rl { grid-template-rows: 20px 20px; }
+  .opp-row .oc-src { display: inline; }
+}
+
+/* 机会页盘中异动 (Todo #25): 区块在右栏 (340px) 时单列; 右栏落到主栏下方、区块变宽时两栏顺排 (CSS columns, 卡不跨栏, 各自高) */
+.radar-flow { container-type: inline-size; }
+@container (min-width: 640px) {
+  .radar-cols { columns: 2; column-gap: 12px; }
+}
+
 /* 情报页六宫格 (0.57.0): 列数跟内容区实际宽度走 (侧栏展开 / 收起都对), 每列不窄于 372px; 手机单列。
  * 行高 = 两行铺满一屏, 不低于 386px; 同排卡等高。手机上卡高随内容, 由卡自己封顶。 */
 .intel-grid { display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr); }

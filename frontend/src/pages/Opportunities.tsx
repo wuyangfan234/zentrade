@@ -5,6 +5,7 @@
  * 0.51.0 (11-06 产品决策): 状态栏下 = 盘前判断 (08:35 ET 大盘三档) → 今日多空 (自选看多 5 / 看空 5), 再往下原样。
  *   状态变化由后端帧经 SSE 推送, 页面立即重取; 30/60 秒轮询保留作兜底。
  * 0.52.2 (11-06 产品决策选 A): 今日多空标为模型观察; 机会板独立; 共振与三个盘面引擎归入只记录雷达。
+ * 2026-11-29 Todo #25: 今日机会 / 持仓改固定槽位扫描行; 盘中异动挪进右栏末尾 (平衡两栏高度, 不拉伸短栏)。
  * 2026-11-15 B 方案 (产品决策选定): 状态行 → 大盘方向置顶 → 左栏 今日机会 / 我的持仓 (价格尺卡片, 左亏右赚) ·
  *   右栏 账户名额 (次要) / 集中风险 / 模型打分 → 盘中异动四组完整列出。价格尺现价跟报价推送刷新。
  *   来源边界不变: 只有今日机会 (机会板) 进入模拟下单; 模型打分与盘中异动只作参考, 不合成分数、不改方向。
@@ -150,10 +151,12 @@ export function Opportunities() {
               {errs.themes ? <SectionError name="集中风险" err={errs.themes} /> : d.themes ? <ConcRisk t={d.themes} /> : null}
               {errs.auto ? <SectionError name="入选策略" err={errs.auto} /> : d.auto ? <AutoCard v={d.auto} onOpen={() => setConsoleOpen(true)} /> : null}
               {errs.ls_rank ? <SectionError name="模型打分" err={errs.ls_rank} /> : d.ls_rank ? <ModelCard d={d.ls_rank} onOpen={setOpen} /> : <LsRankEmpty />}
+              {/* Todo #25: 盘中异动（仅参考）从通栏挪进右栏末尾 —— 左栏改扫描行后实测 1440 左栏 1254px / 右栏 465px，右栏下方大片空。 */}
+              {/* 只换位置不拉伸；< xl 右栏落到主栏下方，盘中异动仍在页尾。 */}
+              <RadarFull order={order} onOpen={setOpen} desk={desk}
+                d={{ gaps: d.gaps, radar: d.radar, intraday: d.intraday, view, errors: errs, chg: desk?.regime.chg ?? {}, quotes: live.quotes, res }} />
             </aside>
           </div>
-          <RadarFull order={order} onOpen={setOpen} desk={desk}
-            d={{ gaps: d.gaps, radar: d.radar, intraday: d.intraday, view, errors: errs, chg: desk?.regime.chg ?? {}, quotes: live.quotes, res }} />
         </>
       )}
       {open && (

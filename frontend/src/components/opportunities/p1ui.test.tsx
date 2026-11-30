@@ -169,8 +169,10 @@ it('卡: T0 跨日有效; 观察级 / T1 单独成组 + 虚线 + 徽章; T1 写�
   expect(host.querySelector('[data-board-card="TSLA"] [data-observe-badge]')!.textContent).toBe('观察级')
   expect(host.querySelector('[data-board-skips]')).toBeNull()
   // 归因展开: 逐条规则 + 合计 + k + 状态 + 门
+  // Todo #25: 归因浮层挂在 body (不在行内, 不改行高), 所以从 document 找
   await act(async () => { (host.querySelector('[data-attr-toggle="AMD"]') as HTMLElement).click() })
-  const panel = host.querySelector('[data-attr-panel="AMD"]')!
+  const panel = document.querySelector('[data-attr-panel="AMD"]')!
+  expect(host.querySelector('[data-board-card="AMD"]')!.contains(panel)).toBe(false)
   expect(panel.querySelectorAll('[data-attr-rule]')).toHaveLength(2)
   expect(panel.querySelector('[data-attr-rule="tv_halftrend"]')!.textContent).toContain('半趋势翻空')
   expect(panel.querySelector('[data-attr-total]')!.textContent).toContain('合计 +0.24R · k = 30')

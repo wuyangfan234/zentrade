@@ -1,0 +1,916 @@
+{
+ "placement": {
+  "def": "colBand = 两栏底差 (堆叠时 0); radarBand = 盘中异动区 CSS 两栏底差; band = 两者之和 (页面空带)",
+  "rail": {
+   "desk-1180": {
+    "two": false,
+    "mainH": 1232,
+    "railH": 1037,
+    "diff": 195,
+    "colBand": 0,
+    "radarCols": 2,
+    "radarBand": 90,
+    "band": 90,
+    "pageH": 2845,
+    "radarInRail": true,
+    "radarW": 908
+   },
+   "desk-1440": {
+    "two": true,
+    "mainH": 1254,
+    "railH": 1515,
+    "diff": -261,
+    "colBand": 261,
+    "radarCols": 1,
+    "radarBand": 0,
+    "band": 261,
+    "pageH": 2037,
+    "radarInRail": true,
+    "radarW": 340
+   },
+   "desk-1920": {
+    "two": true,
+    "mainH": 1232,
+    "railH": 1515,
+    "diff": -283,
+    "colBand": 283,
+    "radarCols": 1,
+    "radarBand": 0,
+    "band": 283,
+    "pageH": 2037,
+    "radarInRail": true,
+    "radarW": 340
+   },
+   "two-1180": {
+    "two": false,
+    "mainH": 689,
+    "railH": 514,
+    "diff": 176,
+    "colBand": 0,
+    "radarCols": 2,
+    "radarBand": 0,
+    "band": 0,
+    "pageH": 1753,
+    "radarInRail": true,
+    "radarW": 908
+   },
+   "two-1440": {
+    "two": true,
+    "mainH": 711,
+    "railH": 690,
+    "diff": 22,
+    "colBand": 22,
+    "radarCols": 1,
+    "radarBand": 0,
+    "band": 22,
+    "pageH": 1208,
+    "radarInRail": true,
+    "radarW": 340
+   },
+   "two-1920": {
+    "two": true,
+    "mainH": 689,
+    "railH": 690,
+    "diff": -0.0,
+    "colBand": 0,
+    "radarCols": 1,
+    "radarBand": 0,
+    "band": 0,
+    "pageH": 1186,
+    "radarInRail": true,
+    "radarW": 340
+   },
+   "sparse-1180": {
+    "two": false,
+    "mainH": 397,
+    "railH": 514,
+    "diff": -116,
+    "colBand": 0,
+    "radarCols": 2,
+    "radarBand": 0,
+    "band": 0,
+    "pageH": 1437,
+    "radarInRail": true,
+    "radarW": 908
+   },
+   "sparse-1440": {
+    "two": true,
+    "mainH": 397,
+    "railH": 690,
+    "diff": -292,
+    "colBand": 292,
+    "radarCols": 1,
+    "radarBand": 0,
+    "band": 292,
+    "pageH": 1203,
+    "radarInRail": true,
+    "radarW": 340
+   },
+   "sparse-1920": {
+    "two": true,
+    "mainH": 397,
+    "railH": 690,
+    "diff": -292,
+    "colBand": 292,
+    "radarCols": 1,
+    "radarBand": 0,
+    "band": 292,
+    "pageH": 1186,
+    "radarInRail": true,
+    "radarW": 340
+   }
+  },
+  "bottom": {
+   "desk-1180": {
+    "two": false,
+    "mainH": 1232,
+    "railH": 465,
+    "diff": 767,
+    "colBand": 0,
+    "radarCols": 2,
+    "radarBand": 90,
+    "band": 90,
+    "pageH": 2845,
+    "radarInRail": false,
+    "radarW": 908
+   },
+   "desk-1440": {
+    "two": true,
+    "mainH": 1254,
+    "railH": 465,
+    "diff": 789,
+    "colBand": 789,
+    "radarCols": 2,
+    "radarBand": 90,
+    "band": 879,
+    "pageH": 2348,
+    "radarInRail": false,
+    "radarW": 1168
+   },
+   "desk-1920": {
+    "two": true,
+    "mainH": 1232,
+    "railH": 465,
+    "diff": 767,
+    "colBand": 767,
+    "radarCols": 2,
+    "radarBand": 90,
+    "band": 857,
+    "pageH": 2326,
+    "radarInRail": false,
+    "radarW": 1392
+   },
+   "two-1180": {
+    "two": false,
+    "mainH": 689,
+    "railH": 257,
+    "diff": 433,
+    "colBand": 0,
+    "radarCols": 2,
+    "radarBand": 0,
+    "band": 0,
+    "pageH": 1753,
+    "radarInRail": false,
+    "radarW": 908
+   },
+   "two-1440": {
+    "two": true,
+    "mainH": 711,
+    "railH": 257,
+    "diff": 455,
+    "colBand": 455,
+    "radarCols": 2,
+    "radarBand": 0,
+    "band": 455,
+    "pageH": 1465,
+    "radarInRail": false,
+    "radarW": 1168
+   },
+   "two-1920": {
+    "two": true,
+    "mainH": 689,
+    "railH": 257,
+    "diff": 433,
+    "colBand": 433,
+    "radarCols": 2,
+    "radarBand": 0,
+    "band": 433,
+    "pageH": 1443,
+    "radarInRail": false,
+    "radarW": 1392
+   },
+   "sparse-1180": {
+    "two": false,
+    "mainH": 397,
+    "railH": 257,
+    "diff": 141,
+    "colBand": 0,
+    "radarCols": 2,
+    "radarBand": 0,
+    "band": 0,
+    "pageH": 1437,
+    "radarInRail": false,
+    "radarW": 908
+   },
+   "sparse-1440": {
+    "two": true,
+    "mainH": 397,
+    "railH": 257,
+    "diff": 141,
+    "colBand": 141,
+    "radarCols": 2,
+    "radarBand": 0,
+    "band": 141,
+    "pageH": 1168,
+    "radarInRail": false,
+    "radarW": 1168
+   },
+   "sparse-1920": {
+    "two": true,
+    "mainH": 397,
+    "railH": 257,
+    "diff": 141,
+    "colBand": 141,
+    "radarCols": 2,
+    "radarBand": 0,
+    "band": 141,
+    "pageH": 1151,
+    "radarInRail": false,
+    "radarW": 1392
+   }
+  }
+ },
+ "factmore_tap_390": {
+  "dark-hold-flip": {
+   "rowH": [
+    121
+   ],
+   "panel": {
+    "top": 638,
+    "bottom": 750,
+    "left": 114,
+    "right": 233
+   },
+   "items": [
+    "财报减仓 11-30",
+    "移出自选",
+    "锁盈",
+    "原止损 160.50"
+   ],
+   "vh": 844,
+   "vw": 390,
+   "ovX": 0,
+   "focus": true,
+   "rowHBefore": [
+    121
+   ],
+   "btn": {
+    "top": 754,
+    "bottom": 774
+   },
+   "shot": "25-r2-390-dark-hold-flip-factmore-open.png",
+   "escClosed": true,
+   "focusBack": true,
+   "outsideTapClosed": true
+  },
+  "dark-board": {
+   "rowH": [
+    121
+   ],
+   "panel": {
+    "top": 284,
+    "bottom": 400,
+    "left": 136,
+    "right": 233
+   },
+   "items": [
+    "财报 12-02",
+    "模型反向",
+    "逆风",
+    "跨日有效"
+   ],
+   "vh": 844,
+   "vw": 390,
+   "ovX": 0,
+   "focus": true,
+   "rowHBefore": [
+    121
+   ],
+   "btn": {
+    "top": 260,
+    "bottom": 280
+   },
+   "shot": "25-r2-390-dark-board-factmore-open.png",
+   "escClosed": true,
+   "focusBack": true,
+   "outsideTapClosed": true
+  },
+  "dark-hold": {
+   "rowH": [
+    121
+   ],
+   "panel": {
+    "top": 284,
+    "bottom": 376,
+    "left": 114,
+    "right": 233
+   },
+   "items": [
+    "近止损",
+    "财报减仓 11-30",
+    "移出自选"
+   ],
+   "vh": 844,
+   "vw": 390,
+   "ovX": 0,
+   "focus": true,
+   "rowHBefore": [
+    121
+   ],
+   "btn": {
+    "top": 260,
+    "bottom": 280
+   },
+   "shot": "25-r2-390-dark-hold-factmore-open.png",
+   "escClosed": true,
+   "focusBack": true,
+   "outsideTapClosed": true
+  },
+  "light-hold-flip": {
+   "rowH": [
+    121
+   ],
+   "panel": {
+    "top": 638,
+    "bottom": 750,
+    "left": 114,
+    "right": 233
+   },
+   "items": [
+    "财报减仓 11-30",
+    "移出自选",
+    "锁盈",
+    "原止损 160.50"
+   ],
+   "vh": 844,
+   "vw": 390,
+   "ovX": 0,
+   "focus": true,
+   "rowHBefore": [
+    121
+   ],
+   "btn": {
+    "top": 754,
+    "bottom": 774
+   },
+   "shot": "25-r2-390-light-hold-flip-factmore-open.png",
+   "escClosed": true,
+   "focusBack": true,
+   "outsideTapClosed": true
+  },
+  "light-board": {
+   "rowH": [
+    121
+   ],
+   "panel": {
+    "top": 284,
+    "bottom": 400,
+    "left": 136,
+    "right": 233
+   },
+   "items": [
+    "财报 12-02",
+    "模型反向",
+    "逆风",
+    "跨日有效"
+   ],
+   "vh": 844,
+   "vw": 390,
+   "ovX": 0,
+   "focus": true,
+   "rowHBefore": [
+    121
+   ],
+   "btn": {
+    "top": 260,
+    "bottom": 280
+   },
+   "shot": "25-r2-390-light-board-factmore-open.png",
+   "escClosed": true,
+   "focusBack": true,
+   "outsideTapClosed": true
+  },
+  "light-hold": {
+   "rowH": [
+    121
+   ],
+   "panel": {
+    "top": 284,
+    "bottom": 376,
+    "left": 114,
+    "right": 233
+   },
+   "items": [
+    "近止损",
+    "财报减仓 11-30",
+    "移出自选"
+   ],
+   "vh": 844,
+   "vw": 390,
+   "ovX": 0,
+   "focus": true,
+   "rowHBefore": [
+    121
+   ],
+   "btn": {
+    "top": 260,
+    "bottom": 280
+   },
+   "shot": "25-r2-390-light-hold-factmore-open.png",
+   "escClosed": true,
+   "focusBack": true,
+   "outsideTapClosed": true
+  }
+ },
+ "rows_after_r2": {
+  "r2-crowd-1440-dark": {
+   "board": {
+    "h": [
+     53,
+     53,
+     53,
+     53,
+     53
+    ],
+    "hDiff": 0,
+    "blankMax": 0,
+    "clip": []
+   },
+   "observe": {
+    "h": [
+     53,
+     53
+    ],
+    "hDiff": 0,
+    "blankMax": 0,
+    "clip": []
+   },
+   "reference": {
+    "h": [
+     53
+    ],
+    "hDiff": 0,
+    "blankMax": 0,
+    "clip": []
+   },
+   "hold": {
+    "h": [
+     53,
+     53,
+     53,
+     53
+    ],
+    "hDiff": 0,
+    "blankMax": 0,
+    "clip": [
+     "ARM@fx:财报减仓 11-30",
+     "COIN@fx:财报减仓 11-30",
+     "PLTR@fx:财报减仓 11-30"
+    ]
+   },
+   "docOverflowX": 0
+  },
+  "r2-crowd-1280-dark": {
+   "board": {
+    "h": [
+     97,
+     97,
+     97,
+     97,
+     97
+    ],
+    "hDiff": 0,
+    "blankMax": 0,
+    "clip": []
+   },
+   "observe": {
+    "h": [
+     97,
+     97
+    ],
+    "hDiff": 0,
+    "blankMax": 0,
+    "clip": []
+   },
+   "reference": {
+    "h": [
+     97
+    ],
+    "hDiff": 0,
+    "blankMax": 0,
+    "clip": []
+   },
+   "hold": {
+    "h": [
+     97,
+     97,
+     97,
+     97
+    ],
+    "hDiff": 0,
+    "blankMax": 0,
+    "clip": [
+     "ARM@fx:财报减仓 11-30",
+     "COIN@fx:财报减仓 11-30",
+     "PLTR@fx:财报减仓 11-30"
+    ]
+   },
+   "docOverflowX": 0
+  },
+  "r2-crowd-390-dark": {
+   "board": {
+    "h": [
+     121,
+     121,
+     121,
+     121,
+     121
+    ],
+    "hDiff": 0,
+    "blankMax": 0,
+    "clip": []
+   },
+   "observe": {
+    "h": [
+     121,
+     121
+    ],
+    "hDiff": 0,
+    "blankMax": 0,
+    "clip": []
+   },
+   "reference": {
+    "h": [
+     121
+    ],
+    "hDiff": 0,
+    "blankMax": 0,
+    "clip": []
+   },
+   "hold": {
+    "h": [
+     121,
+     121,
+     121,
+     121
+    ],
+    "hDiff": 0,
+    "blankMax": 0,
+    "clip": [
+     "PLTR@fx:财报减仓 11-30"
+    ]
+   },
+   "docOverflowX": 0
+  },
+  "r2-desk-1180-dark": {
+   "board": {
+    "h": [
+     53,
+     53,
+     53,
+     53,
+     53
+    ],
+    "hDiff": 0,
+    "blankMax": 0,
+    "clip": []
+   },
+   "observe": {
+    "h": [
+     53,
+     53
+    ],
+    "hDiff": 0,
+    "blankMax": 0,
+    "clip": []
+   },
+   "reference": {
+    "h": [
+     53
+    ],
+    "hDiff": 0,
+    "blankMax": 0,
+    "clip": []
+   },
+   "hold": {
+    "h": [
+     53,
+     53,
+     53,
+     53
+    ],
+    "hDiff": 0,
+    "blankMax": 0,
+    "clip": []
+   },
+   "docOverflowX": 0
+  },
+  "r2-desk-1280-dark": {
+   "board": {
+    "h": [
+     97,
+     97,
+     97,
+     97,
+     97
+    ],
+    "hDiff": 0,
+    "blankMax": 0,
+    "clip": []
+   },
+   "observe": {
+    "h": [
+     97,
+     97
+    ],
+    "hDiff": 0,
+    "blankMax": 0,
+    "clip": []
+   },
+   "reference": {
+    "h": [
+     97
+    ],
+    "hDiff": 0,
+    "blankMax": 0,
+    "clip": []
+   },
+   "hold": {
+    "h": [
+     97,
+     97,
+     97,
+     97
+    ],
+    "hDiff": 0,
+    "blankMax": 0,
+    "clip": []
+   },
+   "docOverflowX": 0
+  },
+  "r2-desk-1440-dark": {
+   "board": {
+    "h": [
+     53,
+     53,
+     53,
+     53,
+     53
+    ],
+    "hDiff": 0,
+    "blankMax": 0,
+    "clip": []
+   },
+   "observe": {
+    "h": [
+     53,
+     53
+    ],
+    "hDiff": 0,
+    "blankMax": 0,
+    "clip": []
+   },
+   "reference": {
+    "h": [
+     53
+    ],
+    "hDiff": 0,
+    "blankMax": 0,
+    "clip": []
+   },
+   "hold": {
+    "h": [
+     53,
+     53,
+     53,
+     53
+    ],
+    "hDiff": 0,
+    "blankMax": 0,
+    "clip": []
+   },
+   "docOverflowX": 0
+  },
+  "r2-desk-1920-dark": {
+   "board": {
+    "h": [
+     53,
+     53,
+     53,
+     53,
+     53
+    ],
+    "hDiff": 0,
+    "blankMax": 0,
+    "clip": []
+   },
+   "observe": {
+    "h": [
+     53,
+     53
+    ],
+    "hDiff": 0,
+    "blankMax": 0,
+    "clip": []
+   },
+   "reference": {
+    "h": [
+     53
+    ],
+    "hDiff": 0,
+    "blankMax": 0,
+    "clip": []
+   },
+   "hold": {
+    "h": [
+     53,
+     53,
+     53,
+     53
+    ],
+    "hDiff": 0,
+    "blankMax": 0,
+    "clip": []
+   },
+   "docOverflowX": 0
+  },
+  "r2-desk-390-dark": {
+   "board": {
+    "h": [
+     121,
+     121,
+     121,
+     121,
+     121
+    ],
+    "hDiff": 0,
+    "blankMax": 0,
+    "clip": []
+   },
+   "observe": {
+    "h": [
+     121,
+     121
+    ],
+    "hDiff": 0,
+    "blankMax": 0,
+    "clip": []
+   },
+   "reference": {
+    "h": [
+     121
+    ],
+    "hDiff": 0,
+    "blankMax": 0,
+    "clip": []
+   },
+   "hold": {
+    "h": [
+     121,
+     121,
+     121,
+     121
+    ],
+    "hDiff": 0,
+    "blankMax": 0,
+    "clip": []
+   },
+   "docOverflowX": 0
+  },
+  "r2-desk-1440-light": {
+   "board": {
+    "h": [
+     53,
+     53,
+     53,
+     53,
+     53
+    ],
+    "hDiff": 0,
+    "blankMax": 0,
+    "clip": []
+   },
+   "observe": {
+    "h": [
+     53,
+     53
+    ],
+    "hDiff": 0,
+    "blankMax": 0,
+    "clip": []
+   },
+   "reference": {
+    "h": [
+     53
+    ],
+    "hDiff": 0,
+    "blankMax": 0,
+    "clip": []
+   },
+   "hold": {
+    "h": [
+     53,
+     53,
+     53,
+     53
+    ],
+    "hDiff": 0,
+    "blankMax": 0,
+    "clip": []
+   },
+   "docOverflowX": 0
+  },
+  "r2-desk-390-light": {
+   "board": {
+    "h": [
+     121,
+     121,
+     121,
+     121,
+     121
+    ],
+    "hDiff": 0,
+    "blankMax": 0,
+    "clip": []
+   },
+   "observe": {
+    "h": [
+     121,
+     121
+    ],
+    "hDiff": 0,
+    "blankMax": 0,
+    "clip": []
+   },
+   "reference": {
+    "h": [
+     121
+    ],
+    "hDiff": 0,
+    "blankMax": 0,
+    "clip": []
+   },
+   "hold": {
+    "h": [
+     121,
+     121,
+     121,
+     121
+    ],
+    "hDiff": 0,
+    "blankMax": 0,
+    "clip": []
+   },
+   "docOverflowX": 0
+  },
+  "r2-two-1440-dark": {
+   "board": {
+    "h": [
+     53,
+     53
+    ],
+    "hDiff": 0,
+    "blankMax": 0,
+    "clip": []
+   },
+   "hold": {
+    "h": [
+     53
+    ],
+    "hDiff": 0,
+    "blankMax": 0,
+    "clip": []
+   },
+   "docOverflowX": 0
+  },
+  "r2-sparse-1440-dark": {
+   "board": {
+    "h": [
+     53
+    ],
+    "hDiff": 0,
+    "blankMax": 0,
+    "clip": []
+   },
+   "hold": {
+    "h": [
+     53
+    ],
+    "hDiff": 0,
+    "blankMax": 0,
+    "clip": []
+   },
+   "docOverflowX": 0
+  }
+ }
+}
