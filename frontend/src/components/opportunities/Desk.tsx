@@ -159,10 +159,13 @@ function resonanceCol(d: RadarData, desk: OppDesk | null, onOpen: (s: string) =>
 
 type RadarEngine = Exclude<DeskEngine, 'board'>
 
-/** 四组卡片统一限高, 超出在卡内滚动 (头部固定)。md 以上 auto-rows-fr: 同一网格所有卡等高 = min(最高一组的内容, 上限),
- * 都很短时一起变矮, 不会一组几十行把同行另一组拉出大片空白; 手机单列只限高。 */
-export const RADAR_GRID = 'grid gap-3 border-t border-border/70 bg-base p-3 md:auto-rows-fr md:grid-cols-2 2xl:grid-cols-4'
-export const RADAR_CARD = 'flex max-h-[400px] min-h-0 min-w-0 flex-col overflow-hidden rounded-card border border-border bg-surface'
+/** 四组卡片统一限高 400px, 超出在卡内滚动 (头部固定, 滚动条常显), 条数不截断。
+ * 2026-11-29 Todo #25: 不再 auto-rows-fr 等高 —— 一组 14 行、另一组 1 行时, 等高 = 把短组拉到 400px, 卡内 300+px 空白 (实测 1440: 310 / 322 / 102)。
+ *   每张卡 = min(自己的内容, 400), 短组就短, 下一组直接接在下面 (卡不跨栏), 不留拉齐空白; 四组仍按 COL_ORDER 的阅读顺序。
+ *   区块挪进右栏 (xl 起右栏 340px): 栏数按区块自身宽度切 (index.css 的 .radar-cols container query), 右栏里单列,
+ *   右栏落到主栏下方变宽 (< xl) 时两栏顺排; 不按视口切, 否则 340px 右栏里会被切成两条 150px 窄栏。 */
+export const RADAR_GRID = 'radar-cols border-t border-border/70 bg-base p-3'
+export const RADAR_CARD = 'mb-3 flex max-h-[400px] min-h-0 min-w-0 break-inside-avoid flex-col overflow-hidden rounded-card border border-border bg-surface last:mb-0'
 export const RADAR_BODY = 'scroll-y-visible scrollbar-gutter-stable min-h-0 flex-1 overflow-y-auto pb-1'
 
 export function RadarFull({ order, d, desk, onOpen }: { order: DeskEngine[]; d: RadarData; desk: OppDesk | null; onOpen: (s: string) => void }) {
@@ -170,7 +173,7 @@ export function RadarFull({ order, d, desk, onOpen }: { order: DeskEngine[]; d: 
     k === 'gap' ? gapCol(d, onOpen) : k === 'open' ? openCol(d, onOpen) : intradayCol(d, onOpen)] as [string, string, Col])
   cols.push(['resonance', '多信号共振', resonanceCol(d, desk, onOpen)])
   return (
-    <section data-radar-section className="mb-3 overflow-hidden rounded-card border border-border bg-surface">
+    <section data-radar-section className="radar-flow mb-3 overflow-hidden rounded-card border border-border bg-surface">
       <div className="flex flex-wrap items-center gap-2 px-3 py-2.5">
         <h2 className="text-[14px] font-semibold text-foreground">盘中异动</h2>
         <span title="只记录 · 不下单 · 不计入模型评分" className={badge('limit')}>仅参考 · 不下单</span>

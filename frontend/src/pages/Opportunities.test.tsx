@@ -355,7 +355,9 @@ it('持仓: 台账为准 (股数 / 成本 / 当前止损 + 原止损 / 第几天
   const iren = text('[data-hold="IREN"]')
   expect(text('[data-hold="IREN"] [data-hold-tags]')).toContain('今天 15:30 到期平仓')
   expect(text('[data-hold="IREN"] [data-hold-tags]')).toContain('保本')
-  expect(iren).toContain('止损 27.69 · 原 26.10')
+  // Todo #25: 原止损从止损标签挪进「提示」槽 (止损格只写当前止损, 行高固定)
+  expect(text('[data-hold="IREN"] [data-ruler-stop]')).toBe('止损 27.69')
+  expect(text('[data-hold="IREN"] [data-stop-initial]')).toBe('原止损 26.10')
   expect(iren).toContain('止损亏 $0')
   expect(iren).toContain('198 股')
   expect(iren).toContain('第 5 天 / 最多 5')
@@ -454,13 +456,18 @@ it('盘中异动: 四组完整列出, 读数写全; 右列现在涨跌跟报价;
     expect(r.className).toContain('grid-cols-[60px_minmax(0,1fr)_auto]')
     expect(r.querySelector('[data-row-main]')!.className).not.toContain('truncate')
   }
-  // 四组卡片统一限高, 超出在卡内滚动 (头部不动); 同一网格等高, 不用 items-start 让卡各自长高
+  // 四组卡片统一限高, 超出在卡内滚动 (头部不动, 滚动条常显)。Todo #25: 不再 auto-rows-fr 等高 (短组被拉到长组高 = 卡内大片空白),
+  // 改顺排 (栏数按区块宽度切, 卡不跨栏), 每张卡 = min(自己的内容, 上限); 区块在右栏
   const grid = host.querySelector('[data-cols]')!
-  expect(grid.className).toContain('md:auto-rows-fr')
-  expect(grid.className).not.toContain('items-start')
+  expect(grid.className).not.toContain('auto-rows-fr')
+  expect(grid.className).not.toMatch(/(^|\s)grid(\s|$)/)
+  expect(grid.className).toContain('radar-cols')
+  expect(host.querySelector('[data-opp-rail] [data-radar-section]')).not.toBeNull()
   for (const c of host.querySelectorAll('[data-col]')) {
     expect(c.className).toMatch(/max-h-\[\d+px\]/)
     expect(c.className).toContain('overflow-hidden')
+    expect(c.className).toContain('break-inside-avoid')
+    expect(c.querySelector('[data-col-body]')!.className).toContain('scroll-y-visible')
     expect(c.querySelector('[data-col-body]')!.className).toContain('overflow-y-auto')
     expect(c.querySelector('[data-col-body]')!.className).toContain('min-h-0')
   }

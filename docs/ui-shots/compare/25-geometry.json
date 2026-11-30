@@ -1,0 +1,3976 @@
+{
+ "probe": "docs/ui-shots/tools/probe25.py (离线夹具, 拦截 /api/**; 场景 desk = p1scenes.full + 财报/模型反向/参考级 + 4 笔持仓 + 盘中异动四组 14/5/1/0; crowd = 每行都带全部可选事实 + 四位数价格)",
+ "blank_def": "实际高 − 自然高 (去掉网格拉伸与 min-height 后内容撑出的高); 雷达 blank = 列表区高 − 内容高",
+ "before": {
+  "before-desk-1180-dark": {
+   "docOverflowX": 0,
+   "groups": {
+    "board": {
+     "n": 5,
+     "h": [
+      183,
+      183,
+      183,
+      183,
+      183
+     ],
+     "hDiff": 0,
+     "w": [
+      287.3
+     ],
+     "blank": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "blankMax": 0,
+     "stateWrap": [],
+     "footWrap": [],
+     "overflowX": [],
+     "clip": []
+    },
+    "observe": {
+     "n": 2,
+     "h": [
+      263,
+      263
+     ],
+     "hDiff": 0,
+     "w": [
+      287.3
+     ],
+     "blank": [
+      52,
+      0
+     ],
+     "blankMax": 52,
+     "stateWrap": [
+      "META"
+     ],
+     "footWrap": [
+      "TSLA",
+      "META"
+     ],
+     "overflowX": [],
+     "clip": []
+    },
+    "reference": {
+     "n": 1,
+     "h": [
+      239
+     ],
+     "hDiff": 0,
+     "w": [
+      287.3
+     ],
+     "blank": [
+      0
+     ],
+     "blankMax": 0,
+     "stateWrap": [
+      "INTC"
+     ],
+     "footWrap": [
+      "INTC"
+     ],
+     "overflowX": [],
+     "clip": []
+    },
+    "hold": {
+     "n": 4,
+     "h": [
+      183,
+      183,
+      183,
+      183
+     ],
+     "hDiff": 0,
+     "w": [
+      287.3
+     ],
+     "blank": [
+      0,
+      0,
+      24,
+      24
+     ],
+     "blankMax": 24,
+     "stateWrap": [
+      "TSLA",
+      "COIN"
+     ],
+     "footWrap": [],
+     "overflowX": [],
+     "clip": []
+    }
+   },
+   "cols": {
+    "mainH": 1898,
+    "railH": 465,
+    "diff": 1433,
+    "side": "stacked"
+   },
+   "radar": [
+    {
+     "k": "intraday",
+     "h": 400,
+     "bodyH": 361,
+     "contentH": 52,
+     "blank": 310,
+     "scroll": false,
+     "visibleBar": true,
+     "top": 2819,
+     "left": 261
+    },
+    {
+     "k": "open",
+     "h": 400,
+     "bodyH": 361,
+     "contentH": 259,
+     "blank": 102,
+     "scroll": false,
+     "visibleBar": true,
+     "top": 2819,
+     "left": 708
+    },
+    {
+     "k": "gap",
+     "h": 400,
+     "bodyH": 361,
+     "contentH": 620,
+     "blank": 0,
+     "scroll": true,
+     "visibleBar": true,
+     "top": 3231,
+     "left": 261
+    },
+    {
+     "k": "resonance",
+     "h": 400,
+     "bodyH": 361,
+     "contentH": 40,
+     "blank": 322,
+     "scroll": false,
+     "visibleBar": true,
+     "top": 3231,
+     "left": 708
+    }
+   ],
+   "attrOpen": {
+    "boardH": [
+     342.5,
+     342.5,
+     342.5,
+     342.5,
+     342.5
+    ],
+    "changed": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "panel": 1
+   },
+   "errs": 0
+  },
+  "before-desk-1280-dark": {
+   "docOverflowX": 0,
+   "groups": {
+    "board": {
+     "n": 5,
+     "h": [
+      183,
+      183,
+      183,
+      183,
+      183
+     ],
+     "hDiff": 0,
+     "w": [
+      310
+     ],
+     "blank": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "blankMax": 0,
+     "stateWrap": [],
+     "footWrap": [],
+     "overflowX": [],
+     "clip": []
+    },
+    "observe": {
+     "n": 2,
+     "h": [
+      241,
+      241
+     ],
+     "hDiff": 0,
+     "w": [
+      310
+     ],
+     "blank": [
+      52,
+      0
+     ],
+     "blankMax": 52,
+     "stateWrap": [
+      "META"
+     ],
+     "footWrap": [],
+     "overflowX": [],
+     "clip": []
+    },
+    "reference": {
+     "n": 1,
+     "h": [
+      217
+     ],
+     "hDiff": 0,
+     "w": [
+      310
+     ],
+     "blank": [
+      0
+     ],
+     "blankMax": 0,
+     "stateWrap": [
+      "INTC"
+     ],
+     "footWrap": [],
+     "overflowX": [],
+     "clip": []
+    },
+    "hold": {
+     "n": 4,
+     "h": [
+      183,
+      183,
+      183,
+      183
+     ],
+     "hDiff": 0,
+     "w": [
+      310
+     ],
+     "blank": [
+      0,
+      0,
+      24,
+      24
+     ],
+     "blankMax": 24,
+     "stateWrap": [
+      "TSLA",
+      "COIN"
+     ],
+     "footWrap": [],
+     "overflowX": [],
+     "clip": []
+    }
+   },
+   "cols": {
+    "mainH": 2069,
+    "railH": 465,
+    "diff": 1604,
+    "side": "two"
+   },
+   "radar": [
+    {
+     "k": "intraday",
+     "h": 400,
+     "bodyH": 361,
+     "contentH": 52,
+     "blank": 310,
+     "scroll": false,
+     "visibleBar": true,
+     "top": 2488,
+     "left": 261
+    },
+    {
+     "k": "open",
+     "h": 400,
+     "bodyH": 361,
+     "contentH": 259,
+     "blank": 102,
+     "scroll": false,
+     "visibleBar": true,
+     "top": 2488,
+     "left": 758
+    },
+    {
+     "k": "gap",
+     "h": 400,
+     "bodyH": 361,
+     "contentH": 620,
+     "blank": 0,
+     "scroll": true,
+     "visibleBar": true,
+     "top": 2900,
+     "left": 261
+    },
+    {
+     "k": "resonance",
+     "h": 400,
+     "bodyH": 361,
+     "contentH": 40,
+     "blank": 322,
+     "scroll": false,
+     "visibleBar": true,
+     "top": 2900,
+     "left": 758
+    }
+   ],
+   "attrOpen": {
+    "boardH": [
+     342.5,
+     342.5,
+     342.5,
+     342.5,
+     342.5
+    ],
+    "changed": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "panel": 1
+   },
+   "errs": 0
+  },
+  "before-desk-1440-dark": {
+   "docOverflowX": 0,
+   "groups": {
+    "board": {
+     "n": 5,
+     "h": [
+      183,
+      183,
+      183,
+      183,
+      183
+     ],
+     "hDiff": 0,
+     "w": [
+      390
+     ],
+     "blank": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "blankMax": 0,
+     "stateWrap": [],
+     "footWrap": [],
+     "overflowX": [],
+     "clip": []
+    },
+    "observe": {
+     "n": 2,
+     "h": [
+      217,
+      217
+     ],
+     "hDiff": 0,
+     "w": [
+      390
+     ],
+     "blank": [
+      28,
+      0
+     ],
+     "blankMax": 28,
+     "stateWrap": [
+      "META"
+     ],
+     "footWrap": [],
+     "overflowX": [],
+     "clip": []
+    },
+    "reference": {
+     "n": 1,
+     "h": [
+      217
+     ],
+     "hDiff": 0,
+     "w": [
+      390
+     ],
+     "blank": [
+      0
+     ],
+     "blankMax": 0,
+     "stateWrap": [
+      "INTC"
+     ],
+     "footWrap": [],
+     "overflowX": [],
+     "clip": []
+    },
+    "hold": {
+     "n": 4,
+     "h": [
+      159,
+      159,
+      159,
+      159
+     ],
+     "hDiff": 0,
+     "w": [
+      390
+     ],
+     "blank": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "blankMax": 0,
+     "stateWrap": [],
+     "footWrap": [],
+     "overflowX": [],
+     "clip": []
+    }
+   },
+   "cols": {
+    "mainH": 1997,
+    "railH": 465,
+    "diff": 1532,
+    "side": "two"
+   },
+   "radar": [
+    {
+     "k": "intraday",
+     "h": 400,
+     "bodyH": 361,
+     "contentH": 52,
+     "blank": 310,
+     "scroll": false,
+     "visibleBar": true,
+     "top": 2399,
+     "left": 261
+    },
+    {
+     "k": "open",
+     "h": 400,
+     "bodyH": 361,
+     "contentH": 259,
+     "blank": 102,
+     "scroll": false,
+     "visibleBar": true,
+     "top": 2399,
+     "left": 838
+    },
+    {
+     "k": "gap",
+     "h": 400,
+     "bodyH": 361,
+     "contentH": 620,
+     "blank": 0,
+     "scroll": true,
+     "visibleBar": true,
+     "top": 2811,
+     "left": 261
+    },
+    {
+     "k": "resonance",
+     "h": 400,
+     "bodyH": 361,
+     "contentH": 40,
+     "blank": 322,
+     "scroll": false,
+     "visibleBar": true,
+     "top": 2811,
+     "left": 838
+    }
+   ],
+   "attrOpen": {
+    "boardH": [
+     306.5,
+     306.5,
+     306.5,
+     306.5,
+     306.5
+    ],
+    "changed": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "panel": 1
+   },
+   "errs": 0
+  },
+  "before-desk-1920-dark": {
+   "docOverflowX": 0,
+   "groups": {
+    "board": {
+     "n": 5,
+     "h": [
+      183,
+      183,
+      183,
+      183,
+      183
+     ],
+     "hDiff": 0,
+     "w": [
+      331.3
+     ],
+     "blank": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "blankMax": 0,
+     "stateWrap": [],
+     "footWrap": [],
+     "overflowX": [],
+     "clip": []
+    },
+    "observe": {
+     "n": 2,
+     "h": [
+      217,
+      217
+     ],
+     "hDiff": 0,
+     "w": [
+      331.3
+     ],
+     "blank": [
+      28,
+      0
+     ],
+     "blankMax": 28,
+     "stateWrap": [
+      "META"
+     ],
+     "footWrap": [],
+     "overflowX": [],
+     "clip": []
+    },
+    "reference": {
+     "n": 1,
+     "h": [
+      217
+     ],
+     "hDiff": 0,
+     "w": [
+      331.3
+     ],
+     "blank": [
+      0
+     ],
+     "blankMax": 0,
+     "stateWrap": [
+      "INTC"
+     ],
+     "footWrap": [],
+     "overflowX": [],
+     "clip": []
+    },
+    "hold": {
+     "n": 4,
+     "h": [
+      159,
+      159,
+      159,
+      159
+     ],
+     "hDiff": 0,
+     "w": [
+      331.3
+     ],
+     "blank": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "blankMax": 0,
+     "stateWrap": [],
+     "footWrap": [],
+     "overflowX": [],
+     "clip": []
+    }
+   },
+   "cols": {
+    "mainH": 1782,
+    "railH": 465,
+    "diff": 1317,
+    "side": "two"
+   },
+   "radar": [
+    {
+     "k": "intraday",
+     "h": 400,
+     "bodyH": 361,
+     "contentH": 68,
+     "blank": 293,
+     "scroll": false,
+     "visibleBar": true,
+     "top": 2184,
+     "left": 389
+    },
+    {
+     "k": "open",
+     "h": 400,
+     "bodyH": 361,
+     "contentH": 307,
+     "blank": 54,
+     "scroll": false,
+     "visibleBar": true,
+     "top": 2184,
+     "left": 734
+    },
+    {
+     "k": "gap",
+     "h": 400,
+     "bodyH": 361,
+     "contentH": 620,
+     "blank": 0,
+     "scroll": true,
+     "visibleBar": true,
+     "top": 2184,
+     "left": 1078
+    },
+    {
+     "k": "resonance",
+     "h": 400,
+     "bodyH": 361,
+     "contentH": 40,
+     "blank": 322,
+     "scroll": false,
+     "visibleBar": true,
+     "top": 2184,
+     "left": 1423
+    }
+   ],
+   "attrOpen": {
+    "boardH": [
+     306.5,
+     306.5,
+     306.5,
+     306.5,
+     306.5
+    ],
+    "changed": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "panel": 1
+   },
+   "errs": 0
+  },
+  "before-desk-390-dark": {
+   "docOverflowX": 0,
+   "groups": {
+    "board": {
+     "n": 5,
+     "h": [
+      183,
+      183,
+      183,
+      183,
+      183
+     ],
+     "hDiff": 0,
+     "w": [
+      332
+     ],
+     "blank": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "blankMax": 0,
+     "stateWrap": [],
+     "footWrap": [],
+     "overflowX": [],
+     "clip": []
+    },
+    "observe": {
+     "n": 2,
+     "h": [
+      217,
+      217
+     ],
+     "hDiff": 0,
+     "w": [
+      332
+     ],
+     "blank": [
+      28,
+      0
+     ],
+     "blankMax": 28,
+     "stateWrap": [
+      "META"
+     ],
+     "footWrap": [],
+     "overflowX": [],
+     "clip": []
+    },
+    "reference": {
+     "n": 1,
+     "h": [
+      217
+     ],
+     "hDiff": 0,
+     "w": [
+      332
+     ],
+     "blank": [
+      0
+     ],
+     "blankMax": 0,
+     "stateWrap": [
+      "INTC"
+     ],
+     "footWrap": [],
+     "overflowX": [],
+     "clip": []
+    },
+    "hold": {
+     "n": 4,
+     "h": [
+      159,
+      159,
+      159,
+      159
+     ],
+     "hDiff": 0,
+     "w": [
+      332
+     ],
+     "blank": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "blankMax": 0,
+     "stateWrap": [],
+     "footWrap": [],
+     "overflowX": [],
+     "clip": []
+    }
+   },
+   "cols": {
+    "mainH": 3260,
+    "railH": 509,
+    "diff": 2751,
+    "side": "stacked"
+   },
+   "radar": [
+    {
+     "k": "intraday",
+     "h": 108,
+     "bodyH": 68,
+     "contentH": 68,
+     "blank": 0,
+     "scroll": false,
+     "visibleBar": true,
+     "top": 4455,
+     "left": 29
+    },
+    {
+     "k": "open",
+     "h": 347,
+     "bodyH": 307,
+     "contentH": 307,
+     "blank": 0,
+     "scroll": false,
+     "visibleBar": true,
+     "top": 4575,
+     "left": 29
+    },
+    {
+     "k": "gap",
+     "h": 400,
+     "bodyH": 361,
+     "contentH": 620,
+     "blank": 0,
+     "scroll": true,
+     "visibleBar": true,
+     "top": 4933,
+     "left": 29
+    },
+    {
+     "k": "resonance",
+     "h": 79,
+     "bodyH": 40,
+     "contentH": 40,
+     "blank": 1,
+     "scroll": false,
+     "visibleBar": true,
+     "top": 5345,
+     "left": 29
+    }
+   ],
+   "attrOpen": {
+    "boardH": [
+     306.5,
+     306.5,
+     306.5,
+     306.5,
+     306.5
+    ],
+    "changed": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "panel": 1
+   },
+   "errs": 0
+  },
+  "before-desk-1440-light": {
+   "docOverflowX": 0,
+   "groups": {
+    "board": {
+     "n": 5,
+     "h": [
+      183,
+      183,
+      183,
+      183,
+      183
+     ],
+     "hDiff": 0,
+     "w": [
+      390
+     ],
+     "blank": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "blankMax": 0,
+     "stateWrap": [],
+     "footWrap": [],
+     "overflowX": [],
+     "clip": []
+    },
+    "observe": {
+     "n": 2,
+     "h": [
+      217,
+      217
+     ],
+     "hDiff": 0,
+     "w": [
+      390
+     ],
+     "blank": [
+      28,
+      0
+     ],
+     "blankMax": 28,
+     "stateWrap": [
+      "META"
+     ],
+     "footWrap": [],
+     "overflowX": [],
+     "clip": []
+    },
+    "reference": {
+     "n": 1,
+     "h": [
+      217
+     ],
+     "hDiff": 0,
+     "w": [
+      390
+     ],
+     "blank": [
+      0
+     ],
+     "blankMax": 0,
+     "stateWrap": [
+      "INTC"
+     ],
+     "footWrap": [],
+     "overflowX": [],
+     "clip": []
+    },
+    "hold": {
+     "n": 4,
+     "h": [
+      159,
+      159,
+      159,
+      159
+     ],
+     "hDiff": 0,
+     "w": [
+      390
+     ],
+     "blank": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "blankMax": 0,
+     "stateWrap": [],
+     "footWrap": [],
+     "overflowX": [],
+     "clip": []
+    }
+   },
+   "cols": {
+    "mainH": 1997,
+    "railH": 465,
+    "diff": 1532,
+    "side": "two"
+   },
+   "radar": [
+    {
+     "k": "intraday",
+     "h": 400,
+     "bodyH": 361,
+     "contentH": 52,
+     "blank": 310,
+     "scroll": false,
+     "visibleBar": true,
+     "top": 2399,
+     "left": 261
+    },
+    {
+     "k": "open",
+     "h": 400,
+     "bodyH": 361,
+     "contentH": 259,
+     "blank": 102,
+     "scroll": false,
+     "visibleBar": true,
+     "top": 2399,
+     "left": 838
+    },
+    {
+     "k": "gap",
+     "h": 400,
+     "bodyH": 361,
+     "contentH": 620,
+     "blank": 0,
+     "scroll": true,
+     "visibleBar": true,
+     "top": 2811,
+     "left": 261
+    },
+    {
+     "k": "resonance",
+     "h": 400,
+     "bodyH": 361,
+     "contentH": 40,
+     "blank": 322,
+     "scroll": false,
+     "visibleBar": true,
+     "top": 2811,
+     "left": 838
+    }
+   ],
+   "attrOpen": {
+    "boardH": [
+     306.5,
+     306.5,
+     306.5,
+     306.5,
+     306.5
+    ],
+    "changed": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "panel": 1
+   },
+   "errs": 0
+  },
+  "before-desk-390-light": {
+   "docOverflowX": 0,
+   "groups": {
+    "board": {
+     "n": 5,
+     "h": [
+      183,
+      183,
+      183,
+      183,
+      183
+     ],
+     "hDiff": 0,
+     "w": [
+      332
+     ],
+     "blank": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "blankMax": 0,
+     "stateWrap": [],
+     "footWrap": [],
+     "overflowX": [],
+     "clip": []
+    },
+    "observe": {
+     "n": 2,
+     "h": [
+      217,
+      217
+     ],
+     "hDiff": 0,
+     "w": [
+      332
+     ],
+     "blank": [
+      28,
+      0
+     ],
+     "blankMax": 28,
+     "stateWrap": [
+      "META"
+     ],
+     "footWrap": [],
+     "overflowX": [],
+     "clip": []
+    },
+    "reference": {
+     "n": 1,
+     "h": [
+      217
+     ],
+     "hDiff": 0,
+     "w": [
+      332
+     ],
+     "blank": [
+      0
+     ],
+     "blankMax": 0,
+     "stateWrap": [
+      "INTC"
+     ],
+     "footWrap": [],
+     "overflowX": [],
+     "clip": []
+    },
+    "hold": {
+     "n": 4,
+     "h": [
+      159,
+      159,
+      159,
+      159
+     ],
+     "hDiff": 0,
+     "w": [
+      332
+     ],
+     "blank": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "blankMax": 0,
+     "stateWrap": [],
+     "footWrap": [],
+     "overflowX": [],
+     "clip": []
+    }
+   },
+   "cols": {
+    "mainH": 3260,
+    "railH": 509,
+    "diff": 2751,
+    "side": "stacked"
+   },
+   "radar": [
+    {
+     "k": "intraday",
+     "h": 108,
+     "bodyH": 68,
+     "contentH": 68,
+     "blank": 0,
+     "scroll": false,
+     "visibleBar": true,
+     "top": 4455,
+     "left": 29
+    },
+    {
+     "k": "open",
+     "h": 347,
+     "bodyH": 307,
+     "contentH": 307,
+     "blank": 0,
+     "scroll": false,
+     "visibleBar": true,
+     "top": 4575,
+     "left": 29
+    },
+    {
+     "k": "gap",
+     "h": 400,
+     "bodyH": 361,
+     "contentH": 620,
+     "blank": 0,
+     "scroll": true,
+     "visibleBar": true,
+     "top": 4933,
+     "left": 29
+    },
+    {
+     "k": "resonance",
+     "h": 79,
+     "bodyH": 40,
+     "contentH": 40,
+     "blank": 1,
+     "scroll": false,
+     "visibleBar": true,
+     "top": 5345,
+     "left": 29
+    }
+   ],
+   "attrOpen": {
+    "boardH": [
+     306.5,
+     306.5,
+     306.5,
+     306.5,
+     306.5
+    ],
+    "changed": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "panel": 1
+   },
+   "errs": 0
+  },
+  "before-two-1440-dark": {
+   "docOverflowX": 0,
+   "groups": {
+    "board": {
+     "n": 2,
+     "h": [
+      183,
+      183
+     ],
+     "hDiff": 0,
+     "w": [
+      390
+     ],
+     "blank": [
+      0,
+      0
+     ],
+     "blankMax": 0,
+     "stateWrap": [],
+     "footWrap": [],
+     "overflowX": [],
+     "clip": []
+    },
+    "hold": {
+     "n": 1,
+     "h": [
+      159
+     ],
+     "hDiff": 0,
+     "w": [
+      390
+     ],
+     "blank": [
+      0
+     ],
+     "blankMax": 0,
+     "stateWrap": [],
+     "footWrap": [],
+     "overflowX": [],
+     "clip": []
+    }
+   },
+   "cols": {
+    "mainH": 918,
+    "railH": 257,
+    "diff": 662,
+    "side": "two"
+   },
+   "radar": [
+    {
+     "k": "intraday",
+     "h": 79,
+     "bodyH": 40,
+     "contentH": 40,
+     "blank": 1,
+     "scroll": false,
+     "visibleBar": true,
+     "top": 1295,
+     "left": 261
+    },
+    {
+     "k": "open",
+     "h": 79,
+     "bodyH": 40,
+     "contentH": 40,
+     "blank": 1,
+     "scroll": false,
+     "visibleBar": true,
+     "top": 1295,
+     "left": 838
+    },
+    {
+     "k": "gap",
+     "h": 79,
+     "bodyH": 40,
+     "contentH": 40,
+     "blank": 1,
+     "scroll": false,
+     "visibleBar": true,
+     "top": 1386,
+     "left": 261
+    },
+    {
+     "k": "resonance",
+     "h": 79,
+     "bodyH": 40,
+     "contentH": 40,
+     "blank": 1,
+     "scroll": false,
+     "visibleBar": true,
+     "top": 1386,
+     "left": 838
+    }
+   ],
+   "attrOpen": {
+    "boardH": [
+     306.5,
+     306.5
+    ],
+    "changed": [
+     0,
+     1
+    ],
+    "panel": 1
+   },
+   "errs": 0
+  },
+  "before-sparse-1440-dark": {
+   "docOverflowX": 0,
+   "groups": {
+    "board": {
+     "n": 1,
+     "h": [
+      183
+     ],
+     "hDiff": 0,
+     "w": [
+      390
+     ],
+     "blank": [
+      0
+     ],
+     "blankMax": 0,
+     "stateWrap": [],
+     "footWrap": [],
+     "overflowX": [],
+     "clip": []
+    },
+    "hold": {
+     "n": 1,
+     "h": [
+      159
+     ],
+     "hDiff": 0,
+     "w": [
+      390
+     ],
+     "blank": [
+      0
+     ],
+     "blankMax": 0,
+     "stateWrap": [],
+     "footWrap": [],
+     "overflowX": [],
+     "clip": []
+    }
+   },
+   "cols": {
+    "mainH": 657,
+    "railH": 257,
+    "diff": 401,
+    "side": "two"
+   },
+   "radar": [
+    {
+     "k": "intraday",
+     "h": 79,
+     "bodyH": 40,
+     "contentH": 40,
+     "blank": 1,
+     "scroll": false,
+     "visibleBar": true,
+     "top": 1051,
+     "left": 261
+    },
+    {
+     "k": "open",
+     "h": 79,
+     "bodyH": 40,
+     "contentH": 40,
+     "blank": 1,
+     "scroll": false,
+     "visibleBar": true,
+     "top": 1051,
+     "left": 838
+    },
+    {
+     "k": "gap",
+     "h": 79,
+     "bodyH": 40,
+     "contentH": 40,
+     "blank": 1,
+     "scroll": false,
+     "visibleBar": true,
+     "top": 1142,
+     "left": 261
+    },
+    {
+     "k": "resonance",
+     "h": 79,
+     "bodyH": 40,
+     "contentH": 40,
+     "blank": 1,
+     "scroll": false,
+     "visibleBar": true,
+     "top": 1142,
+     "left": 838
+    }
+   ],
+   "attrOpen": {
+    "boardH": [
+     306.5
+    ],
+    "changed": [
+     0
+    ],
+    "panel": 1
+   },
+   "errs": 0
+  },
+  "before-crowd-1440-dark": {
+   "docOverflowX": 0,
+   "groups": {
+    "board": {
+     "n": 5,
+     "h": [
+      183,
+      183,
+      183,
+      183,
+      183
+     ],
+     "hDiff": 0,
+     "w": [
+      390
+     ],
+     "blank": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "blankMax": 0,
+     "stateWrap": [],
+     "footWrap": [],
+     "overflowX": [],
+     "clip": []
+    },
+    "observe": {
+     "n": 2,
+     "h": [
+      217,
+      217
+     ],
+     "hDiff": 0,
+     "w": [
+      390
+     ],
+     "blank": [
+      0,
+      0
+     ],
+     "blankMax": 0,
+     "stateWrap": [
+      "TSLA",
+      "META"
+     ],
+     "footWrap": [],
+     "overflowX": [],
+     "clip": []
+    },
+    "reference": {
+     "n": 1,
+     "h": [
+      217
+     ],
+     "hDiff": 0,
+     "w": [
+      390
+     ],
+     "blank": [
+      0
+     ],
+     "blankMax": 0,
+     "stateWrap": [
+      "INTC"
+     ],
+     "footWrap": [],
+     "overflowX": [],
+     "clip": []
+    },
+    "hold": {
+     "n": 4,
+     "h": [
+      183,
+      183,
+      183,
+      183
+     ],
+     "hDiff": 0,
+     "w": [
+      390
+     ],
+     "blank": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "blankMax": 0,
+     "stateWrap": [
+      "TSLA",
+      "ARM",
+      "COIN",
+      "PLTR"
+     ],
+     "footWrap": [],
+     "overflowX": [],
+     "clip": []
+    }
+   },
+   "cols": {
+    "mainH": 2045,
+    "railH": 521,
+    "diff": 1524,
+    "side": "two"
+   },
+   "radar": [
+    {
+     "k": "intraday",
+     "h": 400,
+     "bodyH": 361,
+     "contentH": 52,
+     "blank": 310,
+     "scroll": false,
+     "visibleBar": true,
+     "top": 2447,
+     "left": 261
+    },
+    {
+     "k": "open",
+     "h": 400,
+     "bodyH": 361,
+     "contentH": 259,
+     "blank": 102,
+     "scroll": false,
+     "visibleBar": true,
+     "top": 2447,
+     "left": 838
+    },
+    {
+     "k": "gap",
+     "h": 400,
+     "bodyH": 361,
+     "contentH": 620,
+     "blank": 0,
+     "scroll": true,
+     "visibleBar": true,
+     "top": 2859,
+     "left": 261
+    },
+    {
+     "k": "resonance",
+     "h": 400,
+     "bodyH": 361,
+     "contentH": 40,
+     "blank": 322,
+     "scroll": false,
+     "visibleBar": true,
+     "top": 2859,
+     "left": 838
+    }
+   ],
+   "attrOpen": {
+    "boardH": [
+     306.5,
+     306.5,
+     306.5,
+     306.5,
+     306.5
+    ],
+    "changed": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "panel": 1
+   },
+   "errs": 0
+  },
+  "before-crowd-1280-dark": {
+   "docOverflowX": 0,
+   "groups": {
+    "board": {
+     "n": 5,
+     "h": [
+      211,
+      211,
+      211,
+      211,
+      211
+     ],
+     "hDiff": 0,
+     "w": [
+      310
+     ],
+     "blank": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "blankMax": 0,
+     "stateWrap": [
+      "NVDA",
+      "AMD",
+      "AVGO",
+      "MU",
+      "ORCL"
+     ],
+     "footWrap": [],
+     "overflowX": [],
+     "clip": []
+    },
+    "observe": {
+     "n": 2,
+     "h": [
+      245,
+      245
+     ],
+     "hDiff": 0,
+     "w": [
+      310
+     ],
+     "blank": [
+      28,
+      0
+     ],
+     "blankMax": 28,
+     "stateWrap": [
+      "TSLA",
+      "META"
+     ],
+     "footWrap": [],
+     "overflowX": [],
+     "clip": []
+    },
+    "reference": {
+     "n": 1,
+     "h": [
+      217
+     ],
+     "hDiff": 0,
+     "w": [
+      310
+     ],
+     "blank": [
+      0
+     ],
+     "blankMax": 0,
+     "stateWrap": [
+      "INTC"
+     ],
+     "footWrap": [],
+     "overflowX": [],
+     "clip": []
+    },
+    "hold": {
+     "n": 4,
+     "h": [
+      187,
+      187,
+      187,
+      187
+     ],
+     "hDiff": 0,
+     "w": [
+      310
+     ],
+     "blank": [
+      0,
+      4,
+      4,
+      4
+     ],
+     "blankMax": 4,
+     "stateWrap": [
+      "TSLA",
+      "ARM",
+      "COIN",
+      "PLTR"
+     ],
+     "footWrap": [],
+     "overflowX": [],
+     "clip": []
+    }
+   },
+   "cols": {
+    "mainH": 2165,
+    "railH": 521,
+    "diff": 1644,
+    "side": "two"
+   },
+   "radar": [
+    {
+     "k": "intraday",
+     "h": 400,
+     "bodyH": 361,
+     "contentH": 52,
+     "blank": 310,
+     "scroll": false,
+     "visibleBar": true,
+     "top": 2584,
+     "left": 261
+    },
+    {
+     "k": "open",
+     "h": 400,
+     "bodyH": 361,
+     "contentH": 259,
+     "blank": 102,
+     "scroll": false,
+     "visibleBar": true,
+     "top": 2584,
+     "left": 758
+    },
+    {
+     "k": "gap",
+     "h": 400,
+     "bodyH": 361,
+     "contentH": 620,
+     "blank": 0,
+     "scroll": true,
+     "visibleBar": true,
+     "top": 2996,
+     "left": 261
+    },
+    {
+     "k": "resonance",
+     "h": 400,
+     "bodyH": 361,
+     "contentH": 40,
+     "blank": 322,
+     "scroll": false,
+     "visibleBar": true,
+     "top": 2996,
+     "left": 758
+    }
+   ],
+   "attrOpen": {
+    "boardH": [
+     370.5,
+     370.5,
+     370.5,
+     370.5,
+     370.5
+    ],
+    "changed": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "panel": 1
+   },
+   "errs": 0
+  },
+  "before-crowd-390-dark": {
+   "docOverflowX": 0,
+   "groups": {
+    "board": {
+     "n": 5,
+     "h": [
+      211,
+      211,
+      211,
+      211,
+      211
+     ],
+     "hDiff": 0,
+     "w": [
+      332
+     ],
+     "blank": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "blankMax": 0,
+     "stateWrap": [
+      "NVDA",
+      "AMD",
+      "AVGO",
+      "MU",
+      "ORCL"
+     ],
+     "footWrap": [],
+     "overflowX": [],
+     "clip": []
+    },
+    "observe": {
+     "n": 2,
+     "h": [
+      245,
+      245
+     ],
+     "hDiff": 0,
+     "w": [
+      332
+     ],
+     "blank": [
+      28,
+      0
+     ],
+     "blankMax": 28,
+     "stateWrap": [
+      "TSLA",
+      "META"
+     ],
+     "footWrap": [],
+     "overflowX": [],
+     "clip": []
+    },
+    "reference": {
+     "n": 1,
+     "h": [
+      217
+     ],
+     "hDiff": 0,
+     "w": [
+      332
+     ],
+     "blank": [
+      0
+     ],
+     "blankMax": 0,
+     "stateWrap": [
+      "INTC"
+     ],
+     "footWrap": [],
+     "overflowX": [],
+     "clip": []
+    },
+    "hold": {
+     "n": 4,
+     "h": [
+      183,
+      183,
+      183,
+      183
+     ],
+     "hDiff": 0,
+     "w": [
+      332
+     ],
+     "blank": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "blankMax": 0,
+     "stateWrap": [
+      "TSLA",
+      "ARM",
+      "COIN",
+      "PLTR"
+     ],
+     "footWrap": [],
+     "overflowX": [],
+     "clip": []
+    }
+   },
+   "cols": {
+    "mainH": 3552,
+    "railH": 581,
+    "diff": 2971,
+    "side": "stacked"
+   },
+   "radar": [
+    {
+     "k": "intraday",
+     "h": 108,
+     "bodyH": 68,
+     "contentH": 68,
+     "blank": 0,
+     "scroll": false,
+     "visibleBar": true,
+     "top": 4819,
+     "left": 29
+    },
+    {
+     "k": "open",
+     "h": 347,
+     "bodyH": 307,
+     "contentH": 307,
+     "blank": 0,
+     "scroll": false,
+     "visibleBar": true,
+     "top": 4939,
+     "left": 29
+    },
+    {
+     "k": "gap",
+     "h": 400,
+     "bodyH": 361,
+     "contentH": 620,
+     "blank": 0,
+     "scroll": true,
+     "visibleBar": true,
+     "top": 5297,
+     "left": 29
+    },
+    {
+     "k": "resonance",
+     "h": 79,
+     "bodyH": 40,
+     "contentH": 40,
+     "blank": 1,
+     "scroll": false,
+     "visibleBar": true,
+     "top": 5709,
+     "left": 29
+    }
+   ],
+   "attrOpen": {
+    "boardH": [
+     334.5,
+     334.5,
+     334.5,
+     334.5,
+     334.5
+    ],
+    "changed": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "panel": 1
+   },
+   "errs": 0
+  }
+ },
+ "after": {
+  "after-crowd-1440-dark": {
+   "docOverflowX": 0,
+   "groups": {
+    "board": {
+     "n": 5,
+     "h": [
+      53,
+      53,
+      53,
+      53,
+      53
+     ],
+     "hDiff": 0,
+     "w": [
+      814
+     ],
+     "blank": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "blankMax": 0,
+     "stateWrap": [
+      "NVDA",
+      "AMD",
+      "AVGO",
+      "MU",
+      "ORCL"
+     ],
+     "footWrap": [],
+     "overflowX": [],
+     "clip": [],
+     "barEnds": [
+      "365..333",
+      "373..341"
+     ]
+    },
+    "observe": {
+     "n": 2,
+     "h": [
+      53,
+      53
+     ],
+     "hDiff": 0,
+     "w": [
+      814
+     ],
+     "blank": [
+      0,
+      0
+     ],
+     "blankMax": 0,
+     "stateWrap": [
+      "TSLA",
+      "META"
+     ],
+     "footWrap": [],
+     "overflowX": [],
+     "clip": [],
+     "barEnds": [
+      "365..333"
+     ]
+    },
+    "reference": {
+     "n": 1,
+     "h": [
+      53
+     ],
+     "hDiff": 0,
+     "w": [
+      814
+     ],
+     "blank": [
+      0
+     ],
+     "blankMax": 0,
+     "stateWrap": [
+      "INTC"
+     ],
+     "footWrap": [],
+     "overflowX": [],
+     "clip": [],
+     "barEnds": [
+      "365..333"
+     ]
+    },
+    "hold": {
+     "n": 4,
+     "h": [
+      53,
+      53,
+      53,
+      53
+     ],
+     "hDiff": 0,
+     "w": [
+      814
+     ],
+     "blank": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "blankMax": 0,
+     "stateWrap": [
+      "TSLA",
+      "ARM",
+      "COIN",
+      "PLTR"
+     ],
+     "footWrap": [],
+     "overflowX": [],
+     "clip": [],
+     "barEnds": [
+      "365..333"
+     ]
+    }
+   },
+   "cols": {
+    "mainH": 1254,
+    "railH": 1571,
+    "diff": -317,
+    "side": "two"
+   },
+   "radar": [
+    {
+     "k": "intraday",
+     "h": 108,
+     "bodyH": 68,
+     "contentH": 68,
+     "blank": 0,
+     "scroll": false,
+     "visibleBar": true,
+     "top": 923,
+     "left": 1089
+    },
+    {
+     "k": "open",
+     "h": 347,
+     "bodyH": 307,
+     "contentH": 307,
+     "blank": 0,
+     "scroll": false,
+     "visibleBar": true,
+     "top": 1043,
+     "left": 1089
+    },
+    {
+     "k": "gap",
+     "h": 400,
+     "bodyH": 361,
+     "contentH": 620,
+     "blank": 0,
+     "scroll": true,
+     "visibleBar": true,
+     "top": 1401,
+     "left": 1089
+    },
+    {
+     "k": "resonance",
+     "h": 79,
+     "bodyH": 40,
+     "contentH": 40,
+     "blank": 1,
+     "scroll": false,
+     "visibleBar": true,
+     "top": 1813,
+     "left": 1089
+    }
+   ],
+   "attrOpen": {
+    "boardH": [
+     53,
+     53,
+     53,
+     53,
+     53
+    ],
+    "changed": [],
+    "panel": 1
+   },
+   "errs": 0
+  },
+  "after-crowd-1280-dark": {
+   "docOverflowX": 0,
+   "groups": {
+    "board": {
+     "n": 5,
+     "h": [
+      97,
+      97,
+      97,
+      97,
+      97
+     ],
+     "hDiff": 0,
+     "w": [
+      654
+     ],
+     "blank": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "blankMax": 0,
+     "stateWrap": [],
+     "footWrap": [],
+     "overflowX": [],
+     "clip": [],
+     "barEnds": [
+      "97..225",
+      "105..233"
+     ]
+    },
+    "observe": {
+     "n": 2,
+     "h": [
+      97,
+      97
+     ],
+     "hDiff": 0,
+     "w": [
+      654
+     ],
+     "blank": [
+      0,
+      0
+     ],
+     "blankMax": 0,
+     "stateWrap": [],
+     "footWrap": [],
+     "overflowX": [],
+     "clip": [],
+     "barEnds": [
+      "97..225"
+     ]
+    },
+    "reference": {
+     "n": 1,
+     "h": [
+      97
+     ],
+     "hDiff": 0,
+     "w": [
+      654
+     ],
+     "blank": [
+      0
+     ],
+     "blankMax": 0,
+     "stateWrap": [],
+     "footWrap": [],
+     "overflowX": [],
+     "clip": [],
+     "barEnds": [
+      "97..225"
+     ]
+    },
+    "hold": {
+     "n": 4,
+     "h": [
+      97,
+      97,
+      97,
+      97
+     ],
+     "hDiff": 0,
+     "w": [
+      654
+     ],
+     "blank": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "blankMax": 0,
+     "stateWrap": [],
+     "footWrap": [],
+     "overflowX": [],
+     "clip": [],
+     "barEnds": [
+      "97..225"
+     ]
+    }
+   },
+   "cols": {
+    "mainH": 1782,
+    "railH": 1571,
+    "diff": 211,
+    "side": "two"
+   },
+   "radar": [
+    {
+     "k": "intraday",
+     "h": 108,
+     "bodyH": 68,
+     "contentH": 68,
+     "blank": 0,
+     "scroll": false,
+     "visibleBar": true,
+     "top": 940,
+     "left": 929
+    },
+    {
+     "k": "open",
+     "h": 347,
+     "bodyH": 307,
+     "contentH": 307,
+     "blank": 0,
+     "scroll": false,
+     "visibleBar": true,
+     "top": 1060,
+     "left": 929
+    },
+    {
+     "k": "gap",
+     "h": 400,
+     "bodyH": 361,
+     "contentH": 620,
+     "blank": 0,
+     "scroll": true,
+     "visibleBar": true,
+     "top": 1418,
+     "left": 929
+    },
+    {
+     "k": "resonance",
+     "h": 79,
+     "bodyH": 40,
+     "contentH": 40,
+     "blank": 1,
+     "scroll": false,
+     "visibleBar": true,
+     "top": 1830,
+     "left": 929
+    }
+   ],
+   "attrOpen": {
+    "boardH": [
+     97,
+     97,
+     97,
+     97,
+     97
+    ],
+    "changed": [],
+    "panel": 1
+   },
+   "errs": 0
+  },
+  "after-crowd-390-dark": {
+   "docOverflowX": 0,
+   "groups": {
+    "board": {
+     "n": 5,
+     "h": [
+      121,
+      121,
+      121,
+      121,
+      121
+     ],
+     "hDiff": 0,
+     "w": [
+      356
+     ],
+     "blank": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "blankMax": 0,
+     "stateWrap": [
+      "NVDA",
+      "AMD",
+      "AVGO",
+      "MU",
+      "ORCL"
+     ],
+     "footWrap": [],
+     "overflowX": [],
+     "clip": [],
+     "barEnds": [
+      "97..97",
+      "105..105"
+     ]
+    },
+    "observe": {
+     "n": 2,
+     "h": [
+      121,
+      121
+     ],
+     "hDiff": 0,
+     "w": [
+      356
+     ],
+     "blank": [
+      0,
+      0
+     ],
+     "blankMax": 0,
+     "stateWrap": [
+      "TSLA",
+      "META"
+     ],
+     "footWrap": [],
+     "overflowX": [],
+     "clip": [],
+     "barEnds": [
+      "97..97"
+     ]
+    },
+    "reference": {
+     "n": 1,
+     "h": [
+      121
+     ],
+     "hDiff": 0,
+     "w": [
+      356
+     ],
+     "blank": [
+      0
+     ],
+     "blankMax": 0,
+     "stateWrap": [
+      "INTC"
+     ],
+     "footWrap": [],
+     "overflowX": [],
+     "clip": [],
+     "barEnds": [
+      "97..97"
+     ]
+    },
+    "hold": {
+     "n": 4,
+     "h": [
+      121,
+      121,
+      121,
+      121
+     ],
+     "hDiff": 0,
+     "w": [
+      356
+     ],
+     "blank": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "blankMax": 0,
+     "stateWrap": [
+      "TSLA",
+      "ARM",
+      "COIN",
+      "PLTR"
+     ],
+     "footWrap": [],
+     "overflowX": [],
+     "clip": [],
+     "barEnds": [
+      "97..97"
+     ]
+    }
+   },
+   "cols": {
+    "mainH": 2382,
+    "railH": 1631,
+    "diff": 751,
+    "side": "stacked"
+   },
+   "radar": [
+    {
+     "k": "intraday",
+     "h": 108,
+     "bodyH": 68,
+     "contentH": 68,
+     "blank": 0,
+     "scroll": false,
+     "visibleBar": true,
+     "top": 3649,
+     "left": 29
+    },
+    {
+     "k": "open",
+     "h": 347,
+     "bodyH": 307,
+     "contentH": 307,
+     "blank": 0,
+     "scroll": false,
+     "visibleBar": true,
+     "top": 3769,
+     "left": 29
+    },
+    {
+     "k": "gap",
+     "h": 400,
+     "bodyH": 361,
+     "contentH": 620,
+     "blank": 0,
+     "scroll": true,
+     "visibleBar": true,
+     "top": 4127,
+     "left": 29
+    },
+    {
+     "k": "resonance",
+     "h": 79,
+     "bodyH": 40,
+     "contentH": 40,
+     "blank": 1,
+     "scroll": false,
+     "visibleBar": true,
+     "top": 4539,
+     "left": 29
+    }
+   ],
+   "attrOpen": {
+    "boardH": [
+     121,
+     121,
+     121,
+     121,
+     121
+    ],
+    "changed": [],
+    "panel": 1
+   },
+   "errs": 0
+  },
+  "after-desk-1180-dark": {
+   "docOverflowX": 0,
+   "groups": {
+    "board": {
+     "n": 5,
+     "h": [
+      53,
+      53,
+      53,
+      53,
+      53
+     ],
+     "hDiff": 0,
+     "w": [
+      906
+     ],
+     "blank": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "blankMax": 0,
+     "stateWrap": [
+      "NVDA",
+      "AMD",
+      "AVGO",
+      "MU",
+      "ORCL"
+     ],
+     "footWrap": [],
+     "overflowX": [],
+     "clip": [],
+     "barEnds": [
+      "365..333"
+     ]
+    },
+    "observe": {
+     "n": 2,
+     "h": [
+      53,
+      53
+     ],
+     "hDiff": 0,
+     "w": [
+      906
+     ],
+     "blank": [
+      0,
+      0
+     ],
+     "blankMax": 0,
+     "stateWrap": [
+      "TSLA",
+      "META"
+     ],
+     "footWrap": [],
+     "overflowX": [],
+     "clip": [],
+     "barEnds": [
+      "365..333"
+     ]
+    },
+    "reference": {
+     "n": 1,
+     "h": [
+      53
+     ],
+     "hDiff": 0,
+     "w": [
+      906
+     ],
+     "blank": [
+      0
+     ],
+     "blankMax": 0,
+     "stateWrap": [
+      "INTC"
+     ],
+     "footWrap": [],
+     "overflowX": [],
+     "clip": [],
+     "barEnds": [
+      "365..333"
+     ]
+    },
+    "hold": {
+     "n": 4,
+     "h": [
+      53,
+      53,
+      53,
+      53
+     ],
+     "hDiff": 0,
+     "w": [
+      906
+     ],
+     "blank": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "blankMax": 0,
+     "stateWrap": [
+      "TSLA",
+      "COIN",
+      "ARM",
+      "PLTR"
+     ],
+     "footWrap": [],
+     "overflowX": [],
+     "clip": [],
+     "barEnds": [
+      "365..333"
+     ]
+    }
+   },
+   "cols": {
+    "mainH": 1232,
+    "railH": 1037,
+    "diff": 195,
+    "side": "stacked"
+   },
+   "radar": [
+    {
+     "k": "intraday",
+     "h": 91,
+     "bodyH": 52,
+     "contentH": 52,
+     "blank": 1,
+     "scroll": false,
+     "visibleBar": true,
+     "top": 2153,
+     "left": 261
+    },
+    {
+     "k": "open",
+     "h": 299,
+     "bodyH": 259,
+     "contentH": 259,
+     "blank": 0,
+     "scroll": false,
+     "visibleBar": true,
+     "top": 2256,
+     "left": 261
+    },
+    {
+     "k": "gap",
+     "h": 400,
+     "bodyH": 361,
+     "contentH": 620,
+     "blank": 0,
+     "scroll": true,
+     "visibleBar": true,
+     "top": 2153,
+     "left": 708
+    },
+    {
+     "k": "resonance",
+     "h": 79,
+     "bodyH": 40,
+     "contentH": 40,
+     "blank": 1,
+     "scroll": false,
+     "visibleBar": true,
+     "top": 2565,
+     "left": 708
+    }
+   ],
+   "attrOpen": {
+    "boardH": [
+     53,
+     53,
+     53,
+     53,
+     53
+    ],
+    "changed": [],
+    "panel": 1
+   },
+   "errs": 0
+  },
+  "after-desk-1280-dark": {
+   "docOverflowX": 0,
+   "groups": {
+    "board": {
+     "n": 5,
+     "h": [
+      97,
+      97,
+      97,
+      97,
+      97
+     ],
+     "hDiff": 0,
+     "w": [
+      654
+     ],
+     "blank": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "blankMax": 0,
+     "stateWrap": [],
+     "footWrap": [],
+     "overflowX": [],
+     "clip": [],
+     "barEnds": [
+      "97..225"
+     ]
+    },
+    "observe": {
+     "n": 2,
+     "h": [
+      97,
+      97
+     ],
+     "hDiff": 0,
+     "w": [
+      654
+     ],
+     "blank": [
+      0,
+      0
+     ],
+     "blankMax": 0,
+     "stateWrap": [],
+     "footWrap": [],
+     "overflowX": [],
+     "clip": [],
+     "barEnds": [
+      "97..225"
+     ]
+    },
+    "reference": {
+     "n": 1,
+     "h": [
+      97
+     ],
+     "hDiff": 0,
+     "w": [
+      654
+     ],
+     "blank": [
+      0
+     ],
+     "blankMax": 0,
+     "stateWrap": [],
+     "footWrap": [],
+     "overflowX": [],
+     "clip": [],
+     "barEnds": [
+      "97..225"
+     ]
+    },
+    "hold": {
+     "n": 4,
+     "h": [
+      97,
+      97,
+      97,
+      97
+     ],
+     "hDiff": 0,
+     "w": [
+      654
+     ],
+     "blank": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "blankMax": 0,
+     "stateWrap": [],
+     "footWrap": [],
+     "overflowX": [],
+     "clip": [],
+     "barEnds": [
+      "97..225"
+     ]
+    }
+   },
+   "cols": {
+    "mainH": 1782,
+    "railH": 1515,
+    "diff": 267,
+    "side": "two"
+   },
+   "radar": [
+    {
+     "k": "intraday",
+     "h": 108,
+     "bodyH": 68,
+     "contentH": 68,
+     "blank": 0,
+     "scroll": false,
+     "visibleBar": true,
+     "top": 884,
+     "left": 929
+    },
+    {
+     "k": "open",
+     "h": 347,
+     "bodyH": 307,
+     "contentH": 307,
+     "blank": 0,
+     "scroll": false,
+     "visibleBar": true,
+     "top": 1004,
+     "left": 929
+    },
+    {
+     "k": "gap",
+     "h": 400,
+     "bodyH": 361,
+     "contentH": 620,
+     "blank": 0,
+     "scroll": true,
+     "visibleBar": true,
+     "top": 1362,
+     "left": 929
+    },
+    {
+     "k": "resonance",
+     "h": 79,
+     "bodyH": 40,
+     "contentH": 40,
+     "blank": 1,
+     "scroll": false,
+     "visibleBar": true,
+     "top": 1774,
+     "left": 929
+    }
+   ],
+   "attrOpen": {
+    "boardH": [
+     97,
+     97,
+     97,
+     97,
+     97
+    ],
+    "changed": [],
+    "panel": 1
+   },
+   "errs": 0
+  },
+  "after-desk-1440-dark": {
+   "docOverflowX": 0,
+   "groups": {
+    "board": {
+     "n": 5,
+     "h": [
+      53,
+      53,
+      53,
+      53,
+      53
+     ],
+     "hDiff": 0,
+     "w": [
+      814
+     ],
+     "blank": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "blankMax": 0,
+     "stateWrap": [
+      "NVDA",
+      "AMD",
+      "AVGO",
+      "MU",
+      "ORCL"
+     ],
+     "footWrap": [],
+     "overflowX": [],
+     "clip": [],
+     "barEnds": [
+      "365..333"
+     ]
+    },
+    "observe": {
+     "n": 2,
+     "h": [
+      53,
+      53
+     ],
+     "hDiff": 0,
+     "w": [
+      814
+     ],
+     "blank": [
+      0,
+      0
+     ],
+     "blankMax": 0,
+     "stateWrap": [
+      "TSLA",
+      "META"
+     ],
+     "footWrap": [],
+     "overflowX": [],
+     "clip": [],
+     "barEnds": [
+      "365..333"
+     ]
+    },
+    "reference": {
+     "n": 1,
+     "h": [
+      53
+     ],
+     "hDiff": 0,
+     "w": [
+      814
+     ],
+     "blank": [
+      0
+     ],
+     "blankMax": 0,
+     "stateWrap": [
+      "INTC"
+     ],
+     "footWrap": [],
+     "overflowX": [],
+     "clip": [],
+     "barEnds": [
+      "365..333"
+     ]
+    },
+    "hold": {
+     "n": 4,
+     "h": [
+      53,
+      53,
+      53,
+      53
+     ],
+     "hDiff": 0,
+     "w": [
+      814
+     ],
+     "blank": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "blankMax": 0,
+     "stateWrap": [
+      "TSLA",
+      "COIN",
+      "ARM",
+      "PLTR"
+     ],
+     "footWrap": [],
+     "overflowX": [],
+     "clip": [],
+     "barEnds": [
+      "365..333"
+     ]
+    }
+   },
+   "cols": {
+    "mainH": 1254,
+    "railH": 1515,
+    "diff": -261,
+    "side": "two"
+   },
+   "radar": [
+    {
+     "k": "intraday",
+     "h": 108,
+     "bodyH": 68,
+     "contentH": 68,
+     "blank": 0,
+     "scroll": false,
+     "visibleBar": true,
+     "top": 867,
+     "left": 1089
+    },
+    {
+     "k": "open",
+     "h": 347,
+     "bodyH": 307,
+     "contentH": 307,
+     "blank": 0,
+     "scroll": false,
+     "visibleBar": true,
+     "top": 987,
+     "left": 1089
+    },
+    {
+     "k": "gap",
+     "h": 400,
+     "bodyH": 361,
+     "contentH": 620,
+     "blank": 0,
+     "scroll": true,
+     "visibleBar": true,
+     "top": 1345,
+     "left": 1089
+    },
+    {
+     "k": "resonance",
+     "h": 79,
+     "bodyH": 40,
+     "contentH": 40,
+     "blank": 1,
+     "scroll": false,
+     "visibleBar": true,
+     "top": 1757,
+     "left": 1089
+    }
+   ],
+   "attrOpen": {
+    "boardH": [
+     53,
+     53,
+     53,
+     53,
+     53
+    ],
+    "changed": [],
+    "panel": 1
+   },
+   "errs": 0
+  },
+  "after-desk-1920-dark": {
+   "docOverflowX": 0,
+   "groups": {
+    "board": {
+     "n": 5,
+     "h": [
+      53,
+      53,
+      53,
+      53,
+      53
+     ],
+     "hDiff": 0,
+     "w": [
+      1038
+     ],
+     "blank": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "blankMax": 0,
+     "stateWrap": [
+      "NVDA",
+      "AMD",
+      "AVGO",
+      "MU",
+      "ORCL"
+     ],
+     "footWrap": [],
+     "overflowX": [],
+     "clip": [],
+     "barEnds": [
+      "365..333"
+     ]
+    },
+    "observe": {
+     "n": 2,
+     "h": [
+      53,
+      53
+     ],
+     "hDiff": 0,
+     "w": [
+      1038
+     ],
+     "blank": [
+      0,
+      0
+     ],
+     "blankMax": 0,
+     "stateWrap": [
+      "TSLA",
+      "META"
+     ],
+     "footWrap": [],
+     "overflowX": [],
+     "clip": [],
+     "barEnds": [
+      "365..333"
+     ]
+    },
+    "reference": {
+     "n": 1,
+     "h": [
+      53
+     ],
+     "hDiff": 0,
+     "w": [
+      1038
+     ],
+     "blank": [
+      0
+     ],
+     "blankMax": 0,
+     "stateWrap": [
+      "INTC"
+     ],
+     "footWrap": [],
+     "overflowX": [],
+     "clip": [],
+     "barEnds": [
+      "365..333"
+     ]
+    },
+    "hold": {
+     "n": 4,
+     "h": [
+      53,
+      53,
+      53,
+      53
+     ],
+     "hDiff": 0,
+     "w": [
+      1038
+     ],
+     "blank": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "blankMax": 0,
+     "stateWrap": [
+      "TSLA",
+      "COIN",
+      "ARM",
+      "PLTR"
+     ],
+     "footWrap": [],
+     "overflowX": [],
+     "clip": [],
+     "barEnds": [
+      "365..333"
+     ]
+    }
+   },
+   "cols": {
+    "mainH": 1232,
+    "railH": 1515,
+    "diff": -283,
+    "side": "two"
+   },
+   "radar": [
+    {
+     "k": "intraday",
+     "h": 108,
+     "bodyH": 68,
+     "contentH": 68,
+     "blank": 0,
+     "scroll": false,
+     "visibleBar": true,
+     "top": 867,
+     "left": 1441
+    },
+    {
+     "k": "open",
+     "h": 347,
+     "bodyH": 307,
+     "contentH": 307,
+     "blank": 0,
+     "scroll": false,
+     "visibleBar": true,
+     "top": 987,
+     "left": 1441
+    },
+    {
+     "k": "gap",
+     "h": 400,
+     "bodyH": 361,
+     "contentH": 620,
+     "blank": 0,
+     "scroll": true,
+     "visibleBar": true,
+     "top": 1345,
+     "left": 1441
+    },
+    {
+     "k": "resonance",
+     "h": 79,
+     "bodyH": 40,
+     "contentH": 40,
+     "blank": 1,
+     "scroll": false,
+     "visibleBar": true,
+     "top": 1757,
+     "left": 1441
+    }
+   ],
+   "attrOpen": {
+    "boardH": [
+     53,
+     53,
+     53,
+     53,
+     53
+    ],
+    "changed": [],
+    "panel": 1
+   },
+   "errs": 0
+  },
+  "after-desk-390-dark": {
+   "docOverflowX": 0,
+   "groups": {
+    "board": {
+     "n": 5,
+     "h": [
+      121,
+      121,
+      121,
+      121,
+      121
+     ],
+     "hDiff": 0,
+     "w": [
+      356
+     ],
+     "blank": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "blankMax": 0,
+     "stateWrap": [
+      "NVDA",
+      "AMD",
+      "AVGO",
+      "MU",
+      "ORCL"
+     ],
+     "footWrap": [],
+     "overflowX": [],
+     "clip": [],
+     "barEnds": [
+      "97..97"
+     ]
+    },
+    "observe": {
+     "n": 2,
+     "h": [
+      121,
+      121
+     ],
+     "hDiff": 0,
+     "w": [
+      356
+     ],
+     "blank": [
+      0,
+      0
+     ],
+     "blankMax": 0,
+     "stateWrap": [
+      "TSLA",
+      "META"
+     ],
+     "footWrap": [],
+     "overflowX": [],
+     "clip": [],
+     "barEnds": [
+      "97..97"
+     ]
+    },
+    "reference": {
+     "n": 1,
+     "h": [
+      121
+     ],
+     "hDiff": 0,
+     "w": [
+      356
+     ],
+     "blank": [
+      0
+     ],
+     "blankMax": 0,
+     "stateWrap": [
+      "INTC"
+     ],
+     "footWrap": [],
+     "overflowX": [],
+     "clip": [],
+     "barEnds": [
+      "97..97"
+     ]
+    },
+    "hold": {
+     "n": 4,
+     "h": [
+      121,
+      121,
+      121,
+      121
+     ],
+     "hDiff": 0,
+     "w": [
+      356
+     ],
+     "blank": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "blankMax": 0,
+     "stateWrap": [
+      "TSLA",
+      "COIN",
+      "ARM",
+      "PLTR"
+     ],
+     "footWrap": [],
+     "overflowX": [],
+     "clip": [],
+     "barEnds": [
+      "97..97"
+     ]
+    }
+   },
+   "cols": {
+    "mainH": 2382,
+    "railH": 1559,
+    "diff": 823,
+    "side": "stacked"
+   },
+   "radar": [
+    {
+     "k": "intraday",
+     "h": 108,
+     "bodyH": 68,
+     "contentH": 68,
+     "blank": 0,
+     "scroll": false,
+     "visibleBar": true,
+     "top": 3577,
+     "left": 29
+    },
+    {
+     "k": "open",
+     "h": 347,
+     "bodyH": 307,
+     "contentH": 307,
+     "blank": 0,
+     "scroll": false,
+     "visibleBar": true,
+     "top": 3697,
+     "left": 29
+    },
+    {
+     "k": "gap",
+     "h": 400,
+     "bodyH": 361,
+     "contentH": 620,
+     "blank": 0,
+     "scroll": true,
+     "visibleBar": true,
+     "top": 4055,
+     "left": 29
+    },
+    {
+     "k": "resonance",
+     "h": 79,
+     "bodyH": 40,
+     "contentH": 40,
+     "blank": 1,
+     "scroll": false,
+     "visibleBar": true,
+     "top": 4467,
+     "left": 29
+    }
+   ],
+   "attrOpen": {
+    "boardH": [
+     121,
+     121,
+     121,
+     121,
+     121
+    ],
+    "changed": [],
+    "panel": 1
+   },
+   "errs": 0
+  },
+  "after-desk-1440-light": {
+   "docOverflowX": 0,
+   "groups": {
+    "board": {
+     "n": 5,
+     "h": [
+      53,
+      53,
+      53,
+      53,
+      53
+     ],
+     "hDiff": 0,
+     "w": [
+      814
+     ],
+     "blank": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "blankMax": 0,
+     "stateWrap": [
+      "NVDA",
+      "AMD",
+      "AVGO",
+      "MU",
+      "ORCL"
+     ],
+     "footWrap": [],
+     "overflowX": [],
+     "clip": [],
+     "barEnds": [
+      "365..333"
+     ]
+    },
+    "observe": {
+     "n": 2,
+     "h": [
+      53,
+      53
+     ],
+     "hDiff": 0,
+     "w": [
+      814
+     ],
+     "blank": [
+      0,
+      0
+     ],
+     "blankMax": 0,
+     "stateWrap": [
+      "TSLA",
+      "META"
+     ],
+     "footWrap": [],
+     "overflowX": [],
+     "clip": [],
+     "barEnds": [
+      "365..333"
+     ]
+    },
+    "reference": {
+     "n": 1,
+     "h": [
+      53
+     ],
+     "hDiff": 0,
+     "w": [
+      814
+     ],
+     "blank": [
+      0
+     ],
+     "blankMax": 0,
+     "stateWrap": [
+      "INTC"
+     ],
+     "footWrap": [],
+     "overflowX": [],
+     "clip": [],
+     "barEnds": [
+      "365..333"
+     ]
+    },
+    "hold": {
+     "n": 4,
+     "h": [
+      53,
+      53,
+      53,
+      53
+     ],
+     "hDiff": 0,
+     "w": [
+      814
+     ],
+     "blank": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "blankMax": 0,
+     "stateWrap": [
+      "TSLA",
+      "COIN",
+      "ARM",
+      "PLTR"
+     ],
+     "footWrap": [],
+     "overflowX": [],
+     "clip": [],
+     "barEnds": [
+      "365..333"
+     ]
+    }
+   },
+   "cols": {
+    "mainH": 1254,
+    "railH": 1515,
+    "diff": -261,
+    "side": "two"
+   },
+   "radar": [
+    {
+     "k": "intraday",
+     "h": 108,
+     "bodyH": 68,
+     "contentH": 68,
+     "blank": 0,
+     "scroll": false,
+     "visibleBar": true,
+     "top": 867,
+     "left": 1089
+    },
+    {
+     "k": "open",
+     "h": 347,
+     "bodyH": 307,
+     "contentH": 307,
+     "blank": 0,
+     "scroll": false,
+     "visibleBar": true,
+     "top": 987,
+     "left": 1089
+    },
+    {
+     "k": "gap",
+     "h": 400,
+     "bodyH": 361,
+     "contentH": 620,
+     "blank": 0,
+     "scroll": true,
+     "visibleBar": true,
+     "top": 1345,
+     "left": 1089
+    },
+    {
+     "k": "resonance",
+     "h": 79,
+     "bodyH": 40,
+     "contentH": 40,
+     "blank": 1,
+     "scroll": false,
+     "visibleBar": true,
+     "top": 1757,
+     "left": 1089
+    }
+   ],
+   "attrOpen": {
+    "boardH": [
+     53,
+     53,
+     53,
+     53,
+     53
+    ],
+    "changed": [],
+    "panel": 1
+   },
+   "errs": 0
+  },
+  "after-desk-390-light": {
+   "docOverflowX": 0,
+   "groups": {
+    "board": {
+     "n": 5,
+     "h": [
+      121,
+      121,
+      121,
+      121,
+      121
+     ],
+     "hDiff": 0,
+     "w": [
+      356
+     ],
+     "blank": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "blankMax": 0,
+     "stateWrap": [
+      "NVDA",
+      "AMD",
+      "AVGO",
+      "MU",
+      "ORCL"
+     ],
+     "footWrap": [],
+     "overflowX": [],
+     "clip": [],
+     "barEnds": [
+      "97..97"
+     ]
+    },
+    "observe": {
+     "n": 2,
+     "h": [
+      121,
+      121
+     ],
+     "hDiff": 0,
+     "w": [
+      356
+     ],
+     "blank": [
+      0,
+      0
+     ],
+     "blankMax": 0,
+     "stateWrap": [
+      "TSLA",
+      "META"
+     ],
+     "footWrap": [],
+     "overflowX": [],
+     "clip": [],
+     "barEnds": [
+      "97..97"
+     ]
+    },
+    "reference": {
+     "n": 1,
+     "h": [
+      121
+     ],
+     "hDiff": 0,
+     "w": [
+      356
+     ],
+     "blank": [
+      0
+     ],
+     "blankMax": 0,
+     "stateWrap": [
+      "INTC"
+     ],
+     "footWrap": [],
+     "overflowX": [],
+     "clip": [],
+     "barEnds": [
+      "97..97"
+     ]
+    },
+    "hold": {
+     "n": 4,
+     "h": [
+      121,
+      121,
+      121,
+      121
+     ],
+     "hDiff": 0,
+     "w": [
+      356
+     ],
+     "blank": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "blankMax": 0,
+     "stateWrap": [
+      "TSLA",
+      "COIN",
+      "ARM",
+      "PLTR"
+     ],
+     "footWrap": [],
+     "overflowX": [],
+     "clip": [],
+     "barEnds": [
+      "97..97"
+     ]
+    }
+   },
+   "cols": {
+    "mainH": 2382,
+    "railH": 1559,
+    "diff": 823,
+    "side": "stacked"
+   },
+   "radar": [
+    {
+     "k": "intraday",
+     "h": 108,
+     "bodyH": 68,
+     "contentH": 68,
+     "blank": 0,
+     "scroll": false,
+     "visibleBar": true,
+     "top": 3577,
+     "left": 29
+    },
+    {
+     "k": "open",
+     "h": 347,
+     "bodyH": 307,
+     "contentH": 307,
+     "blank": 0,
+     "scroll": false,
+     "visibleBar": true,
+     "top": 3697,
+     "left": 29
+    },
+    {
+     "k": "gap",
+     "h": 400,
+     "bodyH": 361,
+     "contentH": 620,
+     "blank": 0,
+     "scroll": true,
+     "visibleBar": true,
+     "top": 4055,
+     "left": 29
+    },
+    {
+     "k": "resonance",
+     "h": 79,
+     "bodyH": 40,
+     "contentH": 40,
+     "blank": 1,
+     "scroll": false,
+     "visibleBar": true,
+     "top": 4467,
+     "left": 29
+    }
+   ],
+   "attrOpen": {
+    "boardH": [
+     121,
+     121,
+     121,
+     121,
+     121
+    ],
+    "changed": [],
+    "panel": 1
+   },
+   "errs": 0
+  },
+  "after-two-1440-dark": {
+   "docOverflowX": 0,
+   "groups": {
+    "board": {
+     "n": 2,
+     "h": [
+      53,
+      53
+     ],
+     "hDiff": 0,
+     "w": [
+      814
+     ],
+     "blank": [
+      0,
+      0
+     ],
+     "blankMax": 0,
+     "stateWrap": [
+      "NVDA",
+      "AMD"
+     ],
+     "footWrap": [],
+     "overflowX": [],
+     "clip": [],
+     "barEnds": [
+      "365..333"
+     ]
+    },
+    "hold": {
+     "n": 1,
+     "h": [
+      53
+     ],
+     "hDiff": 0,
+     "w": [
+      814
+     ],
+     "blank": [
+      0
+     ],
+     "blankMax": 0,
+     "stateWrap": [
+      "ARM"
+     ],
+     "footWrap": [],
+     "overflowX": [],
+     "clip": [],
+     "barEnds": [
+      "365..333"
+     ]
+    }
+   },
+   "cols": {
+    "mainH": 711,
+    "railH": 690,
+    "diff": 22,
+    "side": "two"
+   },
+   "radar": [
+    {
+     "k": "intraday",
+     "h": 79,
+     "bodyH": 40,
+     "contentH": 40,
+     "blank": 1,
+     "scroll": false,
+     "visibleBar": true,
+     "top": 633,
+     "left": 1089
+    },
+    {
+     "k": "open",
+     "h": 79,
+     "bodyH": 40,
+     "contentH": 40,
+     "blank": 1,
+     "scroll": false,
+     "visibleBar": true,
+     "top": 724,
+     "left": 1089
+    },
+    {
+     "k": "gap",
+     "h": 79,
+     "bodyH": 40,
+     "contentH": 40,
+     "blank": 1,
+     "scroll": false,
+     "visibleBar": true,
+     "top": 815,
+     "left": 1089
+    },
+    {
+     "k": "resonance",
+     "h": 79,
+     "bodyH": 40,
+     "contentH": 40,
+     "blank": 1,
+     "scroll": false,
+     "visibleBar": true,
+     "top": 906,
+     "left": 1089
+    }
+   ],
+   "attrOpen": {
+    "boardH": [
+     53,
+     53
+    ],
+    "changed": [],
+    "panel": 1
+   },
+   "errs": 0
+  },
+  "after-sparse-1440-dark": {
+   "docOverflowX": 0,
+   "groups": {
+    "board": {
+     "n": 1,
+     "h": [
+      53
+     ],
+     "hDiff": 0,
+     "w": [
+      814
+     ],
+     "blank": [
+      0
+     ],
+     "blankMax": 0,
+     "stateWrap": [
+      "AAPL"
+     ],
+     "footWrap": [],
+     "overflowX": [],
+     "clip": [],
+     "barEnds": [
+      "365..333"
+     ]
+    },
+    "hold": {
+     "n": 1,
+     "h": [
+      53
+     ],
+     "hDiff": 0,
+     "w": [
+      814
+     ],
+     "blank": [
+      0
+     ],
+     "blankMax": 0,
+     "stateWrap": [
+      "ARM"
+     ],
+     "footWrap": [],
+     "overflowX": [],
+     "clip": [],
+     "barEnds": [
+      "365..333"
+     ]
+    }
+   },
+   "cols": {
+    "mainH": 397,
+    "railH": 690,
+    "diff": -293,
+    "side": "two"
+   },
+   "radar": [
+    {
+     "k": "intraday",
+     "h": 79,
+     "bodyH": 40,
+     "contentH": 40,
+     "blank": 1,
+     "scroll": false,
+     "visibleBar": true,
+     "top": 650,
+     "left": 1089
+    },
+    {
+     "k": "open",
+     "h": 79,
+     "bodyH": 40,
+     "contentH": 40,
+     "blank": 1,
+     "scroll": false,
+     "visibleBar": true,
+     "top": 741,
+     "left": 1089
+    },
+    {
+     "k": "gap",
+     "h": 79,
+     "bodyH": 40,
+     "contentH": 40,
+     "blank": 1,
+     "scroll": false,
+     "visibleBar": true,
+     "top": 832,
+     "left": 1089
+    },
+    {
+     "k": "resonance",
+     "h": 79,
+     "bodyH": 40,
+     "contentH": 40,
+     "blank": 1,
+     "scroll": false,
+     "visibleBar": true,
+     "top": 923,
+     "left": 1089
+    }
+   ],
+   "attrOpen": {
+    "boardH": [
+     53
+    ],
+    "changed": [],
+    "panel": 1
+   },
+   "errs": 0
+  }
+ }
+}
