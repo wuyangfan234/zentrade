@@ -9,6 +9,7 @@
  * 2026-11-15 B 方案 (产品决策选定): 状态行 → 大盘方向置顶 → 左栏 今日机会 / 我的持仓 (价格尺卡片, 左亏右赚) ·
  *   右栏 账户名额 (次要) / 集中风险 / 模型打分 → 盘中异动四组完整列出。价格尺现价跟报价推送刷新。
  *   来源边界不变: 只有今日机会 (机会板) 进入模拟下单; 模型打分与盘中异动只作参考, 不合成分数、不改方向。
+ * 2026-11-30 Todo #29: 机会页只展示交易机会 —— 不再渲染策略账本表; 账本仍由后端出卡使用, 档位 / 理由 / 区间在因子页看。
  */
 import { lazy, Suspense, useMemo, useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
@@ -23,7 +24,6 @@ import { AccountCard, ConcRisk } from '@/components/opportunities/SideRail'
 import { AutoCard } from '@/components/opportunities/AutoSelect'
 import { AsOfView } from '@/components/opportunities/AsOfView'
 import { RegimeBar } from '@/components/opportunities/RegimeBar'
-import { LedgerBlock } from '@/components/opportunities/LedgerBlock'
 import { regimeOf } from '@/components/opportunities/p1'
 import { displayStrategyName } from '@/lib/strategyDisplay'
 import { ACTIVE_PHASES, useOppPage, useOppQuotes } from '@/components/opportunities/useOppPage'
@@ -38,7 +38,7 @@ function SectionError({ name, err }: { name: string; err: string }) {
   return <div data-section-error={name} className="mb-3 rounded-card border border-dashed border-danger/40 px-3 py-3 text-xs text-danger">{`${name}读取失败 · ${err}`}</div>
 }
 
-/** 规则 id → 中文名 (账本 / 归因用): 板卡与历史卡的 strategies + 自动选策略行; 键 = id 与 id|side */
+/** 规则 id → 中文名 (卡片逐条归因用): 板卡与历史卡的 strategies + 自动选策略行; 键 = id 与 id|side */
 export function ruleNames(d: OppPagePayload | undefined): Map<string, string> {
   const m = new Map<string, string>()
   const put = (id: string, name: string, side?: string) => {
@@ -143,7 +143,6 @@ export function Opportunities() {
           <div data-opp-grid className="grid items-start gap-x-3 xl:grid-cols-[minmax(0,1fr)_340px]">
             <div data-opp-main className="min-w-0">
               <BoardCards swing={d.swing} error={errs.swing} quotes={live.quotes} quotesAt={live.at} model={model} ctx={d.ctx ?? {}} nav={nav} onOpen={setOpen} names={names} />
-              {!errs.swing && <LedgerBlock swing={d.swing} names={names} />}
               {view && <HoldCards view={view} swing={d.swing} quotes={live.quotes} quotesAt={live.at} model={model} onOpen={setOpen} />}
             </div>
             <aside data-opp-rail className="min-w-0">

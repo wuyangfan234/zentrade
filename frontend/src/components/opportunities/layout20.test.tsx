@@ -1,10 +1,10 @@
 // @vitest-environment jsdom
-/** Todo #20 守门: 机会页策略账本行高 / 卡片高度 / 末行同宽居中 / 手机账本两行式。
- *  真浏览器几何 (行高 26px、同排高差 0、390 不横滚) 见 docs/ui-shots/compare/20-*; 这里锁住产生这些几何的契约。 */
+/** Todo #20 守门: 区间条高度 / 卡片高度 / 末行同宽居中。
+ *  真浏览器几何 (同排高差 0、390 不横滚) 见 docs/ui-shots/compare/20-*; 这里锁住产生这些几何的契约。
+ *  2026-11-30 Todo #29: 机会页策略账本表已移除, 原账本行高 / 手机两行式用例随组件删除; 区间条 (CiBar) 仍被因子页使用, 保留。 */
 import { act } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
-import { LedgerBlock } from './LedgerBlock'
 import { CiBar, CI_BAR_H } from './CiBar'
 import { BoardCards, FillGrid, GRID, gridCols, lastRowLayout } from './Cards'
 import { CARDS, swingWith } from './__fixtures__/p1'
@@ -17,7 +17,7 @@ afterEach(() => { act(() => root.unmount()); host.remove(); vi.restoreAllMocks()
 const render = async (el: React.ReactNode) => { await act(async () => { root.render(el) }) }
 const $$ = (s: string) => [...host.querySelectorAll(s)]
 
-it('区间条高 ≤ 24px 且块级显示 (不留行内基线空隙): 账本数据行 = 条高 + 上下各 2px ≤ 28px', async () => {
+it('区间条高 ≤ 24px 且块级显示 (不留行内基线空隙): 因子页槽位行不被撑高', async () => {
   expect(CI_BAR_H).toBeLessThanOrEqual(24)
   await render(<CiBar v={0.1} lo={-0.05} hi={0.2} min={-0.3} max={0.3} />)
   const svg = host.querySelector('[data-ci-bar]') as SVGSVGElement
@@ -28,43 +28,6 @@ it('区间条高 ≤ 24px 且块级显示 (不留行内基线空隙): 账本数�
   expect(svg.getAttribute('data-ci-cross')).toBe('1')
   expect(svg.querySelectorAll('[data-ci-label]').length).toBeGreaterThan(0)
   for (const t of svg.querySelectorAll('text')) expect(Number(t.getAttribute('y'))).toBeLessThan(CI_BAR_H)
-})
-
-it('账本行高契约: 数据格 / 分组头 py-0.5, 表头单行 (刻度移到表底且与区间条同宽), 色义图例 4 条都在', async () => {
-  await render(<LedgerBlock swing={swingWith([])} names={new Map()} />)
-  const rows = $$('[data-ledger-row]')
-  expect(rows.length).toBe(7)
-  for (const r of rows) for (const td of r.querySelectorAll(':scope > td')) {
-    expect(td.className).toContain('py-0.5')
-    expect(td.className).not.toMatch(/(^|\s)py-1(\s|$)/)
-  }
-  for (const g of $$('[data-ledger-group] > tr:first-child > td')) expect(g.className).toContain('py-0.5')
-  expect(host.querySelector('thead [data-ci-axis]')).toBeNull()
-  const axis = host.querySelector('tfoot [data-ledger-axis] [data-ci-axis]')!
-  expect(axis.getAttribute('width')).toBe(host.querySelector('[data-ci-bar]')!.getAttribute('width'))
-  for (const th of $$('thead th')) expect(th.className).not.toMatch(/(^|\s)py-1\.5(\s|$)/)
-  const legend = host.querySelector('[data-ledger-legend]')!.textContent!
-  for (const t of ['区间整体 > 0', '跨 0 的负段 · 不显著', '区间整体 < 0', '0 基准 · 全表同一刻度']) expect(legend).toContain(t)
-})
-
-it('手机账本两行式: 表最小宽度只在 md 以上生效, 每行在 < md 是 4 轨网格 (策略名 | 方向 | 档位 / 超额 | 区间条 | n)', async () => {
-  await render(<LedgerBlock swing={swingWith([])} names={new Map()} />)
-  const table = host.querySelector('[data-ledger-table]')!
-  expect(table.className).toContain('md:min-w-[640px]')
-  expect(table.className.split(/\s+/)).not.toContain('min-w-[640px]')
-  for (const r of $$('[data-ledger-row]')) {
-    expect(r.className).toContain('max-md:grid')
-    expect(r.className).toContain('max-md:grid-cols-[48px_124px_48px_minmax(0,1fr)]')
-    const [name, , ex, bar, n, chip] = [...r.querySelectorAll(':scope > td')].map((td) => td.className)
-    expect(name).toContain('max-md:row-start-1')
-    expect(chip).toContain('max-md:row-start-1')
-    expect(ex).toContain('max-md:row-start-2')
-    expect(bar).toContain('max-md:row-start-2')
-    expect(n).toContain('max-md:row-start-2')
-    expect(name).toContain('max-md:whitespace-normal')  // 策略名在手机上换行不截断
-  }
-  // 手机区间条轨道 = 124 + 4 + 48 = 176 = 条宽, 0 基准与表底刻度同一横坐标
-  expect(host.querySelector('[data-ci-bar]')!.getAttribute('width')).toBe('176')
 })
 
 it('因子页命中卡网格 (GRID 现只给 FactorSlots 用): 它靠 replace 改的两段 (auto-rows-fr / --card-min:280px) 必须原样在, 宽度走 --card-min', () => {

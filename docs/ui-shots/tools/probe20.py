@@ -1,4 +1,4 @@
-"""Todo #20 几何探针: 机会页账本行高 / 卡片高宽 / 390 溢出. 离线 mock (同 docs/ui-shots/tools/shoot.py 的拦截法).
+"""Todo #20 几何探针: 机会页卡片高宽 / 390 溢出 (账本行高段 Todo #29 随账本表移出机会页一并删除; 机会页出现 [data-ledger] 即退出码 1). 离线 mock (同 docs/ui-shots/tools/shoot.py 的拦截法).
 用法: python3 probe.py <base_url> <scenes.json> <out_dir> [prefix]
 """
 import copy
@@ -63,38 +63,8 @@ MEASURE = r"""() => {
   const R = (el) => el.getBoundingClientRect()
   const de = document.documentElement
   const out = { docOverflowX: de.scrollWidth - de.clientWidth }
-  const led = document.querySelector('[data-ledger]')
-  if (led) {
-    const rows = [...led.querySelectorAll('[data-ledger-row]')].map(r => +R(r).height.toFixed(1))
-    const grp = [...led.querySelectorAll('[data-ledger-group] > tr:first-child')].map(r => +R(r).height.toFixed(1))
-    const th = led.querySelector('thead tr'); const tf = led.querySelector('tfoot tr')
-    const sc = led.querySelector('table')?.parentElement
-    const zero = [...led.querySelectorAll('[data-ci-zero]')].map(l => Math.round(R(l).left))
-    const trunc = [...led.querySelectorAll('[data-ledger-row] td, [data-ledger-row] td *')].filter(e => e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).overflow === 'hidden').map(e => e.textContent.trim())
-    out.ledger = { rowH: rows, groupH: grp, headH: th && getComputedStyle(th).display !== 'none' ? +R(th).height.toFixed(1) : null, footH: tf ? +R(tf).height.toFixed(1) : null,
-      legendH: led.querySelector('[data-ledger-legend]') ? +R(led.querySelector('[data-ledger-legend]')).height.toFixed(1) : null,
-      blockH: +R(led).height.toFixed(1), scrollX: sc ? sc.scrollWidth - sc.clientWidth : null, zeroSpread: zero.length ? Math.max(...zero) - Math.min(...zero) : null, trunc }
-    // Todo #22: 每列宽 / 区间条实宽 / 策略名自然宽 (含 pl-3 pr-2) / 账本与卡片网格左右缘
-    if (th && getComputedStyle(th).display !== 'none') out.ledger.cols = [...th.children].map(c => +R(c).width.toFixed(1))
-    const bars = [...led.querySelectorAll('[data-ci-bar]')].map(b => +R(b).width.toFixed(1))
-    out.ledger.ciW = [...new Set(bars)]
-    const ax = led.querySelector('[data-ci-axis]'); out.ledger.axisW = ax ? +R(ax).width.toFixed(1) : null
-    const cv = document.createElement('canvas').getContext('2d')
-    const nameTd = led.querySelector('[data-ledger-row] td')
-    // 复审修正: getComputedStyle().font 在 Chrome 常为空串, canvas 会退回默认 10px sans-serif (旧数 90.0 即此误差); 改由分项拼字体串
-    if (nameTd) {
-      const cs = getComputedStyle(nameTd); cv.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`
-      const names = [...led.querySelectorAll('[data-ledger-row] > td:first-child')].map(t => [t.textContent, +cv.measureText(t.textContent).width.toFixed(1), Math.max(0, t.scrollWidth - (parseFloat(getComputedStyle(t).paddingLeft) || 0) - (parseFloat(getComputedStyle(t).paddingRight) || 0))])
-      out.ledger.nameText = Math.max(...names.map(n => n[1]))
-      out.ledger.names = names.sort((a, b) => b[1] - a[1])
-      out.ledger.nameTitles = [...led.querySelectorAll('[data-ledger-row] > td:first-child')].map(t => t.getAttribute('title'))
-      out.ledger.font = cv.font
-    }
-    const tb = led.querySelector('table'), lr = R(led), tr = tb ? R(tb) : null
-    const grid = document.querySelector('[data-board-grid]')
-    out.ledger.box = { left: +lr.left.toFixed(1), right: +lr.right.toFixed(1), tableL: tr && +tr.left.toFixed(1), tableR: tr && +tr.right.toFixed(1),
-      gridL: grid ? +R(grid).left.toFixed(1) : null, gridR: grid ? +R(grid).right.toFixed(1) : null }
-  }
+  // Todo #29: 机会页已移除策略账本表, 账本几何段随之删除; 只记录是否 (错误地) 出现, run() 里据此判失败
+  out.ledgerPresent = !!document.querySelector('[data-ledger]')
   out.grids = [...document.querySelectorAll('[data-grid-fill]')].map(g => {
     const name = g.getAttributeNames().filter(a => a.startsWith('data-') && !['data-grid-fill', 'data-grid-cols', 'data-in-zone'].includes(a))[0]
     const cards = [...g.children]
@@ -179,21 +149,19 @@ def run():
             res[name] = m
             page.screenshot(path=str(OUT / f'{name}.png'), full_page=True)
             page.locator('[data-board]').screenshot(path=str(OUT / f'{name}-board.png'))
-            if page.locator('[data-ledger]').count():
-                page.locator('[data-ledger]').screenshot(path=str(OUT / f'{name}-ledger.png'))
             ctx.close()
         br.close()
     (OUT / f'{PREFIX}probe.json').write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding='utf-8')
+    bad = [k for k, v in res.items() if v.get('ledgerPresent')]
     for k, v in res.items():
-        led = v.get('ledger') or {}
-        print(k, 'ovX', v['docOverflowX'], 'errs', len(v['errs']), '| ledger row', sorted(set(led.get('rowH', []))), 'grp', sorted(set(led.get('groupH', []))), 'head', led.get('headH'),
-              'foot', led.get('footH'), 'legend', led.get('legendH'), 'block', led.get('blockH'), 'scrollX', led.get('scrollX'), 'zero', led.get('zeroSpread'), 'trunc', led.get('trunc'))
-        if led.get('cols') or led.get('ciW'):
-            print('    cols', led.get('cols'), 'ciW', led.get('ciW'), 'axisW', led.get('axisW'), 'nameText', led.get('nameText'), 'box', led.get('box'))
+        print(k, 'ovX', v['docOverflowX'], 'errs', len(v['errs']), '| ledgerPresent', v.get('ledgerPresent'))
         for g in v['grids']:
             print('   ', g['name'], 'cols', g['cols'], 'cw', g['contentW'], [(r['n'], r['h'], r['w'], r['left'], r['right']) for r in g['rows']], 'bad', g['bad'][:6])
         if v['errs']:
             print('   ERRS', v['errs'][:3])
+    if bad:
+        print('FAIL 机会页出现策略账本表 [data-ledger] (Todo #29 已移除):', bad)
+        sys.exit(1)
 
 
 if __name__ == '__main__':

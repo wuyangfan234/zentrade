@@ -5,6 +5,15 @@
 `frontend/src/components/opportunities/__fixtures__/p1scenes.ts`, 用 [tools/dump-scenes.mjs](tools/dump-scenes.mjs) 导成 JSON,
 [tools/shoot.py](tools/shoot.py) 截图并自检。全部为虚拟数据, 非实时行情。
 
+> **现状 (2026-11-30 Todo #29)**: 机会页只展示交易机会, **不再渲染策略账本表**。策略账本本身仍在后端出卡使用,
+> 各策略的档位 / 理由 / 95% 区间在因子页「机会板 · 做多策略」槽位查看, 行为与文案不变。
+> 下文 #10 / #20 / #22 / #24 中关于「机会页账本表」的截图、行高与列宽几何是当时的历史记录, 对应组件 `LedgerBlock` 已删除。
+> 自检脚本同步: [tools/shoot.py](tools/shoot.py) 去掉账本计数段与账本局部截图, 改为反向断言「机会页出现 `[data-ledger]` 即失败」;
+> [tools/probe20.py](tools/probe20.py) 删掉账本几何段, 机会页出现 `[data-ledger]` 时退出码 1。
+> 实渲染 (Vite dev + Playwright Chromium, 虚拟数据, 机会板 meta 仍带 7 条账本切片): 机会页 [1440×900](compare/29-opp-1440x900.png) /
+> [390×844](compare/29-opp-390x844.png) 无 `[data-ledger]`、无「策略账本」字样, 今日机会 7 卡与我的持仓正常;
+> 因子页槽位 [29-factor-slot-board-1440.png](compare/29-factor-slot-board-1440.png) 理由行 7 / 区间条 7 照常。
+
 ## 交付边界 (如实说明)
 
 - **机会页账本的 95% 区间 = #10 (前端画条) + #11 (后端给数) 合起来交付, 只靠 #10 不生效。**

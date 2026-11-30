@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-/** Todo #10 P1 UI: regime 状态条 / 策略账本 / 卡时效 + 逐条归因 / 观察级降级 / 区间条 / 理由行 */
+/** Todo #10 P1 UI: regime 状态条 / 策略账本纯函数 (机会页账本表 Todo #29 已移除) / 卡时效 + 逐条归因 / 观察级降级 / 区间条 / 理由行 */
 import { act } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
@@ -9,11 +9,10 @@ vi.mock('@/components/Toast', () => ({ toast: (...a: unknown[]) => { toasts.call
 
 import { ciScale, FROZEN_UNKNOWN, fPct, fR, isObserve, isReference, REFERENCE_LABEL, ledgerRows, nextRejudge, parseReason, regimeFp, regimeOf, tierReason, anchorText, gateText } from './p1'
 import { RegimeBar } from './RegimeBar'
-import { LedgerBlock } from './LedgerBlock'
 import { CiBar, CI_MIN_PX } from './CiBar'
 import { BoardCards, FillGrid, GRID } from './Cards'
 import { ReasonLine, ScoringLoop, challengerReason, ledgerSrc, type ScoreUse } from '@/pages/factors/FactorSlots'
-import { CARDS, LEDGER, REGIME, REGIME_CALM, swingWith } from './__fixtures__/p1'
+import { CARDS, REGIME, REGIME_CALM, swingWith } from './__fixtures__/p1'
 
 ;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
 let root: Root
@@ -72,49 +71,15 @@ it('状态条: 三态有图标 + 文字 + 当前段 aria-current; 依据逐项; 
   expect(regimeOf(swingWith([], { regime: { state: '乱写' } }))).toBeNull()
 })
 
-it('账本: 五个档位分组, 计数 = 行数; 待定 / 冷冻带图标 + 「不出卡」文字; 区间缺写「区间未返回」', async () => {
-  await render(<LedgerBlock swing={swingWith([])} names={new Map([['tv_halftrend', '半趋势翻空']])} />)
-  // 期望值从夹具独立数出来, 再与渲染出的 DOM 行数、页面上的计数文字三方对比 (不拿同一个数组自比)
-  const want = new Map<string, number>()
-  for (const c of Object.values(LEDGER.cells)) want.set(String(c.tier), (want.get(String(c.tier)) ?? 0) + 1)
-  const rows = $$('[data-ledger-row]')
-  expect(rows).toHaveLength(7)
-  expect(host.querySelector('[data-ledger-count]')!.textContent).toBe('7')
-  expect([...want.values()].reduce((a, b) => a + b, 0)).toBe(7)
-  for (const [t, n] of want) {
-    const g = host.querySelector(`[data-ledger-group="${t}"]`)!
-    expect(g.querySelectorAll(`tr[data-ledger-row][data-tier="${t}"]`)).toHaveLength(n)
-    expect(host.querySelector(`[data-ledger-tier-count="${t}"]`)!.textContent!.trim().endsWith(`${t} ${n}`)).toBe(true)
-  }
-  expect($$('[data-ledger-group]').map((g) => g.getAttribute('data-ledger-group'))).toEqual(['在用', '观察', '待定', '冷冻', '复活'])
-  const frozen = host.querySelector('[data-ledger-row="volume_price_surge|long"]')!
-  expect(frozen.textContent).toContain('❄冷冻·不出卡')
-  expect(host.querySelector('[data-ledger-row="tv_halftrend|short"]')!.textContent).toContain('半趋势翻空')
-  expect(frozen.querySelector('[data-ci-bar]')!.getAttribute('aria-label')).toBe('区间未返回')
-})
-
-it('账本向前兼容: cells 带 ci_low / ci_high → 画区间条 (同一刻度); 缺值 → 区间未返回, 条宽不变', async () => {
+it('账本向前兼容 (纯函数, 因子页槽位读同一口径): cells 带 ci_low / ci_high → 行带 lo / hi; 缺值 → null', () => {
   const cells = { 'tv_halftrend|short': { n: 164, excess: 0.249, tier: '在用', ci_low: 0.147, ci_high: 0.352 },
-    'tv_chandelier_exit|short': { n: 210, excess: 0.031, tier: '观察', ci_low: -0.05, ci_high: 0.11 },
     'macd_golden|long': { n: 388, excess: -0.112, tier: '待定' } }
-  await render(<LedgerBlock swing={swingWith([], { ledger: { ...LEDGER, cells } })} names={new Map()} />)
-  const bar = (k: string) => host.querySelector(`[data-ledger-row="${k}"] [data-ci-bar]`)!
-  expect(bar('tv_halftrend|short').getAttribute('data-ci-cross')).toBe('0')
-  expect(bar('tv_halftrend|short').getAttribute('aria-label')).toBe('95% 区间 +0.15 ~ +0.35')
-  expect(bar('tv_chandelier_exit|short').getAttribute('data-ci-cross')).toBe('1')
-  expect(bar('macd_golden|long').getAttribute('aria-label')).toBe('区间未返回')
-  expect(bar('macd_golden|long').getAttribute('width')).toBe(bar('tv_halftrend|short').getAttribute('width'))
-  // 同一刻度: 三条的 0 基准线横坐标相同
-  const zx = $$('[data-ci-zero]').map((l) => l.getAttribute('x1'))
-  expect(new Set(zx).size).toBe(1)
-  expect(ledgerRows({ status: 'ok', cells }, new Map()).find((r) => r.rule === 'tv_halftrend')).toMatchObject({ lo: 0.147, hi: 0.352 })
+  const rows = ledgerRows({ status: 'ok', cells }, new Map())
+  expect(rows.find((r) => r.rule === 'tv_halftrend')).toMatchObject({ lo: 0.147, hi: 0.352 })
+  expect(rows.find((r) => r.rule === 'macd_golden')).toMatchObject({ lo: null, hi: null })
 })
 
-it('账本: unavailable / disabled 有明示; 无切片写未返回', async () => {
-  await render(<LedgerBlock swing={swingWith([], { ledger: { status: 'unavailable', cells: {} } })} names={new Map()} />)
-  expect(host.querySelector('[data-ledger-status="unavailable"]')!.textContent).toContain('不出卡')
-  await render(<LedgerBlock swing={swingWith([], {})} names={new Map()} />)
-  expect(host.querySelector('[data-ledger-empty]')!.textContent).toContain('未返回')
+it('账本切片缺失: ledgerRows(null) = 空 (机会页不再渲染账本表, Todo #29)', () => {
   expect(ledgerRows(null, new Map())).toEqual([])
 })
 
@@ -242,9 +207,6 @@ it('冷冻 + 无区间数据: 不断言具体触发条件 (不出现「连续 2 
   // 有区间但上限 ≥ 0 (冷冻来自复核连负或延续上月): 仍不指名
   expect(tierReason('冷冻', { n: 410, excess: -0.05, lo: -0.12, hi: 0.02 }).parts[0].text).toBe(FROZEN_UNKNOWN)
   expect(tierReason('冷冻', { n: 188, excess: -0.11, lo: -0.2, hi: -0.02 }).parts[0]).toEqual({ text: '区间上限 −0.02R < 0', hot: true })
-  // 机会页账本表行里也不出现
-  await render(<LedgerBlock swing={swingWith([])} names={new Map()} />)
-  expect(host.textContent).not.toContain('连续 2 次')
 })
 
 it('样本 n < 30 不写「≥ 30」; n ≥ 30 才写; 理由出处标账本·regime 格', () => {
