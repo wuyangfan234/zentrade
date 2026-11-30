@@ -101,8 +101,11 @@ html.dark {
 .opp-row .oc-src { display: none; }
 /* 价格尺格: 上行 止损价 | 价格条 | 目标价, 下行 止损盈亏 … 目标盈亏 (做空也是止损在左、目标在右)。
  * 条只与价格标签同行, 不与金额同列: 金额 (−$1,623) 再长也不吃条宽 */
-.opp-row .oc-rl { grid-area: rl; display: grid; grid-template-rows: 18px 18px; min-width: 0; overflow: hidden; }
+/* 行盒与行轨同高 (Todo #30): 窄模板两行轨各 18px (预算 36px), 行内文字的 line-height 跟到 18px, 否则 leading-5 (20px) 每行向下溢出 2px */
+.opp-row .oc-rl { grid-area: rl; display: grid; grid-template-rows: 18px 18px; line-height: 18px; min-width: 0; overflow: hidden; }
 .opp-row .oc-rl > div { display: flex; align-items: center; gap: 8px; min-width: 0; white-space: nowrap; }
+/* 「+N」收起的提示 = sr-only 读屏文字 (Todo #30): 子节点的几何盒会伸出 1×1 框 (nowrap), clip-path 把整棵子树的绘制裁掉, 读屏不受影响 */
+[data-fact-rest] { clip-path: inset(50%); }
 @container (min-width: 480px) {
   .opp-row {
     grid-template-columns: minmax(0, 1fr) 100px 120px;
@@ -121,7 +124,7 @@ html.dark {
   .opp-row .oc-2 > * { line-height: 20px; max-width: 100%; overflow: hidden; }
   /* 操作列: 归因 永远在第二行 (同一基线), 观察级的「下单」在第一行 */
   .opp-row .oc-ac { flex-direction: column; align-items: flex-end; justify-content: flex-end; gap: 0; }
-  .opp-row .oc-rl { grid-template-rows: 20px 20px; }
+  .opp-row .oc-rl { grid-template-rows: 20px 20px; line-height: 20px; }
   .opp-row .oc-src { display: inline; }
 }
 

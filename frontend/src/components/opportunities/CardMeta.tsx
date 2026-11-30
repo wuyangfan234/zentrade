@@ -106,7 +106,9 @@ export function FactSlot({ facts, className = '', ...rest }: { facts: Fact[]; cl
         <button ref={pop.btn} type="button" data-fact-more={more.length} aria-expanded={pop.open} aria-haspopup="dialog" aria-label={`另有 ${more.length} 条提示`}
           onClick={() => pop.setOpen((v) => !v)}
           className="ml-auto shrink-0 rounded-chip bg-elevated px-[3px] text-[11px] font-medium leading-5 text-secondary hover:text-foreground">{`+${more.length}`}</button>
-        <span data-fact-rest="" className="sr-only">{more.map((f, i) => <span key={f.key} className="contents">{i > 0 && '，'}{f.node}</span>)}</span>
+        {/* 读屏文字 (Todo #30): 子节点用普通行内包装 (不再 display: contents), 保留 data-* 钩子与读屏内容;
+         * index.css 另给 [data-fact-rest] 加 clip-path: inset(50%), 子孙的绘制一律被 1×1 框裁掉 */}
+        <span data-fact-rest="" className="sr-only">{more.map((f, i) => <span key={f.key}>{i > 0 && '，'}{f.node}</span>)}</span>
         {pop.open && typeof document !== 'undefined' && createPortal(
           <div ref={pop.panel} data-fact-panel="" role="dialog" aria-label="全部提示" tabIndex={-1} {...STOP} style={pop.style(FACT_W, true)}
             className="fixed z-50 flex w-max flex-col items-start gap-1 overflow-y-auto whitespace-nowrap rounded-btn border border-secondary/40 bg-surface px-2.5 py-2 text-[12px] shadow-lg outline-none">
