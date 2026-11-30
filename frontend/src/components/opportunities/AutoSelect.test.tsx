@@ -6,7 +6,6 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { api, type AutoSelectRow, type AutoSelectView } from '@/lib/api'
 import { AutoCard, AutoPanel, lastLine, rowTitle, shortName, VERDICT_ZH } from './AutoSelect'
-import { CARD, CARD_FOOT, GRID } from './Cards'
 import { BANNED } from './terms.test'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
@@ -107,14 +106,6 @@ it('panel: swap log offers undo only for swaps still in force, and shows what th
   expect(host.querySelector('[data-auto-eval="short"]')?.textContent).toBe('↓ 做空 · 调整后 20 个交易日内不动')
   await act(async () => { (host.querySelector('[data-auto-undo]') as HTMLButtonElement).click() })
   expect(undo).toHaveBeenCalledWith('2026-12-04-long')
-})
-
-it('机会卡 / 持仓卡网格等高: auto-rows-fr + 统一最小高度, 末行贴底; 不用 items-start', () => {
-  expect(GRID).toContain('auto-rows-fr')
-  expect(GRID).not.toContain('items-start')
-  expect(CARD).toMatch(/min-h-\[\d+px\]/)
-  expect(CARD).toContain('flex-col')
-  expect(CARD_FOOT).toContain('mt-auto')
 })
 
 it('源码里的中文字面量不含机会页禁用词', () => {

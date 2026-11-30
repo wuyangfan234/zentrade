@@ -1,6 +1,6 @@
 /** 机会页 B 方案 (2026-11-15): 今日机会 + 持仓, 每票配一把价格尺 (左亏右赚)。
  * 2026-11-29 Todo #25: 卡片墙改成固定槽位的扫描行 (一票一行, 列对齐, 同组行高相同, 可选事实进「提示」槽 / 悬停, 归因是浮层)。
- *   GRID / CARD / FillGrid 仍导出给因子页与入选策略卡用, 机会页今日机会 / 持仓不再用。
+ *   GRID / FillGrid 现在只有因子页闭环命中卡在用 (FactorSlots.tsx), 机会页不再用; 旧卡片常量 CARD / CARD_MIN_H / CARD_FOOT 已删。
  * 今日机会 = 机会板策略命中且后端裁决可进场的卡 (唯一进入模拟下单链的来源); 后端裁决不做的卡折成一行写原因。
  * 持仓 = 台账为准 (数量 / 成本 / 当前止损 / 第几天 / 退出动作); 现价跟报价推送刷新, 浮动盈亏按现价重算。
  * 模型打分只作「模型反向」提示, 不改方向、不合成分数。只展示: 交易环 / 准入 / 下单簿 / 台账不变。 */
@@ -48,15 +48,10 @@ export function Section({ title, count, tags, meta, children, hero, ...rest }: {
   )
 }
 
-/** 同一网格的卡等高 (auto-rows-fr: 不只同一行, 换行后的各行也一样高); 卡内最后一行贴底, 多出的高度留在价格尺下方。
+/** 卡片网格 (现只给因子页闭环命中卡用; 因子页用 GRID.replace 去掉 auto-rows-fr、把 --card-min 改成 150px)。
  * 2026-11-26 用户指定细节: auto-fit (不是 auto-fill) —— 卡少于一行时空列收掉, 不会 2 张卡占 3 列右侧空一整列。
- * 2026-11-29 (Todo #20): 卡最小宽度走 CSS 变量 --card-min (同类网格改变量即可, 如因子页 150px); 卡高 = 内容自然高 + CARD_MIN_H 下限,
- *   不再用 186px 硬撑。FillGrid 有布局时按 --card-min 自算列数, 用「半列」轨道把末行 / 不足一行的卡按同宽居中 (见 lastRowLayout)。 */
+ * 2026-11-29 (Todo #20): 卡最小宽度走 CSS 变量 --card-min (同类网格改变量即可, 如因子页 150px)。FillGrid 有布局时按 --card-min 自算列数, 用「半列」轨道把末行 / 不足一行的卡按同宽居中 (见 lastRowLayout)。 */
 export const GRID = 'grid auto-rows-fr gap-2.5 px-3 pb-3 [--card-min:280px] [grid-template-columns:repeat(auto-fit,minmax(min(100%,var(--card-min)),1fr))]'
-/** 卡高下限 (px): 实测最矮的持仓卡 (无提醒标签) 自然高 = 下限, 机会卡自然高在其上, 同排由 auto-rows-fr 拉齐 */
-export const CARD_MIN_H = 150
-export const CARD = 'flex min-h-[150px] min-w-0 cursor-pointer flex-col rounded-card border px-3 pb-2 pt-2.5 hover:bg-elevated'
-export const CARD_FOOT = 'mt-auto flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px] tabular-nums text-secondary'
 /** 末行 / 不足一行的卡怎么摆 (2026-11-26 用户指定「补满或左右对称, 不留右侧空一整列」; 2026-11-29 Todo #20 改为「与上排同宽、居中」)。
  *  旧做法按剩余列平分加宽: 2 列剩 1 张 / 一行只有 1 张时一张卡拉满整行 (宽矮条), 3 列剩 1 张跨 2 列又压不到列线、卡内大片横向空白。
  *  现做法: 网格按「半列」划分 (cols 列 = 2·cols 条半列轨道, 一张卡跨 2 条 = 一列宽, 与上排同宽), 末行 rem 张卡整体居中:
@@ -358,8 +353,10 @@ export function HoldCards({ view, swing, quotes, quotesAt, model, onOpen }: {
             const kind = setupKind(cardOf.get(b.symbol)?.strategies, side)
             const r0 = stopPnl === null ? null : Math.round(stopPnl)
             const lossText = r0 === null ? '止损 —' : r0 < 0 ? `止损亏 ${usdS(stopPnl)}` : r0 === 0 ? '止损亏 $0' : `止损赚 ${usdS(stopPnl)}`
-            // 处理提醒: 第一条 (最急) 占「状态」槽, 其余与保本 / 锁盈 / 模型反向 / 原止损进「提示」槽 (+N 悬停看全)。
-            // 「原因 · 动作」型提醒 (移出自选 · 周四开盘平仓) 状态槽只写动作, 原因作为第一条提示 —— 动作是要做的事, 不能被省略号吃掉
+            // 处理提醒: 第一条 (最急) 占「状态」槽, 其余进「提示」槽 (露一条 + N, 点开看全)。
+            // 「原因 · 动作」型提醒 (移出自选 · 周四开盘平仓) 状态槽只写动作 —— 动作是要做的事, 不能被省略号吃掉。
+            // 提示槽顺序: 其余警示 (已跌破止损 / 近止损 / 财报减仓) → 原因 (移出自选) → 模型反向 → 保本 / 锁盈 → 原止损;
+            //   警示必须先于原因上屏, 否则「已跌破止损」会被收进 +N
             const all = [...tags.warn.map((t) => ({ t, warn: true })), ...tags.ok.map((t) => ({ t, warn: false }))]
             const [lead, ...restTags] = all
             const leadParts = lead ? lead.t.split(' · ') : []
@@ -367,9 +364,10 @@ export function HoldCards({ view, swing, quotes, quotesAt, model, onOpen }: {
             const days = `第 ${h.day_n} 天 / 最多 ${h.max_days}`
             const tagChip = (t: string, warn: boolean, key = t) => ({ key, text: t, node: <Chip cls={warn ? badge('warn') : badge('status', 'neutral')} text={t} /> })
             const facts: Fact[] = [
+              ...restTags.filter((x) => x.warn).map(({ t }) => tagChip(t, true)),
               ...leadParts.slice(0, -1).map((t) => tagChip(t, !!lead?.warn, `why:${t}`)),
-              ...restTags.map(({ t, warn }) => tagChip(t, warn)),
               ...conflictFact(model, b.symbol, side),
+              ...restTags.filter((x) => !x.warn).map(({ t }) => tagChip(t, false)),
               ...(h.stop_moved && fin(h.stop_initial) ? [{ key: 'stop0', text: `原止损 ${px(h.stop_initial)}`, node: <span data-stop-initial className="text-[12px] text-muted">{`原止损 ${px(h.stop_initial)}`}</span> }] : []),
             ]
             return (

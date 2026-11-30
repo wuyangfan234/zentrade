@@ -122,6 +122,8 @@ MEASURE = r"""() => {
     return +(h - nat).toFixed(1)
   }
   const wrapOf = (box) => { if (!box) return false; const tops = [...box.querySelectorAll(':scope > *, :scope > [data-card-timing] > *')].filter(vis).map(k => Math.round(R(k).top)); return tops.length > 0 && Math.max(...tops) - Math.min(...tops) > 8 }
+  // 手机端按钮有透明 ::after 补足 36px 点击区 (index.css), 不占布局, 但会撑大 scrollWidth: 量裁字时先关掉
+  const tt = document.createElement('style'); tt.textContent = 'main button::after{content:none!important}'; document.head.appendChild(tt)
   const GROUPS = [['board', '[data-board-grid]'], ['observe', '[data-observe-grid]'], ['reference', '[data-reference-grid]'], ['hold', '[data-hold-grid]']]
   out.groups = {}
   for (const [k, sel] of GROUPS) {
@@ -138,6 +140,7 @@ MEASURE = r"""() => {
       rowH: [...new Set(hs)],
       barEnds: [...new Set(items.map(c => { const b = c.querySelector('[data-ruler-bar]'); return b ? Math.round(R(b).left - R(c).left) + '..' + Math.round(R(c).right - R(b).right) : '-' }))] }
   }
+  tt.remove()
   const main = document.querySelector('[data-opp-main]'), rail = document.querySelector('[data-opp-rail]')
   if (main && rail) { const a = R(main), b = R(rail); out.cols = { mainH: +a.height.toFixed(0), railH: +b.height.toFixed(0), diff: +(a.height - b.height).toFixed(0), side: Math.round(a.left) === Math.round(b.left) ? 'stacked' : 'two' } }
   out.radar = [...document.querySelectorAll('[data-col]')].map(c => {

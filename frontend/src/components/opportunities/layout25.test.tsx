@@ -70,8 +70,9 @@ it('详略一致: 可选事实再多, 每行的格子结构都一样; 提示槽�
   expect(fx.getAttribute('data-fact-slot')).toBe('4')                                        // 财报 / 模型反向 / 逆风 / 跨日有效
   expect(fx.querySelector(':scope > .contents [data-card-earn]')!.textContent).toBe('财报 12-02')  // 优先级最高的那条上屏
   expect(fx.querySelector('[data-fact-more]')!.textContent).toBe('+3')
-  expect(fx.querySelector('[data-fact-rest]')!.className).toContain('hidden')
-  for (const k of ['[data-model-conflict]', '[data-headwind]', '[data-timing="T0"]']) expect(fx.querySelector(`[data-fact-rest] ${k}`), k).not.toBeNull()
+  expect(fx.querySelector('[data-fact-rest]')!.className).toBe('sr-only')                   // 读屏可读 (不是 display: none)
+  expect(fx.querySelector('[data-fact-rest]')!.textContent).toBe('模型反向，逆风，跨日有效')
+  expect(document.querySelector('[data-fact-panel]')).toBeNull()                            // 不点 = 不出浮层
   expect(fx.getAttribute('title')).toBe('财报 12-02 · 模型反向 · 逆风 · 跨日有效')
   // 决策信息都在主层: 代码 / 方向 / 现价 / 进场状态 / 止损与目标 / 股数 / 形态
   const t = b.textContent!
@@ -80,7 +81,7 @@ it('详略一致: 可选事实再多, 每行的格子结构都一样; 提示槽�
   expect(b.querySelector('[data-card-kind]')).not.toBeNull()
 })
 
-it('归因: 展开是挂在 body 的浮层, 行内结构与 class 不变 (不把整组拉高); 再点收起', async () => {
+it('归因: 展开是挂在 body 的浮层 (role=dialog, 焦点移入, Esc 收起焦点归还), 行内结构与 class 不变 (不把整组拉高); 再点收起', async () => {
   await render(<BoardCards swing={swingWith([CARDS.t0b])} quotes={{}} quotesAt={null} model={new Map()} ctx={{}} nav={null} onOpen={() => {}} />)
   const row = host.querySelector('[data-board-card="AMD"]')!
   const before = { html: cells(row).join(), cls: row.className, n: row.querySelectorAll('*').length }
@@ -92,8 +93,58 @@ it('归因: 展开是挂在 body 的浮层, 行内结构与 class 不变 (不把
   expect(panel.parentElement).toBe(document.body)
   expect(panel.className).toContain('fixed')
   expect({ html: cells(row).join(), cls: row.className, n: row.querySelectorAll('*').length }).toEqual(before)
+  expect(panel.getAttribute('role')).toBe('dialog')
+  expect(document.activeElement).toBe(panel)                                                // 打开: 焦点移进浮层
+  await act(async () => { (document.activeElement as HTMLElement).dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })) })   // 从获焦的浮层发出 (真实路径)
+  expect(document.querySelector('[data-attr-panel="AMD"]')).toBeNull()
+  expect(document.activeElement).toBe(btn)                                                  // Esc 收起: 焦点回到按钮
+  await act(async () => { btn.click() })
+  expect(document.querySelector('[data-attr-panel="AMD"]')).not.toBeNull()
   await act(async () => { btn.click() })
   expect(document.querySelector('[data-attr-panel="AMD"]')).toBeNull()
+})
+
+it('+N 是按钮: 点开 (触屏可用) = body 里的浮层列出全部提示, 行内结构不变, 点击不冒泡到行 (不开个股预览); Esc 收起焦点归还', async () => {
+  const busy = { ...CARDS.t0b, symbol: 'BBB', card_id: 'BBB', headwind: true }
+  const opened: string[] = []
+  await render(<BoardCards swing={swingWith([busy])} quotes={{}} quotesAt={null} model={new Map([['BBB', 'long' as const]])}
+    ctx={{ BBB: { earnings: { date: '2026-12-02', timing: 'amc' } } }} nav={null} onOpen={(s) => opened.push(s)} />)
+  const row = host.querySelector('[data-board-card="BBB"]')!
+  const before = { html: cells(row).join(), cls: row.className, n: row.querySelectorAll('*').length }
+  const more = row.querySelector('[data-fact-more]') as HTMLButtonElement
+  expect(more.tagName).toBe('BUTTON')
+  expect(more.getAttribute('aria-expanded')).toBe('false')
+  await act(async () => { more.click() })
+  const panel = document.querySelector('[data-fact-panel]') as HTMLElement
+  expect(panel.parentElement).toBe(document.body)
+  expect(row.contains(panel)).toBe(false)
+  expect(panel.className).toContain('fixed')
+  expect([...panel.querySelectorAll('[data-fact-item]')].map((e) => e.textContent)).toEqual(['财报 12-02', '模型反向', '逆风', '跨日有效'])
+  expect(more.getAttribute('aria-expanded')).toBe('true')
+  expect(document.activeElement).toBe(panel)
+  expect(opened).toEqual([])
+  expect({ html: cells(row).join(), cls: row.className, n: row.querySelectorAll('*').length }).toEqual(before)
+  await act(async () => { (panel.firstElementChild as HTMLElement).click() })                // 浮层里点击也不开预览
+  expect(opened).toEqual([])
+  await act(async () => { (document.activeElement as HTMLElement).dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })) })   // 从获焦的浮层发出 (真实路径)
+  expect(document.querySelector('[data-fact-panel]')).toBeNull()
+  expect(document.activeElement).toBe(more)
+})
+
+it('持仓警示优先: 同时「移出自选 · 周四开盘平仓」与「已跌破止损」时, 状态格写动作, 提示格第一条是「已跌破止损」(不被收进 +N)', async () => {
+  const base = OPP.full.radar_view! as OppRadarView
+  const arm = base.blips[0] as RadarBlip & { hold: NonNullable<RadarBlip['hold']> }
+  const coin = { ...arm, symbol: 'COIN', side: 'long' as const,
+    hold: { ...arm.hold, exit_code: 'exit_watch_removed' as const, exit_open_day: '2026-11-26', avg: 220, stop_now: 215, stop_initial: 215, target: 240, price: 210.33 } }
+  await render(<HoldCards view={{ ...base, blips: [coin] }} quotes={{}} quotesAt={null} model={new Map()} onOpen={() => {}} />)
+  const row = host.querySelector('[data-hold="COIN"]')!
+  expect(row.querySelector('.oc-st span')!.textContent).toBe('周四开盘平仓')
+  const fx = row.querySelector('[data-fact-slot]')!
+  expect(fx.querySelector(':scope > .contents')!.textContent).toBe('已跌破止损')
+  expect(fx.querySelector('[data-fact-more]')!.textContent).toBe('+1')
+  expect(fx.querySelector('[data-fact-rest]')!.textContent).toBe('移出自选')
+  await act(async () => { (fx.querySelector('[data-fact-more]') as HTMLElement).click() })
+  expect([...document.querySelectorAll('[data-fact-panel] [data-fact-item]')].map((e) => e.textContent)).toEqual(['已跌破止损', '移出自选'])
 })
 
 it('持仓: 同一行模板; 「原因 · 动作」型提醒状态槽只写动作, 原因进提示槽; 全部提醒仍在 data-hold-tags 里', async () => {

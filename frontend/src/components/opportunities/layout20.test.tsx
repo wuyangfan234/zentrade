@@ -6,7 +6,7 @@ import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { LedgerBlock } from './LedgerBlock'
 import { CiBar, CI_BAR_H } from './CiBar'
-import { BoardCards, CARD, CARD_MIN_H, FillGrid, GRID, gridCols, lastRowLayout } from './Cards'
+import { BoardCards, FillGrid, GRID, gridCols, lastRowLayout } from './Cards'
 import { CARDS, swingWith } from './__fixtures__/p1'
 
 ;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
@@ -67,12 +67,9 @@ it('手机账本两行式: 表最小宽度只在 md 以上生效, 每行在 < md
   expect(host.querySelector('[data-ci-bar]')!.getAttribute('width')).toBe('176')
 })
 
-it('卡片高度: 不再用 186px 硬撑, 下限 150–170px; 网格仍 auto-rows-fr 同排等高、不用 items-start; 宽度走 --card-min', () => {
-  expect(CARD).not.toContain('min-h-[186px]')
-  expect(CARD_MIN_H).toBeGreaterThanOrEqual(150)
-  expect(CARD_MIN_H).toBeLessThanOrEqual(170)
-  expect(CARD).toContain(`min-h-[${CARD_MIN_H}px]`)
-  expect(GRID).toContain('auto-rows-fr')
+it('因子页命中卡网格 (GRID 现只给 FactorSlots 用): 它靠 replace 改的两段 (auto-rows-fr / --card-min:280px) 必须原样在, 宽度走 --card-min', () => {
+  // Todo #25: 机会页已改扫描行, 机会卡常量 CARD / CARD_MIN_H 删除; 这里守的是因子页的 GRID.replace 前提
+  expect(GRID).toContain('auto-rows-fr ')
   expect(GRID).not.toContain('items-start')
   expect(GRID).toContain('auto-fit')
   expect(GRID).toContain('[--card-min:280px]')
