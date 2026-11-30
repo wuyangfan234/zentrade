@@ -9,7 +9,7 @@ import { etToday } from '@/lib/etTime'
 import { cn } from '@/lib/cn'
 import { PageHeader } from '@/components/PageHeader'
 import { EmptyState } from '@/components/EmptyState'
-import { EquityCurve } from '@/components/EquityCurve'
+import { EquityCurve, type EquityBase } from '@/components/EquityCurve'
 
 /**
  * 持仓页 — ZenTrade 波段纸面账户 (P3)。0.53.0 起为「账本表格」版式:
@@ -46,6 +46,9 @@ interface LedgerEvent {
   action_type?: string
   rate?: number
 }
+
+// 净值图窗口 (交易日数): 只在客户端切片, 后端最多给 60 个
+const NAV_WINDOWS = [20, 60] as const
 
 interface NavPoint {
   date: string
@@ -763,6 +766,7 @@ export function Portfolio() {
   const [openSym, setOpenSym] = useState<string | null>(null)
   const [tab, setTab] = useState<Tab>('ledger')
   const [hist, setHist] = useState<Hist>('closed')
+  const [navWindow, setNavWindow] = useState<number>(NAV_WINDOWS[1])
   const trader = useQuery({ queryKey: ['paper-trading-status'], queryFn: () => api.tradingStatus(), refetchInterval: 15_000 })
   const { data, isLoading, isError, error, refetch, isFetching, dataUpdatedAt } = useQuery<Overview>({
     queryKey: ['portfolio', 'overview'],
@@ -920,18 +924,37 @@ export function Portfolio() {
           sub={sm?.margin_used ? <span data-margin>{`保证金 ${money(sm.margin_used)}`}</span> : '保证金 —'} />
       </div>
 
-      {/* 净值曲线: 日终净值折线 (红色统一), 虚线为本金基线 */}
+      {/* 净值曲线: 日终净值 (每个交易日一个真实点, 后端无开高低收 → 不画蜡烛/柱); 基线 = 账号真实本金, 拿不到才退回窗口起点并改叫法 */}
       {navDaily.length > 1 && (() => {
-        const first = navDaily[0].nav
+        const pts = navWindow < navDaily.length ? navDaily.slice(-navWindow) : navDaily
+        const base: EquityBase = sm?.initial_equity != null && sm.initial_equity > 0
+          ? { value: sm.initial_equity, kind: 'principal' }
+          : { value: pts[0].nav, kind: 'window' }
+        const y0 = pts[0].date.slice(0, 4)
+        const y1 = pts[pts.length - 1].date.slice(0, 4)
+        // 跨年时两端带年份
+        const d = (s: string) => (y0 !== y1 ? s : s.slice(5))
         return (
           <div data-equity-card className="mt-4 rounded-card border border-border bg-surface px-4 pb-3 pt-3">
-            <div className="mb-2 flex items-baseline justify-between text-xs">
+            <div className="mb-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs">
               <span className="text-secondary">净值曲线 · 日终</span>
-              <span className="tabular-nums text-muted">
-                {`近 ${navDaily.length} 个交易日 · ${navDaily[0].date.slice(5)} → ${navDaily[navDaily.length - 1].date.slice(5)}`}
-              </span>
+              <div className="flex items-center gap-2">
+                <span data-equity-range className="tabular-nums text-muted">
+                  {`近 ${pts.length} 个交易日 · ${d(pts[0].date)} → ${d(pts[pts.length - 1].date)}`}
+                </span>
+                {navDaily.length > NAV_WINDOWS[0] && (
+                  <div data-equity-window className="flex overflow-hidden rounded-btn border border-border">
+                    {NAV_WINDOWS.map((n) => (
+                      <button key={n} type="button" data-window={n} aria-pressed={navWindow === n} onClick={() => setNavWindow(n)}
+                        className={cn('h-6 px-2 tabular-nums', navWindow === n ? 'bg-elevated font-medium text-foreground' : 'text-secondary hover:text-foreground')}>
+                        {`${n} 日`}
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
             </div>
-            <EquityCurve points={navDaily} principal={first} />
+            <EquityCurve points={pts} base={base} />
           </div>
         )
       })()}
